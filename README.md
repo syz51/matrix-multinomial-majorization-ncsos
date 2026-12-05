@@ -10,7 +10,7 @@ This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 form
 
 ## Main Results
 
-Building on recent noncommutative binomial and majorization results of Kumar–Meka (`arXiv:2611.33774v1`) and Zhang (*Linear Algebra Appl.* **755**, 2026, `doi:10.1016/j.laa.2026.10.036`), we prove four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices:
+Building on recent noncommutative binomial and majorization results of Kumar–Meka (`arXiv:2611.33774v1`) and Zhang (*Linear Algebra Appl.* **755**, 2027, `doi:10.1016/j.laa.2026.10.036`), we prove four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices:
 
 ### 1. Sharp noncommutative matrix multinomial bounds and planar polygon law (Theorem 1)
 
