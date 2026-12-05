@@ -10,8 +10,7 @@ Proves the complete suite of McCarthy–Clarkson inequalities on `Matrix m n ℂ
    `2 * (‖A‖_{S_p}^p + ‖B‖_{S_p}^p)^{q/p} ≤ ‖A + B‖_{S_p}^q + ‖A - B‖_{S_p}^q`.
 3. **Weak McCarthy–Clarkson (`2 ≤ p < ∞`):**
    `2 * (‖A‖_p^p + ‖B‖_p^p) ≤ ‖A + B‖_p^p + ‖A - B‖_p^p ≤ 2^{p-1} * (‖A‖_p^p + ‖B‖_p^p)`
-   and normalized midpoint form `‖(A+B)/2‖_p^p + ‖(A-B)/2‖_p^p ≤ (‖A‖_p^p + ‖B‖_p^p) / 2`
-   (discharging `hmccarthy` in `SchattenParallelogramAndH6LayerB`).
+   and normalized midpoint form `‖(A+B)/2‖_p^p + ‖(A-B)/2‖_p^p ≤ (‖A‖_p^p + ‖B‖_p^p) / 2`.
 4. **Weak McCarthy–Clarkson (`1 < p ≤ 2`):**
    `2^{p-1} * (‖A‖_p^p + ‖B‖_p^p) ≤ ‖A + B‖_p^p + ‖A - B‖_p^p ≤ 2 * (‖A‖_p^p + ‖B‖_p^p)`.
 -/

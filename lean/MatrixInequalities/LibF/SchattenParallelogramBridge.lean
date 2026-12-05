@@ -1,25 +1,21 @@
 /-
 Foundations of `LibF` (`matrix-inequalities`):
-All-`S_p` Contraction Parallelogram Laws  and Unconditional Pure-Mathlib
-Discharge of `SchattenParallelogramAndH6LayerB d` ().
+All-`S_p` Contraction Parallelogram Laws (`1 ≤ p ≤ ∞`).
 
 Combines:
-- `HermitianSandwich` (`hermitian_sandwich_schatten_rpow_le`, Theorem 2),
+- `HermitianSandwich` (`hermitian_sandwich_schatten_rpow_le`),
 - `McCarthyClarkson` (`mccarthy_clarkson_midpoint_ge_two`, `mccarthy_clarkson_strong_le_two`),
 - `MatrixSchatten` (`matrixSchattenNorm_rpow_fromBlocks_diag`), and
-- `MatrixInequalities.SchattenCore` (`block_hermitian_sandwich_reduction`,
-  `SchattenParallelogramAndH6LayerB`, `schatten_parallelogram_and_h6_layerB_theorem`)
+- `MatrixInequalities.SchattenCore` (`block_hermitian_sandwich_reduction`)
 
 to prove:
 1. `contraction_block_fan_dom` (`p ≥ 1`):
    `‖S² - 2 P‖_p^p + ‖S² - 2 Q‖_p^p ≤ 2 * ‖S²‖_p^p`.
-2. `contraction_parallelogram_schatten_ge_two` (`2 ≤ p < ∞`, Theorem 3):
+2. `contraction_parallelogram_schatten_ge_two` (`2 ≤ p < ∞`):
    `‖S² - P - Q‖_p^p + ‖P - Q‖_p^p ≤ ‖S²‖_p^p`.
-3. `contraction_parallelogram_schatten_le_two` (`1 < p ≤ 2`, `p⁻¹ + q⁻¹ = 1`, Theorem 3 dual):
+3. `contraction_parallelogram_schatten_le_two` (`1 < p ≤ 2`, `p⁻¹ + q⁻¹ = 1`):
    `‖S² - P - Q‖_p^q + ‖P - Q‖_p^q ≤ ‖S²‖_p^q`.
-4. `mkSchattenParallelogramAndH6LayerB`:
-   Unconditional pure-Mathlib constructor discharging `SchattenParallelogramAndH6LayerB d`
-   for EVERY `d : ℕ`, EVERY Hermitian `R`, EVERY contraction `T`, and EVERY `p ≥ 2`.
+4. `contraction_parallelogram_schatten_one` (`p = 1`) and `contraction_parallelogram_opNorm` (`p = ∞`).
 -/
 import MatrixInequalities.LibF.HermitianSandwich
 import MatrixInequalities.LibF.McCarthyClarkson

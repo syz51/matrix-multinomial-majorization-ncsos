@@ -1,9 +1,8 @@
 /-
 Foundations of `LibF` (`matrix-inequalities`):
-Finite-Dimensional Courant–Fischer Min-Max & All-`d` Entrywise Spectral Mirror Bound
-.
+Finite-Dimensional Courant–Fischer Min-Max & All-`d` Entrywise Spectral Mirror Bound.
 
-Proves end-to-end from Mathlib + `KyFanDominance` + `SchattenParallelogramAndMultinomial4`:
+Proves end-to-end from Mathlib + `KyFanDominance` + `SchattenCore`:
 1. `antitone_comp_equiv_eq`, `matrixSingularValue_eq_eigenvalues₀_of_posSemidef`,
    `eigenvalues₀_sq_of_posSemidef`.
 2. **Courant–Fischer Upper Bound (`eigenvalues₀_le_of_subspace`):**
