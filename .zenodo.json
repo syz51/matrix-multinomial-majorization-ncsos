@@ -1,0 +1,24 @@
+{
+  "title": "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Sun, Yizhe",
+      "orcid": "0009-0005-6505-5461"
+    }
+  ],
+  "keywords": [
+    "matrix analysis",
+    "noncommutative multinomial theorem",
+    "Schatten p-norms",
+    "Ky Fan majorization",
+    "Golden-Thompson inequality",
+    "Zhang majorization conjecture",
+    "noncommutative sum-of-squares",
+    "Lean 4",
+    "formal verification"
+  ],
+  "description": "We establish four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar–Meka (2026) and Zhang (Linear Algebra Appl. 755, 2026). First, for positive semidefinite (PSD) matrices of arbitrary dimension we prove sharp ordered quartic matrix multinomial lower bounds with exact constants 8/9 for m = 3 (attained by the Mercedes-Benz qubit POVM) and 13/16 for m = 4 (attained by the planar 4-gon POVM via an exact 11-orbit integer NC-SOS identity), together with the exact all-m (m ≥ 3) planar m-gon law Re tr(M_m) = 2 − (6/m²) cot²(π/m). Second, we prove universal Ky Fan Hermitian sandwich majorization ‖S² − 2H²‖_(k) ≤ ‖S²‖_(k) for −S ⪯ H ⪯ S and deduce the full Schatten S_p (1 ≤ p ≤ ∞) contraction parallelogram inequality together with sharp boundary counterexamples. Third, we prove the all-dimension full exponential majorization chain λ(exp(A+B)) ≺_log λ(exp(A/2) exp(B) exp(A/2)) ≺ λ(Re(exp(A) exp(B))), completely resolve Zhang's Conjecture 5.5 in dimension 2 (all even degrees unconditionally; all odd degrees 2n + 1 ≥ 5 if and only if tr(A + B) ≥ 0), separate fourth-derivative-positive trace dominance from weak majorization, and construct an explicit 3 × 3 strictly positive definite pair refuting the commutator-plus-SOS decomposition of Zhang's Proposition 5.1 and Theorem 5.3 at degrees 5 and 6. Fourth, we prove the sharp all-order nilpotent real-part barrier (I + U + U* ⪯ r I when U^r = 0 and I + U + U* ⪰ 0), a shifted quartic bypass for semibounded A ⪰ −c I, and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant (73 − 13√13)/54 (strictly beating the provable 23/48 unsplit degree-6 dual ceiling), all-dimension octic (5/64 unsplit, 831/10000 Jordan-split) and decic (69/10000) bounds, a strict 3 × 3 versus 2 × 2 octic separation on the trace-orthogonal slice, and indefinite nilpotent counterexamples. Every numbered result (47 comparator-checked theorems across four parallel shards) is formally verified end-to-end in Lean 4 directly from standard Mathlib definitions across five independent kernels in three languages, accompanied by a 60-digit FLINT/SymPy verification suite."
+}

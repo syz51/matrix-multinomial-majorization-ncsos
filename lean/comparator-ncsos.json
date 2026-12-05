@@ -1,0 +1,28 @@
+{
+  "challenge_module": "StatementNCSOS",
+  "solution_module": "SolutionNCSOS",
+  "theorem_names": [
+    "MatrixInequalities.nilpotent_real_part_barrier",
+    "MatrixInequalities.shifted_quartic_spectral_bypass",
+    "MatrixInequalities.sextic_ncsos_23_48_exact_identity",
+    "MatrixInequalities.sextic_ncsos_23_48_inequality",
+    "MatrixInequalities.sextic_jordan_exact_c3star_inequality",
+    "MatrixInequalities.sextic_unsplit_23_48_dual_ceiling",
+    "MatrixInequalities.octic_ncsos_5_64_inequality",
+    "MatrixInequalities.octic_jordan_831_10000_inequality",
+    "MatrixInequalities.decic_unsplit_69_10000_inequality",
+    "MatrixInequalities.nilpotent_upper_ones_sharp_all_r",
+    "MatrixInequalities.shifted_quartic_sharpness_witness_psd",
+    "MatrixInequalities.sextic_c3star_2x2_sharpness_witness",
+    "MatrixInequalities.octic_2x2_trace_orth_lower_bound",
+    "MatrixInequalities.octic_3x3_matrix_upper_witness",
+    "MatrixInequalities.sextic_indefinite_U3_witness",
+    "MatrixInequalities.octic_indefinite_U4_witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

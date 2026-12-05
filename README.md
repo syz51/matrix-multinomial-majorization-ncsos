@@ -1,0 +1,113 @@
+# Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities
+
+[![Verification](https://github.com/syz51/matrix-multinomial-majorization-ncsos/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/matrix-multinomial-majorization-ncsos/actions/workflows/verify.yml)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
+
+**[Read the Paper (PDF)](paper/matrix-multinomial-majorization-ncsos.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+
+This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 47 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
+
+## Main Results
+
+Building on recent noncommutative binomial and majorization results of Kumar–Meka (`arXiv:2611.33774v1`) and Zhang (*Linear Algebra Appl.* **755**, 2026, `doi:10.1016/j.laa.2026.10.036`), we prove four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices:
+
+### 1. Sharp noncommutative matrix multinomial bounds and planar $`m`$-gon law (Theorem 1)
+
+For all complex positive semidefinite (PSD) matrices $`A, B, C`$ and $`A_0, A_1, A_2, A_3`$ of arbitrary dimension $`n \ge 1`$, the ordered quartic multinomial sums satisfy
+
+$$\frac{8}{9}\,\operatorname{Re}\operatorname{tr}\!\left((A+B+C)^4\right) \le M_3^{\mathrm{ord}}(A, B, C), \qquad \frac{13}{16}\,\operatorname{Re}\operatorname{tr}\!\left((A_0+A_1+A_2+A_3)^4\right) \le M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3),$$
+
+attained sharply by the Mercedes-Benz qubit POVM ($`m = 3`$) and the planar 4-gon POVM ($`m = 4`$, proved via an exact 11-orbit integer NC-SOS identity). For every integer $`m \ge 3`$, the regular planar $`m`$-gon rank 1 PSD POVM $`A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)`$ satisfies $`\sum_{r=0}^{m-1} A_r = I_2`$ and the exact law
+
+$$M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right) = \left(1 - \frac{3}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)\right)\operatorname{tr}(S^4).$$
+
+### 2. All-$`S_p`$ contraction parallelogram and universal Ky Fan Hermitian sandwich majorization (Theorem 2)
+
+For every PSD matrix $`S`$ and Hermitian $`H`$ obeying $`-S \preceq H \preceq S`$, every Ky Fan $`k`$-norm and every Schatten $`p`$-norm ($`1 \le p < \infty`$) satisfy
+
+$$\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}, \qquad \lVert S^2 - 2H^2 \rVert_{S_p}^p \le \lVert S^2 \rVert_{S_p}^p.$$
+
+Applied to a $`2n \times 2n`$ block sandwich with McCarthy–Clarkson interpolation, this yields the full Schatten $`S_p`$ ($`1 \le p \le \infty`$) contraction parallelogram for $`W = S^{1/2} T S^{1/2}`$ ($`I - T T^{\ast} \succeq 0`$), $`P = W^{\ast} W`$, $`Q = W W^{\ast}`$, together with entrywise spectral mirror bounds and sharp boundary counterexamples for unsymmetrized terms ($`p \in \{1, 2, 3, 4\}`$), odd/higher powers ($`k \in \{1, 3, 4\}`$), and $`d = 3`$ Cayley-unitary conjugations.
+
+### 3. All-dimension exponential majorization chain and resolution of Zhang's conjectures (Theorem 3)
+
+For every dimension $`d \ge 1`$ and all Hermitian $`A, B \in M_d(\mathbb{C})`$, we prove the full exponential majorization chain
+
+$$\lambda\!\left(e^{A+B}\right) \prec_{\log} \lambda\!\left(e^{A/2} e^B e^{A/2}\right) \prec \lambda\!\left(\frac{e^A e^B + e^B e^A}{2}\right),$$
+
+including exact $`k = d`$ determinant equality and trace equality. At $`d = 2`$, we completely resolve Zhang Conjecture 5.5 for the symmetric binomial operator $`R_k(A, B)`$: $`(A+B)^{2n} \prec_w R_{2n}(A, B)`$ holds unconditionally for all $`n \ge 0`$, while for noncommuting $`A, B`$ and odd $`2n + 1 \ge 5`$, $`(A+B)^{2n+1} \prec_w R_{2n+1}(A, B)`$ holds if and only if $`\operatorname{tr}(A+B) \ge 0`$. We separate $`f^{(4)} > 0`$ trace dominance from weak majorization on Pauli matrices, and exhibit an explicit $`3 \times 3`$ strictly positive definite pair with simple-spectrum $`A + B = \operatorname{diag}(6, 299/50, 2)`$ refuting the commutator-plus-SOS decomposition of Zhang Proposition 5.1 and Theorem 5.3 (eq. 5.1) for $`k = 5, 6`$.
+
+### 4. Nilpotent barrier, shifted quartic bypass, and exact Jordan-split NC-SOS hierarchy (Theorem 4)
+
+We prove the sharp all-order nilpotent real-part barrier ($`U^r = 0`$, $`I + U + U^{\ast} \succeq 0 \implies I + U + U^{\ast} \preceq r I`$, attained for every $`r \ge 1`$ by the strictly upper-triangular all-ones matrix $`U_r`$) and a 5-line shifted quartic bypass for semibounded $`A \succeq -c I`$ with zero-slack $`2 \times 2`$ attainment. Splitting $`B = P - M`$ ($`P, M \succeq 0`$, $`PM = MP = 0`$) breaks the provable $`23/48`$ unsplit degree 6 NC-SOS dual wall and yields, for all $`n \ge 1`$, $`A \succeq 0`$, and Hermitian $`B`$:
+
+$$c_3^{\ast}\,\operatorname{Re}\operatorname{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000}\,\operatorname{Re}\operatorname{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000}\,\operatorname{Re}\operatorname{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
+
+with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an octic $`n = 3 < n = 2`$ strict separation (`< 832/10000` vs. `> 877/10000`) on the trace-orthogonal slice $`\operatorname{tr}(B) = \operatorname{tr}(AB) = 0`$, and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
+
+## Five-Kernel, Three-Language Verification Architecture
+
+Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) verifies all **47 theorem declarations** across four parallel sharded comparator configs (`comparator-multinomial.json`, `comparator-schatten.json`, `comparator-majorization.json`, `comparator-ncsos.json`) plus [`lean/Headline.lean`](lean/Headline.lean) using **five independent Lean 4 kernels in three programming languages**:
+
+| Kernel | Language | Tool & Verification Mode |
+| :--- | :--- | :--- |
+| **Kernel 1** | C++ | Built-in `bwrap`-sandboxed `lake comparator --config comparator-*.json` + `lake build --wfail` + `leanchecker` + `leanchecker-paranoid` |
+| **Kernel 2** | Rust | `ammkrn/nanoda_lib` (`nanoda_bin`) inside sandboxed `lake comparator` (all 4 shards) |
+| **Kernel 3** | Rust | `leanprover/con-ron` (`--verified` Aeneas-verified Rust port of `con-leche`) on SHA-256-checked `Solution*.ndjson` |
+| **Kernel 4** | Lean | `leanprover/con-leche` (`--verified` Lean FRO checker with machine-checked consistency proof) on `Solution*.ndjson` |
+| **Kernel 5** | Lean | `digama0/lean4lean` (`lean4lean --fresh Headline`, single-threaded full transitive closure replay) |
+
+## Repository Layout
+
+```text
+matrix-multinomial-majorization-ncsos/
+├── .github/workflows/verify.yml        # 5-kernel 3-language sharded CI + FLINT/SymPy + Tectonic
+├── .zenodo.json                        # Preprint metadata & creator ORCID
+├── CITATION.cff                        # Citation metadata
+├── LICENSE                             # MIT (code/Lean) / CC BY 4.0 (manuscript) / Apache-2.0 notice
+├── REFERENCES.md                       # Primary-source verification & prior-art log
+├── paper/
+│   ├── matrix-multinomial-majorization-ncsos.tex
+│   ├── references.bib
+│   └── matrix-multinomial-majorization-ncsos.pdf
+├── lean/
+│   ├── lean-toolchain                  # leanprover/lean4:v4.36.0
+│   ├── lakefile.toml                   # autoImplicit = false, pinned Mathlib v4.36.0
+│   ├── lake-manifest.json
+│   ├── comparator-{multinomial,schatten,majorization,ncsos}.json
+│   ├── README.md                       # Audit guide & module summary
+│   ├── INDEX.md                        # 1-to-1 PDF theorem-number to Lean declaration map
+│   ├── DEPARTURES.md                   # Paper-vs-Lean modeling differences
+│   ├── Headline.lean                   # 5-minute raw-Mathlib referee showcase
+│   ├── Statement{,Multinomial,Schatten,Majorization,NCSOS}.lean
+│   ├── Solution{,Multinomial,Schatten,Majorization,NCSOS}.lean
+│   └── MatrixInequalities/
+│       ├── Defs.lean                   # Core definitions shared with Statement*.lean
+│       ├── FormalMath/                 # Apache-2.0 exterior/compound & von Neumann support
+│       ├── LibOp/ & LibF/              # Schatten norms, Clarkson, Douglas, Lie-Trotter, sandwich
+│       ├── *.lean                      # Zero-sorry proof modules for all 4 pillars
+│       └── VerifyAxioms.lean           # #print axioms audit on all 47 + 5 headline theorems
+└── scripts/
+    ├── pyproject.toml
+    ├── uv.lock
+    └── verify_flint.py                 # 60-digit FLINT/Arb & exact SymPy cross-checks
+```
+
+## Quick Local Reproduction
+
+```bash
+# 1. Lean 4 build, kernel replay, and axiom audit
+cd lean
+lake exe cache get
+lake build --wfail MatrixInequalities Solution Headline
+lake env leanchecker Solution Headline
+lake env lean MatrixInequalities/VerifyAxioms.lean
+
+# 2. 60-digit FLINT/Arb & exact SymPy verification suite
+cd ../scripts
+uv run python verify_flint.py
+```
+
+## Acknowledgments and Transparency Disclosure
+
+The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini 4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean 4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean 4 kernels listed above, whose exact theorem statements can be audited directly in the companion Lean 4 specification files ([`lean/MatrixInequalities/Defs.lean`](lean/MatrixInequalities/Defs.lean), [`lean/Statement.lean`](lean/Statement.lean), and [`lean/Headline.lean`](lean/Headline.lean)).

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities"
+version: 1.0.0
+date-released: "2026-12-05"
+authors:
+  - family-names: Sun
+    given-names: Yizhe
+    email: syzroy@gmail.com
+    orcid: "https://orcid.org/0009-0005-6505-5461"
+repository-code: "https://github.com/syz51/matrix-multinomial-majorization-ncsos"
+# Single SPDX string required by Zenodo InvenioRDM; manuscript text under paper/ is CC-BY-4.0 (see LICENSE).
+license: MIT
+keywords:
+  - matrix analysis
+  - noncommutative multinomial theorem
+  - Schatten p-norms
+  - Ky Fan majorization
+  - Golden-Thompson inequality
+  - Zhang majorization conjecture
+  - noncommutative sum-of-squares
+  - Lean 4
+  - formal verification
+abstract: >-
+  We establish four interconnected families of sharp matrix inequalities, counterexamples,
+  and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional
+  complex matrices, resolving open questions raised by Kumar–Meka (2026) and Zhang
+  (Linear Algebra Appl. 755, 2026): sharp ordered quartic matrix multinomial bounds
+  (8/9 for m = 3, 13/16 for m = 4, and the all-m planar m-gon law), universal Ky Fan
+  Hermitian sandwich majorization and the full Schatten S_p (1 ≤ p ≤ ∞) contraction
+  parallelogram, the all-dimension full exponential majorization chain with complete
+  2 × 2 resolution of Zhang Conjecture 5.5 and 3 × 3 strictly positive definite refutation
+  of Zhang Proposition 5.1 and Theorem 5.3, and the all-order nilpotent barrier, shifted
+  quartic bypass, and Jordan-split NC-SOS hierarchy yielding the exact sharp sextic
+  constant (73 − 13√13)/54 alongside all-dimension octic (831/10000) and decic (69/10000)
+  bounds. Every numbered result (47 comparator-checked theorems) is formally verified
+  end-to-end in Lean 4 directly from standard Mathlib definitions across five independent
+  kernels in three languages, accompanied by a 60-digit FLINT/SymPy verification suite.

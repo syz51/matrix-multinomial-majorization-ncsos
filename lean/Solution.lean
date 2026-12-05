@@ -1,0 +1,4 @@
+import SolutionMultinomial
+import SolutionSchatten
+import SolutionMajorization
+import SolutionNCSOS
