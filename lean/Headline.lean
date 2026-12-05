@@ -94,15 +94,15 @@ and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R
 `A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
 decomposition of Zhang eq. (5.1). -/
 theorem elementary_zhang_conj55_d2_and_refutation :
-    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ),
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (_hA : A.IsHermitian) (_hB : B.IsHermitian) (n : ℕ),
       let R2n : Matrix (Fin 2) (Fin 2) ℂ :=
         (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1),
           ((Nat.choose (2 * n) p : ℕ) : ℂ) • (A ^ p * B ^ (2 * n - p) + B ^ (2 * n - p) * A ^ p)
       ∀ (hH : ((A + B) ^ (2 * n)).IsHermitian) (hR : R2n.IsHermitian),
       hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
         hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ∧
-    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-      (hnc : A * B ≠ B * A) (n : ℕ) (hn : 2 ≤ n),
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (_hA : A.IsHermitian) (_hB : B.IsHermitian)
+      (_hnc : A * B ≠ B * A) (n : ℕ) (_hn : 2 ≤ n),
       let R2n1 : Matrix (Fin 2) (Fin 2) ℂ :=
         (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1 + 1),
           ((Nat.choose (2 * n + 1) p : ℕ) : ℂ) •

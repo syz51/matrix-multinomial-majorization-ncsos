@@ -11,6 +11,8 @@ set_option autoImplicit false
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 /-! ## Part 3: Complex `3 × 3` SPD Refutation of Zhang Prop. 5.1 & Thm. 5.3 (Eq. 5.1) -/
@@ -21,7 +23,7 @@ section ZhangProp51AndThm53Refutation
 For any Hermitian `F, X : Matrix n n ℂ`, top eigenvalue `λmax : ℝ` with `(λmax • 1 - F).PosSemidef`,
 and orthogonal projection `E` (`Eᴴ = E`, `E² = E`, `F * E = λmax • E`):
 `0 ≤ Re tr(E [X, [X, F]])`. -/
-theorem zhang_lemma23_top_proj_nonneg {n : Type*} [Fintype n] [DecidableEq n]
+theorem zhang_lemma23_top_proj_nonneg {n : Type u} [Fintype n] [DecidableEq n]
     {F X E : Matrix n n ℂ} (hF : F.IsHermitian) (hX : X.IsHermitian)
     (hE : E.IsHermitian) (hE2 : E * E = E) {lam : ℝ}
     (hFE : F * E = (lam : ℂ) • E) (hle : ((lam : ℂ) • 1 - F).PosSemidef) :
