@@ -1,6 +1,6 @@
 import Mathlib.Tactic
 import MatrixInequalities.Defs
-import MatrixInequalities.LibF.MatrixSchatten
+import MatrixInequalities.LibF.KyFanDominance
 
 /-!
 # Proof-Free Theorem Specification — Pillar 2: Schatten `S_p` Contraction Parallelogram & Hermitian Sandwich Majorization

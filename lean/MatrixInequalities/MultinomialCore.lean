@@ -59,7 +59,6 @@ section ContractionParallelogram
 
 variable {n : Type*} [Fintype n]
 
-/-- Frobenius (Hilbert–Schmidt) norm squared `‖M‖_F² = Re tr(Mᴴ M)`. -/
 lemma frobSq_nonneg (M : Matrix n n ℂ) : 0 ≤ frobSq M := by
   have hpsd : (Mᴴ * M).PosSemidef := Matrix.posSemidef_conjTranspose_mul_self M
   exact (Complex.le_def.mp hpsd.trace_nonneg).1
@@ -359,8 +358,6 @@ section NonCommutativeTrinomial
 
 variable {n : Type*} [Fintype n]
 
-/-- The 15-term ordered quartic trinomial trace sum
-`∑_{a+b+c=4} C(4; a, b, c) Re tr(Aᵃ Bᵇ Cᶜ)`. -/
 lemma re_trace_skew_mul_skew {X Y : Matrix n n ℂ} (hX : Xᴴ = -X) :
     ((Xᴴ * Y).trace).re = -((X * Y).trace).re := by
   rw [hX, Matrix.neg_mul, Matrix.trace_neg, Complex.neg_re]
@@ -579,7 +576,6 @@ theorem commutator_gram_third_bound (X Y Z : Matrix n n ℂ) :
     ring
   linarith
 
-/-- Primitive cube root of unity `ω = -1/2 + i √3 / 2`. -/
 lemma omega3_sq : omega3 * omega3 = star omega3 := by
   apply Complex.ext
   · simp [omega3, mul_comm]

@@ -814,7 +814,6 @@ section Multinomial4
 
 variable {n : Type*} [Fintype n]
 
-/-- The 4-matrix quartic multinomial sum `M₄(A, B, C, D) = ∑_{a+b+c+d=4} C(4;a,b,c,d) Re tr(Aᵃ Bᵇ Cᶜ Dᵈ)`. -/
 /-- Frobenius real inner product `⟨U, V⟩_F = Re tr(Uᴴ V)`. -/
 def frobInner (U V : Matrix n n ℂ) : ℝ :=
   ((Uᴴ * V).trace).re

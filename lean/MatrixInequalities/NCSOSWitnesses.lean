@@ -129,7 +129,6 @@ end OcticWitnesses
 
 section NilpotentAllRSharpness
 
-/-- The `r × r` strictly upper-ones matrix `U_r` (`(U_r)_{i,j} = 1` if `i < j`, else `0`). -/
 private lemma upperOnesMatrix_pow_eq_zero_of_lt {r : ℕ} :
     ∀ (k : ℕ) (i j : Fin r), j.val < i.val + k → (upperOnesMatrix r ^ k) i j = 0 := by
   intro k

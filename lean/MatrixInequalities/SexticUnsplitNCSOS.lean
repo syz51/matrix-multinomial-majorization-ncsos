@@ -32,7 +32,6 @@ section SexticNCSOS
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Spectral square root of any PSD complex matrix `A : Matrix n n ℂ`. -/
 lemma psdSqrt_isHermitian {A : Matrix n n ℂ} (hA : A.PosSemidef) :
     (psdSqrt hA).IsHermitian := by
   unfold psdSqrt Matrix.IsHermitian
