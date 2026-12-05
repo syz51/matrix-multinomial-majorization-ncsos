@@ -200,7 +200,6 @@ private lemma termEval_polyMerge (a b u v r : ℝ) (l₁ l₂ : List Term) :
     rcases hd with ⟨k₁, c₁, e₁⟩
     simp only [polyMerge, termEval]
     rw [termEval_polyMergeCons a b u v r (termEval a b u v r tl) (polyMerge tl) ih k₁ c₁ e₁ l₂]
-    ring
 
 private def dotRow : List ℤ → List ℝ → ℝ
   | [], _ => 0

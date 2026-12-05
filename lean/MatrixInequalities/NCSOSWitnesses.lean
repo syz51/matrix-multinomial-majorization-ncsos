@@ -251,20 +251,22 @@ theorem shifted_quartic_sharpness_witness_psd :
       norm_num at hn
     have h0 := congrFun hvec 0
     have h1 := congrFun hvec 1
-    simp only [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Pi.smul_apply, smul_eq_mul,
-      RCLike.real_smul, zero_mul, add_zero, zero_add] at h0 h1
+    simp [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Complex.real_smul] at h0 h1
     by_cases hv0 : (hA.eigenvectorBasis i).ofLp 0 = 0
     · have hv1 : (hA.eigenvectorBasis i).ofLp 1 ≠ 0 := by
         intro hv1; apply hne; ext j; fin_cases j <;> assumption
       right
-      have hceq : (-(1 / 2 : ℂ)) = ((hA.eigenvalues i : ℝ) : ℂ) :=
-        mul_right_cancel₀ hv1 (by simpa [mul_comm] using h1)
+      have hmul : (-(1 / 2 : ℂ)) * (hA.eigenvectorBasis i).ofLp 1 =
+          ((hA.eigenvalues i : ℝ) : ℂ) * (hA.eigenvectorBasis i).ofLp 1 := by
+        linear_combination h1
+      have hceq : (-(1 / 2 : ℂ)) = ((hA.eigenvalues i : ℝ) : ℂ) := mul_right_cancel₀ hv1 hmul
       have hre := congrArg Complex.re hceq
       norm_num at hre; linarith
     · left
-      have hceq : (3 : ℂ) = ((hA.eigenvalues i : ℝ) : ℂ) :=
-        mul_right_cancel₀ hv0 (by simpa [mul_comm] using h0)
+      have hmul : (3 : ℂ) * (hA.eigenvectorBasis i).ofLp 0 =
+          ((hA.eigenvalues i : ℝ) : ℂ) * (hA.eigenvectorBasis i).ofLp 0 := by
+        linear_combination h0
+      have hceq : (3 : ℂ) = ((hA.eigenvalues i : ℝ) : ℂ) := mul_right_cancel₀ hv0 hmul
       have hre := congrArg Complex.re hceq
       norm_num at hre; linarith
   have htr_ev : hA.eigenvalues 0 + hA.eigenvalues 1 = 5 / 2 := by
@@ -599,7 +601,7 @@ theorem octic_indefinite_U4_witness :
                       1 / 2, 1 / 2, 3 / 4, 1 / 2;
                       1 / 2, 1 / 2, 1 / 2, 3 / 4] := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [A2, A, U4, Matrix.mul_apply, Fin.sum_univ_four]; norm_num)
+      simp [A2, A, U4, Matrix.mul_apply, Fin.sum_univ_four] <;> norm_num
   have hA4 : A4 = !![(21 / 16 : ℂ), 5 / 4, 5 / 4, 5 / 4;
                       5 / 4, 21 / 16, 5 / 4, 5 / 4;
                       5 / 4, 5 / 4, 21 / 16, 5 / 4;
@@ -607,7 +609,7 @@ theorem octic_indefinite_U4_witness :
     change A2 * A2 = _
     rw [hA2]
     ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [Matrix.mul_apply, Fin.sum_univ_four]; norm_num)
+      simp [Matrix.mul_apply, Fin.sum_univ_four] <;> norm_num
   have htr : ((A4 * A4).trace).re = (1641 / 64 : ℝ) := by
     rw [hA4]
     simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_four]
