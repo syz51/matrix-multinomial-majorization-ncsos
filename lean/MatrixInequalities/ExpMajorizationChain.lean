@@ -161,10 +161,23 @@ private lemma thompson_dyadic_step {d k : ℕ} {A B : Matrix (Fin d) (Fin d) ℂ
     (matrixExp_isHermitian hAr_h) (matrixExp_posSemidef hBr_h) r
   rwa [hU_pow, hV_pow] at hbd
 
-/-- **Thompson's All-`d` Weak Log-Majorization Inequality , Step 1):**
-For all `d : ℕ`, all Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ`, and all `k ≤ d`:
-`∏_{j < k} λ_j(e^{A + B}) ≤ ∏_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
-theorem thompson_exp_log_majorization {d k : ℕ} (hkd : k ≤ d)
+private lemma exp_mid_isHermitian {d : ℕ} {A B : Matrix (Fin d) (Fin d) ℂ}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian := by
+  have hA2 : ((2 : ℂ)⁻¹ • A).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, hA.eq]; congr 1; simp
+  rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+    (matrixExp_isHermitian hA2).eq, (matrixExp_isHermitian hB).eq, Matrix.mul_assoc]
+
+private lemma exp_re_isHermitian {d : ℕ} {A B : Matrix (Fin d) (Fin d) ℂ}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian := by
+  rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,
+    Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
+    (matrixExp_isHermitian hA).eq, (matrixExp_isHermitian hB).eq, add_comm]
+  congr 1; simp
+
+private lemma thompson_exp_log_majorization_aux {d k : ℕ} (hkd : k ≤ d)
     {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAB : (matrixExp (A + B)).IsHermitian)
     (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
@@ -194,10 +207,19 @@ theorem thompson_exp_log_majorization {d k : ℕ} (hkd : k ≤ d)
   exact le_of_tendsto (tendsto_opNorm_compound (tendsto_symm_lie_trotter A B))
     (Filter.Eventually.of_forall fun r => thompson_dyadic_step hA hB r)
 
-/-- **Top-Compound Determinant Equality (`k = d`) for Full Log-Majorization:**
-For all `d : ℕ` and all Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ`:
-`∏_{j < d} λ_j(e^{A + B}) = ∏_{j < d} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
-theorem thompson_exp_det_eq {d : ℕ}
+/-- **Thompson's All-`d` Weak Log-Majorization Inequality:**
+For all `d : ℕ`, all Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ`, and all `k ≤ d`,
+proves Hermiticity and `∏_{j < k} λ_j(e^{A + B}) ≤ ∏_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
+theorem thompson_exp_log_majorization {d k : ℕ} (hkd : k ≤ d)
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+        ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) :=
+  ⟨matrixExp_isHermitian (hA.add hB), exp_mid_isHermitian hA hB,
+    thompson_exp_log_majorization_aux hkd hA hB _ _⟩
+
+private lemma thompson_exp_det_eq_aux {d : ℕ}
     {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAB : (matrixExp (A + B)).IsHermitian)
     (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
@@ -271,9 +293,19 @@ theorem thompson_exp_det_eq {d : ℕ}
     simp_rw [hconst]; exact tendsto_const_nhds
   exact tendsto_nhds_unique hlim1 hlim2
 
-/-- **Weyl Log-to-`L_p` Weak Majorization (`p > 0`, All `k ≤ d`):**
-`∑_{j < k} λ_j(e^{A + B})^p ≤ ∑_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})^p`. -/
-theorem thompson_exp_rpow_weak_majorization {d k : ℕ} (hkd : k ≤ d) {p : ℝ} (hp : 0 < p)
+/-- **Top-Compound Determinant Equality (`k = d`) for Full Log-Majorization:**
+For all `d : ℕ` and all Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ`, proves Hermiticity and
+`∏_{j < d} λ_j(e^{A + B}) = ∏_{j < d} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
+theorem thompson_exp_det_eq {d : ℕ}
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
+        ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) :=
+  ⟨matrixExp_isHermitian (hA.add hB), exp_mid_isHermitian hA hB,
+    thompson_exp_det_eq_aux hA hB _ _⟩
+
+private lemma thompson_exp_rpow_weak_majorization_aux {d k : ℕ} (hkd : k ≤ d) {p : ℝ} (hp : 0 < p)
     {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAB : (matrixExp (A + B)).IsHermitian)
     (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
@@ -315,7 +347,7 @@ theorem thompson_exp_rpow_weak_majorization {d k : ℕ} (hkd : k ≤ d) {p : ℝ
   have hlog : ∀ m ≤ k, ∏ j ∈ Finset.range m, a j ≤ ∏ j ∈ Finset.range m, b j := by
     intro m hm
     have hmd : m ≤ d := hm.trans hkd
-    have h1 := thompson_exp_log_majorization hmd hA hB hAB hMid
+    have h1 := thompson_exp_log_majorization_aux hmd hA hB hAB hMid
     have hprod_a : ∏ j ∈ Finset.range m, a j =
         ∏ j : Fin m, hAB.eigenvalues₀ ((j.castLE hmd).cast (Fintype.card_fin d).symm) := by
       rw [← Fin.prod_univ_eq_prod_range a m]
@@ -340,15 +372,28 @@ theorem thompson_exp_rpow_weak_majorization {d k : ℕ} (hkd : k ≤ d) {p : ℝ
     dsimp only [b]; rw [dite_eq_left (lt_of_lt_of_le j.2 hkd)]; rfl
   rwa [hsa, hsb] at hsum
 
+/-- **Weyl Log-to-`L_p` Weak Majorization (`p > 0`, All `k ≤ d`):**
+Proves Hermiticity and `∑_{j < k} λ_j(e^{A + B})^p ≤ ∑_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})^p`. -/
+theorem thompson_exp_rpow_weak_majorization {d k : ℕ} (hkd : k ≤ d) {p : ℝ} (hp : 0 < p)
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p ≤
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p :=
+  ⟨matrixExp_isHermitian (hA.add hB), exp_mid_isHermitian hA hB,
+    thompson_exp_rpow_weak_majorization_aux hkd hp hA hB _ _⟩
+
 /-- **Thompson All-`d` Weak Majorization (`p = 1`):**
-`∑_{j < k} λ_j(e^{A + B}) ≤ ∑_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
+Proves Hermiticity and `∑_{j < k} λ_j(e^{A + B}) ≤ ∑_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})`. -/
 theorem thompson_exp_weak_majorization {d k : ℕ} (hkd : k ≤ d)
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
-    ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-      ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
-  simpa only [Real.rpow_one] using thompson_exp_rpow_weak_majorization hkd zero_lt_one hA hB hAB hMid
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) :=
+  ⟨matrixExp_isHermitian (hA.add hB), exp_mid_isHermitian hA hB, by
+    simpa only [Real.rpow_one] using
+      thompson_exp_rpow_weak_majorization_aux hkd zero_lt_one hA hB _ _⟩
 
 end ThompsonLogMajorization
 
@@ -442,7 +487,7 @@ private lemma exists_proj_trace_eq_sum_eigenvalues {d k : ℕ} (X : Matrix (Fin 
 /-- **Schur Real-Part Majorization , Step 2):**
 For all `d : ℕ`, all Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ`, and all `k ≤ d`:
 `∑_{j < k} λ_j(e^{A/2} e^B e^{A/2}) ≤ ∑_{j < k} λ_j((e^A e^B + e^B e^A) / 2)`. -/
-theorem exp_product_real_part_majorization {d k : ℕ} (hkd : k ≤ d)
+private lemma exp_product_real_part_majorization_aux {d k : ℕ} (hkd : k ≤ d)
     {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
     (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian) :
@@ -535,35 +580,51 @@ theorem exp_product_real_part_majorization {d k : ℕ} (hkd : k ≤ d)
   rw [hlhs_eq, hrhs_eq] at hkf
   exact hkf
 
-/-- **Full All-`d` Exponential Majorization Chain:**
-For EVERY `d : ℕ` and EVERY pair of Hermitian matrices `A, B : Matrix (Fin d) (Fin d) ℂ`:
-1. Full log-majorization `λ(e^{A + B}) ≺_log λ(e^{A / 2} e^B e^{A / 2})`:
-   `∏_{j < k} λ_j(e^{A + B}) ≤ ∏_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})` (`∀ k ≤ d`)
-   and exact determinant equality at `k = d`:
-   `∏_{j < d} λ_j(e^{A + B}) = ∏_{j < d} λ_j(e^{A / 2} e^B e^{A / 2})`;
-2. Weak majorization: `∑_{j < k} λ_j(e^{A + B}) ≤ ∑_{j < k} λ_j(e^{A / 2} e^B e^{A / 2}) ≤ ∑_{j < k} λ_j(Re(e^A e^B))` (`∀ k ≤ d`);
-3. Full trace equality on the second link: `Re tr(e^{A / 2} e^B e^{A / 2}) = Re tr(Re(e^A e^B))`. -/
-theorem all_dim_exp_majorization_chain {d : ℕ}
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
-    (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian) :
-    (∀ (k : ℕ) (hkd : k ≤ d),
-      ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
-    (∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
-      ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm)) ∧
-    (∀ (k : ℕ) (hkd : k ≤ d),
-      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ∧
+/-- **Schur Real-Part Majorization Link (`λ(e^{A/2} e^B e^{A/2}) ≺_w λ(Re(e^A e^B))`):**
+Proves Hermiticity and `∑_{j < k} λ_j(e^{A/2} e^B e^{A/2}) ≤ ∑_{j < k} λ_j(Re(e^A e^B))`. -/
+theorem exp_product_real_part_majorization {d k : ℕ} (hkd : k ≤ d)
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
+      (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian),
       ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
-    ((matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).trace).re =
-      (((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).trace).re := by
-  refine ⟨fun k hkd => thompson_exp_log_majorization hkd hA hB hAB hMid,
-    thompson_exp_det_eq hA hB hAB hMid,
-    fun k hkd => ⟨thompson_exp_weak_majorization hkd hA hB hAB hMid,
-      exp_product_real_part_majorization hkd hA hB hMid hRe⟩, ?_⟩
+        ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) :=
+  ⟨exp_mid_isHermitian hA hB, exp_re_isHermitian hA hB,
+    exp_product_real_part_majorization_aux hkd hA hB _ _⟩
+
+/-- **Full All-`d` Exponential Majorization Chain:**
+For EVERY `d : ℕ` and EVERY pair of Hermitian matrices `A, B : Matrix (Fin d) (Fin d) ℂ`,
+proves Hermiticity of `e^{A+B}`, `e^{A/2} e^B e^{A/2}`, and `Re(e^A e^B)`, together with:
+1. Full log-majorization `λ(e^{A + B}) ≺_log λ(e^{A / 2} e^B e^{A / 2})` (including `k = d` det equality);
+2. Weak majorization `λ(e^{A + B}) ≺_w λ(e^{A / 2} e^B e^{A / 2}) ≺ λ(Re(e^A e^B))`;
+3. Full trace equality on the second link. -/
+theorem all_dim_exp_majorization_chain {d : ℕ}
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
+      (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian),
+      (∀ (k : ℕ) (hkd : k ≤ d),
+        ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
+      (∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
+        ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm)) ∧
+      (∀ (k : ℕ) (hkd : k ≤ d),
+        ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ∧
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
+      ((matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).trace).re =
+        (((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).trace).re := by
+  have hAB : (matrixExp (A + B)).IsHermitian := matrixExp_isHermitian (hA.add hB)
+  have hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian :=
+    exp_mid_isHermitian hA hB
+  have hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian :=
+    exp_re_isHermitian hA hB
+  refine ⟨hAB, hMid, hRe,
+    fun k hkd => thompson_exp_log_majorization_aux hkd hA hB hAB hMid,
+    thompson_exp_det_eq_aux hA hB hAB hMid,
+    fun k hkd => ⟨by simpa only [Real.rpow_one] using
+        thompson_exp_rpow_weak_majorization_aux hkd zero_lt_one hA hB hAB hMid,
+      exp_product_real_part_majorization_aux hkd hA hB hMid hRe⟩, ?_⟩
   have hEa2 : matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp ((2 : ℂ)⁻¹ • A) = matrixExp A := by
     rw [← matrixExp_add_of_commute (Commute.refl _), ← add_smul]; norm_num
   have h1 : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).trace =
@@ -591,18 +652,8 @@ example :
     rw [Matrix.IsHermitian]; ext i j; fin_cases i <;> fin_cases j <;> simp [A, Matrix.conjTranspose_apply]
   have hB : B.IsHermitian := by
     rw [Matrix.IsHermitian]; ext i j; fin_cases i <;> fin_cases j <;> simp [B, Matrix.conjTranspose_apply]
-  have hA2 : ((2 : ℂ)⁻¹ • A).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, hA.eq]; congr 1; simp
-  have hAB : (matrixExp (A + B)).IsHermitian := matrixExp_isHermitian (hA.add hB)
-  have hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
-      (matrixExp_isHermitian hA2).eq, (matrixExp_isHermitian hB).eq, Matrix.mul_assoc]
-  have hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,
-      Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
-      (matrixExp_isHermitian hA).eq, (matrixExp_isHermitian hB).eq, add_comm]
-    congr 1; simp
-  refine ⟨?_, (all_dim_exp_majorization_chain hA hB hAB hMid hRe).2.2.2⟩
+  obtain ⟨_, _, _, _, _, _, htr⟩ := all_dim_exp_majorization_chain hA hB
+  refine ⟨?_, htr⟩
   intro h
   have h01 := congrFun (congrFun h 0) 1
   simp [A, B, Matrix.mul_apply, Fin.sum_univ_two] at h01

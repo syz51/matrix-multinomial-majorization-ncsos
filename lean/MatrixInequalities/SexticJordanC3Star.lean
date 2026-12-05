@@ -351,6 +351,109 @@ theorem sextic_unsplit_23_48_dual_ceiling :
     rw [h]; positivity
   · intro z0 z1; norm_num
 
+/-- **Formal Weak-Duality Impossibility for Unsplit Degree-6 NC-SOS (`c ≤ 23 / 48`):**
+For ANY `c : ℝ` and ANY finite lists of real coefficient vectors across the four complete
+unsplit degree-3 bases:
+- `vs` on `(A³, A B², B A B, B² A)` (even-in-`B` degree-3 words),
+- `us` on `(A² B, A B A, B A², B³)` (odd-in-`B` degree-3 words),
+- `ws` on `(R A² R, R B² R)` (`R`-weighted even-in-`B` degree-2 words, `A = R²`),
+- `zs` on `(R A B R, R B A R)` (`R`-weighted odd-in-`B` degree-2 words),
+if their formal cyclic degree-6 trace word expansion matches the eight cyclic word coefficients
+of `‖(A + i B)³‖_F² - c Re tr(A⁶)`, then `c ≤ 23 / 48`. -/
+theorem sextic_unsplit_23_48_sos_impossibility (c : ℝ)
+    (vs : List (ℝ × ℝ × ℝ × ℝ)) (us : List (ℝ × ℝ × ℝ × ℝ))
+    (ws : List (ℝ × ℝ)) (zs : List (ℝ × ℝ))
+    (hA6 : (vs.map fun v => v.1 ^ 2).sum + (ws.map fun w => w.1 ^ 2).sum = 1 - c)
+    (hA4B2 : (vs.map fun v => 2 * v.1 * (v.2.1 + v.2.2.2)).sum +
+        (us.map fun u => u.1 ^ 2 + u.2.2.1 ^ 2).sum +
+        (ws.map fun w => 2 * w.1 * w.2).sum = -2)
+    (hA3BAB : (vs.map fun v => 2 * v.1 * v.2.2.1).sum +
+        (us.map fun u => 2 * u.2.1 * (u.1 + u.2.2.1)).sum +
+        (zs.map fun z => z.1 ^ 2 + z.2 ^ 2).sum = 2)
+    (hA2BA2B : (us.map fun u => 2 * u.1 * u.2.2.1 + u.2.1 ^ 2).sum +
+        (zs.map fun z => 2 * z.1 * z.2).sum = 3)
+    (hAB2AB2 : (vs.map fun v => 2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2).sum +
+        (ws.map fun w => w.2 ^ 2).sum = 3)
+    (hA2B4 : (vs.map fun v => v.2.1 ^ 2 + v.2.2.2 ^ 2).sum +
+        (us.map fun u => 2 * u.2.2.2 * (u.1 + u.2.2.1)).sum = -2)
+    (hAB3AB : (vs.map fun v => 2 * v.2.2.1 * (v.2.1 + v.2.2.2)).sum +
+        (us.map fun u => 2 * u.2.1 * u.2.2.2).sum = 2)
+    (hB6 : (us.map fun u => u.2.2.2 ^ 2).sum = 1) :
+    c ≤ 23 / 48 := by
+  have _ := (hA3BAB, hA2BA2B, hAB3AB)
+  have hlist_nonneg : ∀ {α : Type} (l : List α) (f : α → ℝ),
+      (∀ x ∈ l, 0 ≤ f x) → 0 ≤ (l.map f).sum := by
+    intro α l f hf
+    induction l with
+    | nil => simp
+    | cons hd tl ih =>
+      simp only [List.map_cons, List.sum_cons]
+      exact add_nonneg (hf hd (by simp)) (ih fun x hx => hf x (by simp [hx]))
+  have hv_sum : 0 ≤ (vs.map fun v =>
+      v.1 ^ 2 + (5 / 12 : ℝ) * (2 * v.1 * (v.2.1 + v.2.2.2))
+      + (25 / 144 : ℝ) * (2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2)
+      + (5 / 24 : ℝ) * (v.2.1 ^ 2 + v.2.2.2 ^ 2)).sum := by
+    refine hlist_nonneg vs _ fun v _ => ?_
+    have hq : v.1 ^ 2 + (5 / 12 : ℝ) * (2 * v.1 * (v.2.1 + v.2.2.2))
+        + (25 / 144 : ℝ) * (2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2)
+        + (5 / 24 : ℝ) * (v.2.1 ^ 2 + v.2.2.2 ^ 2) =
+      (v.1 + (5 / 12 : ℝ) * (v.2.1 + v.2.2.2)) ^ 2 + (5 / 144 : ℝ) * (v.2.1 ^ 2 + v.2.2.2 ^ 2)
+        + (25 / 144 : ℝ) * v.2.2.1 ^ 2 := by ring
+    rw [hq]; positivity
+  have hu_sum : 0 ≤ (us.map fun u =>
+      (5 / 12 : ℝ) * (u.1 ^ 2 + u.2.2.1 ^ 2)
+      + (5 / 24 : ℝ) * (2 * u.2.2.2 * (u.1 + u.2.2.1))
+      + (5 / 24 : ℝ) * u.2.2.2 ^ 2).sum := by
+    refine hlist_nonneg us _ fun u _ => ?_
+    have hq : (5 / 12 : ℝ) * (u.1 ^ 2 + u.2.2.1 ^ 2)
+        + (5 / 24 : ℝ) * (2 * u.2.2.2 * (u.1 + u.2.2.1))
+        + (5 / 24 : ℝ) * u.2.2.2 ^ 2 =
+      (5 / 12 : ℝ) * ((u.1 + (1 / 2 : ℝ) * u.2.2.2) ^ 2 + (u.2.2.1 + (1 / 2 : ℝ) * u.2.2.2) ^ 2) := by
+      ring
+    rw [hq]; positivity
+  have hw_sum : 0 ≤ (ws.map fun w =>
+      w.1 ^ 2 + (5 / 12 : ℝ) * (2 * w.1 * w.2) + (25 / 144 : ℝ) * w.2 ^ 2).sum := by
+    refine hlist_nonneg ws _ fun w _ => ?_
+    have hq : w.1 ^ 2 + (5 / 12 : ℝ) * (2 * w.1 * w.2) + (25 / 144 : ℝ) * w.2 ^ 2 =
+      (w.1 + (5 / 12 : ℝ) * w.2) ^ 2 := by ring
+    rw [hq]; positivity
+  have hmap_add : ∀ {α : Type} (l : List α) (f g : α → ℝ),
+      (l.map fun x => f x + g x).sum = (l.map f).sum + (l.map g).sum := by
+    intro α l f g
+    induction l with
+    | nil => simp
+    | cons hd tl ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  have hmap_mul : ∀ {α : Type} (l : List α) (k : ℝ) (f : α → ℝ),
+      (l.map fun x => k * f x).sum = k * (l.map f).sum := by
+    intro α l k f
+    induction l with
+    | nil => simp
+    | cons hd tl ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  have hv_lin : (vs.map fun v =>
+      v.1 ^ 2 + (5 / 12 : ℝ) * (2 * v.1 * (v.2.1 + v.2.2.2))
+      + (25 / 144 : ℝ) * (2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2)
+      + (5 / 24 : ℝ) * (v.2.1 ^ 2 + v.2.2.2 ^ 2)).sum =
+      (vs.map fun v => v.1 ^ 2).sum
+      + (5 / 12 : ℝ) * (vs.map fun v => 2 * v.1 * (v.2.1 + v.2.2.2)).sum
+      + (25 / 144 : ℝ) * (vs.map fun v => 2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2).sum
+      + (5 / 24 : ℝ) * (vs.map fun v => v.2.1 ^ 2 + v.2.2.2 ^ 2).sum := by
+    rw [hmap_add, hmap_add, hmap_add, hmap_mul, hmap_mul, hmap_mul]
+  have hu_lin : (us.map fun u =>
+      (5 / 12 : ℝ) * (u.1 ^ 2 + u.2.2.1 ^ 2)
+      + (5 / 24 : ℝ) * (2 * u.2.2.2 * (u.1 + u.2.2.1))
+      + (5 / 24 : ℝ) * u.2.2.2 ^ 2).sum =
+      (5 / 12 : ℝ) * (us.map fun u => u.1 ^ 2 + u.2.2.1 ^ 2).sum
+      + (5 / 24 : ℝ) * (us.map fun u => 2 * u.2.2.2 * (u.1 + u.2.2.1)).sum
+      + (5 / 24 : ℝ) * (us.map fun u => u.2.2.2 ^ 2).sum := by
+    rw [hmap_add, hmap_add, hmap_mul, hmap_mul, hmap_mul]
+  have hw_lin : (ws.map fun w =>
+      w.1 ^ 2 + (5 / 12 : ℝ) * (2 * w.1 * w.2) + (25 / 144 : ℝ) * w.2 ^ 2).sum =
+      (ws.map fun w => w.1 ^ 2).sum
+      + (5 / 12 : ℝ) * (ws.map fun w => 2 * w.1 * w.2).sum
+      + (25 / 144 : ℝ) * (ws.map fun w => w.2 ^ 2).sum := by
+    rw [hmap_add, hmap_add, hmap_mul, hmap_mul]
+  linarith [hv_sum, hu_sum, hw_sum, hv_lin, hu_lin, hw_lin, hA6, hA4B2, hAB2AB2, hA2B4, hB6]
+
 end SexticMain
 
 /-! ## Concrete Non-Vacuity Witnesses -/

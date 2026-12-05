@@ -84,6 +84,28 @@ theorem sextic_unsplit_23_48_dual_ceiling :
     ∧ (∀ z0 z1 : ℝ, tA3BAB * (z0 ^ 2 + z1 ^ 2) + 2 * tA2BA2B * z0 * z1 ≥ 0) := by
   sorry
 
+theorem sextic_unsplit_23_48_sos_impossibility (c : ℝ)
+    (vs : List (ℝ × ℝ × ℝ × ℝ)) (us : List (ℝ × ℝ × ℝ × ℝ))
+    (ws : List (ℝ × ℝ)) (zs : List (ℝ × ℝ))
+    (hA6 : (vs.map fun v => v.1 ^ 2).sum + (ws.map fun w => w.1 ^ 2).sum = 1 - c)
+    (hA4B2 : (vs.map fun v => 2 * v.1 * (v.2.1 + v.2.2.2)).sum +
+        (us.map fun u => u.1 ^ 2 + u.2.2.1 ^ 2).sum +
+        (ws.map fun w => 2 * w.1 * w.2).sum = -2)
+    (hA3BAB : (vs.map fun v => 2 * v.1 * v.2.2.1).sum +
+        (us.map fun u => 2 * u.2.1 * (u.1 + u.2.2.1)).sum +
+        (zs.map fun z => z.1 ^ 2 + z.2 ^ 2).sum = 2)
+    (hA2BA2B : (us.map fun u => 2 * u.1 * u.2.2.1 + u.2.1 ^ 2).sum +
+        (zs.map fun z => 2 * z.1 * z.2).sum = 3)
+    (hAB2AB2 : (vs.map fun v => 2 * v.2.1 * v.2.2.2 + v.2.2.1 ^ 2).sum +
+        (ws.map fun w => w.2 ^ 2).sum = 3)
+    (hA2B4 : (vs.map fun v => v.2.1 ^ 2 + v.2.2.2 ^ 2).sum +
+        (us.map fun u => 2 * u.2.2.2 * (u.1 + u.2.2.1)).sum = -2)
+    (hAB3AB : (vs.map fun v => 2 * v.2.2.1 * (v.2.1 + v.2.2.2)).sum +
+        (us.map fun u => 2 * u.2.1 * u.2.2.2).sum = 2)
+    (hB6 : (us.map fun u => u.2.2.2 ^ 2).sum = 1) :
+    c ≤ 23 / 48 := by
+  sorry
+
 theorem octic_ncsos_5_64_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
@@ -120,7 +142,10 @@ theorem shifted_quartic_sharpness_witness_psd :
     let s : ℝ := Real.sqrt (3 / 2)
     let B : Matrix (Fin 2) (Fin 2) ℂ := !![0, (s : ℂ); (s : ℂ), 0]
     let V := A + Complex.I • B
-    A.IsHermitian ∧ B.IsHermitian ∧ (A + (1 / 2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef ∧
+    ∃ hA : A.IsHermitian, B.IsHermitian ∧
+      (A + (1 / 2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef ∧
+      (∑ i : Fin 2, hA.eigenvalues i ^ 4) -
+        2 * (1 / 2 : ℝ) ^ 2 * (∑ i : Fin 2, (max (hA.eigenvalues i) 0) ^ 2) = frobSq (V * V) ∧
       frobSq (V * V) = (1225 / 16 : ℝ) := by
   sorry
 
@@ -135,9 +160,8 @@ theorem sextic_c3star_2x2_sharpness_witness :
       frobSq (V * V * V) = ((73 - 13 * Real.sqrt 13) / 54 : ℝ) * ((A3 * A3).trace).re := by
   sorry
 
-theorem octic_2x2_trace_orth_lower_bound {A B : Matrix (Fin 2) (Fin 2) ℂ}
-    (hA : A.PosSemidef) (hA_ne : A ≠ 0) (hB : B.IsHermitian)
-    (hB_tr : B.trace = 0) (hAB_tr : (A * B).trace = 0) :
+theorem octic_2x2_lower_bound {A B : Matrix (Fin 2) (Fin 2) ℂ}
+    (hA : A.PosSemidef) (hA_ne : A ≠ 0) (hB : B.IsHermitian) :
     let V := A + Complex.I • B
     let A4 := (A * A) * (A * A)
     (877 / 10000 : ℝ) * ((A4 * A4).trace).re < frobSq ((V * V) * (V * V)) := by
@@ -175,7 +199,7 @@ theorem octic_indefinite_U4_witness :
     let A4 := A2 * A2
     A.IsHermitian ∧ B.IsHermitian ∧ A + Complex.I • B = U4 ∧
       frobSq (((A + Complex.I • B) * (A + Complex.I • B)) * ((A + Complex.I • B) * (A + Complex.I • B))) = 0 ∧
-      0 < ((A4 * A4).trace).re := by
+      ((A4 * A4).trace).re = (1641 / 64 : ℝ) := by
   sorry
 
 end NCSOSStatements

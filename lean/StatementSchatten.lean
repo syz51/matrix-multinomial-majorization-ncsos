@@ -27,11 +27,12 @@ theorem contraction_self_commutator_parallelogram_psd {n : Type u} [Fintype n] [
   sorry
 
 theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
-    {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef)
-    (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
-    (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
-    (hS2 : (S * S).IsHermitian) (j : Fin (Fintype.card n)) :
-    hSub.eigenvalues₀ j ≤ hS2.eigenvalues₀ j ∧ hMir.eigenvalues₀ j ≤ hS2.eigenvalues₀ j := by
+    {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef) :
+    ∃ (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
+      (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
+      (hS2 : (S * S).IsHermitian),
+      ∀ j : Fin (Fintype.card n),
+        hSub.eigenvalues₀ j ≤ hS2.eigenvalues₀ j ∧ hMir.eigenvalues₀ j ≤ hS2.eigenvalues₀ j := by
   sorry
 
 theorem contraction_parallelogram_schatten_ge_two_psd {n : Type u} [Fintype n] [DecidableEq n]
@@ -118,6 +119,19 @@ end SchattenStatements
 namespace LibF
 
 section HermitianSandwichStatements
+
+theorem hermitian_sandwich_block_projection_bound {n : Type u} [Fintype n] [DecidableEq n]
+    {S H Ep Em : Matrix n n ℂ} (hS : S.PosSemidef) (hH : H.IsHermitian)
+    (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
+    (hEph : Ep.IsHermitian) (hEpid : Ep * Ep = Ep)
+    (hEmh : Em.IsHermitian) (hEmid : Em * Em = Em)
+    (hEpEm : Ep * Em = 0) {rp rm : ℕ}
+    (htr_p : (Ep.trace).re = (rp : ℝ)) (htr_m : (Em.trace).re = (rm : ℝ))
+    (hr : rp + rm ≤ Fintype.card n) :
+    ((Ep * (S * S - (2 : ℂ) • (H * H))).trace).re -
+      ((Em * (S * S - (2 : ℂ) • (H * H))).trace).re ≤
+      matrixKyFanNorm (S * S) (rp + rm) := by
+  sorry
 
 theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
     (hS : S.PosSemidef) (hH : H.IsHermitian)

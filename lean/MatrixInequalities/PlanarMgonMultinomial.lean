@@ -382,7 +382,9 @@ For every `m ≥ 3`, the regular `2 × 2` planar `m`-gon POVM `A_r = mgonMatrix 
 (equivalently relative deficit `(3 / m²) cot²(π / m)`). -/
 theorem planar_mgon_ordered_multinomial_exact {m : ℕ} (hm : 3 ≤ m) :
     let S := ∑ r : Fin m, mgonMatrix m r
-    ((S * S * S * S).trace).re = 2 ∧
+    (∀ r : Fin m, (mgonMatrix m r).PosSemidef) ∧
+      S = 1 ∧
+      ((S * S * S * S).trace).re = 2 ∧
       orderedQuarticMultinomialSum (mgonMatrix m) =
         2 - (6 / (m : ℝ) ^ 2) * (Real.cos (Real.pi / (m : ℝ)) / Real.sin (Real.pi / (m : ℝ))) ^ 2 ∧
       ((S * S * S * S).trace).re - orderedQuarticMultinomialSum (mgonMatrix m) =
@@ -579,7 +581,7 @@ theorem planar_mgon_ordered_multinomial_exact {m : ℕ} (hm : 3 ≤ m) :
     field_simp [hm0, hsin_ne]
     rw [hcos]
     ring
-  refine ⟨htrS4, hM4, ?_⟩
+  refine ⟨fun r => mgonMatrix_posSemidef r, hS1, htrS4, hM4, ?_⟩
   rw [htrS4, hM4]; ring
 
 end PlanarMgonPOVM
@@ -593,6 +595,6 @@ example :
       orderedQuarticMultinomialSum (mgonMatrix 5) =
         2 - (6 / (5 : ℝ) ^ 2) * (Real.cos (Real.pi / 5) / Real.sin (Real.pi / 5)) ^ 2 := by
   have h := planar_mgon_ordered_multinomial_exact (m := 5) (by omega)
-  exact ⟨fun r => mgonMatrix_posSemidef r, sum_mgonMatrix_eq_one (by omega), h.2.1⟩
+  exact ⟨h.1, h.2.1, h.2.2.2.1⟩
 
 end MatrixInequalities

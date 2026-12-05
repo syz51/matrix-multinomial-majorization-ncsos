@@ -62,6 +62,7 @@ theorem multinomial4_planar_4gon_sharpness_psd :
     let A3 : Matrix (Fin 2) (Fin 2) ℂ := !![(1 / 2 : ℂ), -(1 / 2 : ℂ); -(1 / 2 : ℂ), (1 / 2 : ℂ)]
     let S := A0 + A1 + A2 + A3
     A0.PosSemidef ∧ A1.PosSemidef ∧ A2.PosSemidef ∧ A3.PosSemidef ∧
+      S = (2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
       ((S * S * S * S).trace).re = 32 ∧
       multinomial4QuarticSum A0 A1 A2 A3 = 26 ∧
       multinomial4QuarticSum A0 A1 A2 A3 = (13 / 16 : ℝ) * ((S * S * S * S).trace).re := by
@@ -81,7 +82,9 @@ theorem orderedQuarticMultinomialSum_four {n : Type u} [Fintype n] (A : Fin 4 �
 
 theorem planar_mgon_ordered_multinomial_exact {m : ℕ} (hm : 3 ≤ m) :
     let S := ∑ r : Fin m, mgonMatrix m r
-    ((S * S * S * S).trace).re = 2 ∧
+    (∀ r : Fin m, (mgonMatrix m r).PosSemidef) ∧
+      S = 1 ∧
+      ((S * S * S * S).trace).re = 2 ∧
       orderedQuarticMultinomialSum (mgonMatrix m) =
         2 - (6 / (m : ℝ) ^ 2) * (Real.cos (Real.pi / (m : ℝ)) / Real.sin (Real.pi / (m : ℝ))) ^ 2 ∧
       ((S * S * S * S).trace).re - orderedQuarticMultinomialSum (mgonMatrix m) =

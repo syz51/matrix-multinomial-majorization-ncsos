@@ -16,6 +16,7 @@ import Headline
 #print axioms MatrixInequalities.contraction_parallelogram_schatten_one_psd
 #print axioms MatrixInequalities.contraction_parallelogram_opNorm_psd
 #print axioms MatrixInequalities.unsymmetrized_sp_witnesses_schatten
+#print axioms MatrixInequalities.LibF.hermitian_sandwich_block_projection_bound
 #print axioms MatrixInequalities.LibF.hermitian_sandwich_kyFan_le
 #print axioms MatrixInequalities.LibF.hermitian_sandwich_schatten_rpow_le
 #print axioms MatrixInequalities.hermitian_sandwich_pow1_counterexample
@@ -39,13 +40,14 @@ import Headline
 #print axioms MatrixInequalities.sextic_ncsos_23_48_inequality
 #print axioms MatrixInequalities.sextic_jordan_exact_c3star_inequality
 #print axioms MatrixInequalities.sextic_unsplit_23_48_dual_ceiling
+#print axioms MatrixInequalities.sextic_unsplit_23_48_sos_impossibility
 #print axioms MatrixInequalities.octic_ncsos_5_64_inequality
 #print axioms MatrixInequalities.octic_jordan_831_10000_inequality
 #print axioms MatrixInequalities.decic_unsplit_69_10000_inequality
 #print axioms MatrixInequalities.nilpotent_upper_ones_sharp_all_r
 #print axioms MatrixInequalities.shifted_quartic_sharpness_witness_psd
 #print axioms MatrixInequalities.sextic_c3star_2x2_sharpness_witness
-#print axioms MatrixInequalities.octic_2x2_trace_orth_lower_bound
+#print axioms MatrixInequalities.octic_2x2_lower_bound
 #print axioms MatrixInequalities.octic_3x3_matrix_upper_witness
 #print axioms MatrixInequalities.sextic_indefinite_U3_witness
 #print axioms MatrixInequalities.octic_indefinite_U4_witness

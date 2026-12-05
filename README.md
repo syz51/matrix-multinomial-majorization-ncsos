@@ -5,7 +5,7 @@
 
 **[Read the Paper (PDF)](paper/matrix-multinomial-majorization-ncsos.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
-This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 48 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
+This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 50 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
 ## Main Results
 
@@ -43,11 +43,11 @@ We prove the sharp all-order nilpotent real-part barrier ($`U^r = 0`$, $`I + U +
 
 $$c_3^{\ast} \mathrm{Re}\mathrm{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000} \mathrm{Re}\mathrm{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000} \mathrm{Re}\mathrm{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
 
-with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an octic $`n = 3 < n = 2`$ strict separation (`< 832/10000` vs. `> 877/10000`) on the trace-orthogonal slice $`\mathrm{tr}(B) = \mathrm{tr}(AB) = 0`$, and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
+with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an unconstrained octic $`n = 3 < n = 2`$ strict dimension drop (`< 832/10000` vs. `> 877/10000` over all nonzero $`2 \times 2`$ PSD $`A`$ and arbitrary Hermitian $`B`$), and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
 
 ## Five-Kernel, Three-Language Verification Architecture
 
-Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) verifies all **48 theorem declarations** across four parallel sharded comparator configs (`comparator-multinomial.json`, `comparator-schatten.json`, `comparator-majorization.json`, `comparator-ncsos.json`) plus [`lean/Headline.lean`](lean/Headline.lean) using **five independent Lean 4 kernels in three programming languages**:
+Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) verifies all **50 theorem declarations** across four parallel sharded comparator configs (`comparator-multinomial.json`, `comparator-schatten.json`, `comparator-majorization.json`, `comparator-ncsos.json`) plus [`lean/Headline.lean`](lean/Headline.lean) using **five independent Lean 4 kernels in three programming languages**:
 
 | Kernel | Language | Tool & Verification Mode |
 | :--- | :--- | :--- |
@@ -86,7 +86,7 @@ matrix-multinomial-majorization-ncsos/
 │       ├── FormalMath/                 # Apache-2.0 exterior/compound & von Neumann support
 │       ├── LibOp/ & LibF/              # Schatten norms, Clarkson, Douglas, Lie-Trotter, sandwich
 │       ├── *.lean                      # Zero-sorry proof modules for all 4 pillars
-│       └── VerifyAxioms.lean           # #print axioms audit on all 48 + 5 headline theorems
+│       └── VerifyAxioms.lean           # #print axioms audit on all 50 + 5 headline theorems
 └── scripts/
     ├── pyproject.toml
     ├── uv.lock

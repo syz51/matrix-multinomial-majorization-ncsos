@@ -298,6 +298,7 @@ theorem multinomial4_planar_4gon_sharpness_psd :
     let A3 : Matrix (Fin 2) (Fin 2) ℂ := !![(1 / 2 : ℂ), -(1 / 2 : ℂ); -(1 / 2 : ℂ), (1 / 2 : ℂ)]
     let S := A0 + A1 + A2 + A3
     A0.PosSemidef ∧ A1.PosSemidef ∧ A2.PosSemidef ∧ A3.PosSemidef ∧
+      S = (2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) ∧
       ((S * S * S * S).trace).re = 32 ∧
       multinomial4QuarticSum A0 A1 A2 A3 = 26 ∧
       multinomial4QuarticSum A0 A1 A2 A3 = (13 / 16 : ℝ) * ((S * S * S * S).trace).re := by
@@ -314,8 +315,10 @@ theorem multinomial4_planar_4gon_sharpness_psd :
   have hA3 : A3 * A3ᴴ = A3 := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [A3, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_ofNat] <;> norm_num
+  have hS2 : S = (2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+    ext i j; fin_cases i <;> fin_cases j <;> (simp [S, A0, A1, A2, A3]; norm_num)
   rw [hA0, hA1, hA2, hA3, m4Multinomial_eq_multinomial4QuarticSum] at hsh
-  refine ⟨?_, ?_, ?_, ?_, hsh.1, hsh.2.1, hsh.2.2⟩
+  refine ⟨?_, ?_, ?_, ?_, hS2, hsh.1, hsh.2.1, hsh.2.2⟩
   · rw [← hA0]; simpa using Matrix.posSemidef_conjTranspose_mul_self A0ᴴ
   · rw [← hA1]; simpa using Matrix.posSemidef_conjTranspose_mul_self A1ᴴ
   · rw [← hA2]; simpa using Matrix.posSemidef_conjTranspose_mul_self A2ᴴ

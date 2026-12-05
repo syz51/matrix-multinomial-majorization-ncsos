@@ -192,6 +192,227 @@ section HermitianSandwichMajorization
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
+/-- **Lemma 6 (Spectral Mirror & Block-Cancellation Projection Bound):**
+For any `S ≥ 0`, Hermitian `H` with `S ± H ≥ 0`, and any orthogonal projections `Ep, Em` with
+`Ep * Em = 0`, `Re tr(Ep) = rp`, `Re tr(Em) = rm`, and `rp + rm ≤ Fintype.card n`:
+`Re tr(Ep (S² - 2 H²)) - Re tr(Em (S² - 2 H²)) ≤ F_{rp + rm}(S²)`. -/
+theorem hermitian_sandwich_block_projection_bound {n : Type u} [Fintype n] [DecidableEq n]
+    {S H Ep Em : Matrix n n ℂ} (hS : S.PosSemidef) (hH : H.IsHermitian)
+    (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
+    (hEph : Ep.IsHermitian) (hEpid : Ep * Ep = Ep)
+    (hEmh : Em.IsHermitian) (hEmid : Em * Em = Em)
+    (hEpEm : Ep * Em = 0) {rp rm : ℕ}
+    (htr_p : (Ep.trace).re = (rp : ℝ)) (htr_m : (Em.trace).re = (rm : ℝ))
+    (hr : rp + rm ≤ Fintype.card n) :
+    ((Ep * (S * S - (2 : ℂ) • (H * H))).trace).re -
+      ((Em * (S * S - (2 : ℂ) • (H * H))).trace).re ≤
+      matrixKyFanNorm (S * S) (rp + rm) := by
+  have hSh : S.IsHermitian := hS.isHermitian
+  set X : Matrix n n ℂ := S * S - (2 : ℂ) • (H * H)
+  -- Block trace cancellation on Pperp = 1 - Ep.
+  set Pperp : Matrix n n ℂ := 1 - Ep
+  set Ssub : Matrix n n ℂ := Pperp * S * Pperp
+  set Hsub : Matrix n n ℂ := Pperp * H * Pperp
+  have hPperph : Pperp.IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hEph.eq]
+  have hPperpid : Pperp * Pperp = Pperp := by
+    dsimp only [Pperp]; rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, hEpid]; abel
+  have hstep2 : ((Ep * X).trace).re - ((Em * X).trace).re ≤
+      ((Ep * (S * S)).trace).re + ((Em * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re := by
+    have hcS := block_trace_cancel_step2 hSh hEph hEpid hEmh hEmid hEpEm
+    have hcH := block_trace_cancel_step2 hH hEph hEpid hEmh hEmid hEpEm
+    dsimp only at hcS hcH
+    have hexp_lhs : ((Ep * X).trace).re - ((Em * X).trace).re =
+        (((Ep * (S * S)).trace).re - ((Em * (S * S)).trace).re) -
+          2 * (((Ep * (H * H)).trace).re - ((Em * (H * H)).trace).re) := by
+      have h1 : Ep * X = Ep * (S * S) - (2 : ℂ) • (Ep * (H * H)) := by
+        dsimp only [X]; rw [Matrix.mul_sub, Matrix.mul_smul]
+      have h2 : Em * X = Em * (S * S) - (2 : ℂ) • (Em * (H * H)) := by
+        dsimp only [X]; rw [Matrix.mul_sub, Matrix.mul_smul]
+      rw [h1, h2, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
+        Complex.sub_re, Complex.sub_re]
+      simp [Complex.mul_re]; ring
+    have hexp_rhs : ((Em * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re =
+        2 * ((Em * (Hsub * Hsub)).trace).re - ((Em * (Ssub * Ssub)).trace).re := by
+      rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.trace_sub, Matrix.trace_smul, Complex.sub_re]
+      simp [Complex.mul_re]
+    have hS_le : frobSq (Ep * S * Ep) + frobSq (Ep * S * (Pperp - Em)) ≤ ((Ep * (S * S)).trace).re := by
+      have h1 := MatrixInequalities.hermitian_proj_trace_split hSh hEph hPperph hEpid hPperpid
+        (by dsimp only [Pperp]; abel)
+      have h2 := frobSq_sub_proj_le hSh hEph hEmh hEmid hEpEm
+      linarith
+    rw [hexp_lhs, hexp_rhs, hcS, hcH]
+    linarith [frobSq_nonneg (Ep * H * Ep), frobSq_nonneg (Ep * H * (Pperp - Em))]
+  -- Compressed sandwich Douglas factorization + spectral mirror + Hermitian Ky Fan trace bound.
+  have hSsub_psd : Ssub.PosSemidef := by
+    have : Ssub = Pperpᴴ * S * Pperp := by rw [hPperph.eq]
+    rw [this]; exact hS.conjTranspose_mul_mul_same Pperp
+  have hHsub_h : Hsub.IsHermitian := by
+    rw [Matrix.IsHermitian]
+    calc (Pperp * H * Pperp)ᴴ = Pperpᴴ * (Pperp * H)ᴴ := Matrix.conjTranspose_mul (Pperp * H) Pperp
+      _ = Pperpᴴ * (Hᴴ * Pperpᴴ) := by rw [Matrix.conjTranspose_mul Pperp H]
+      _ = Pperp * (H * Pperp) := by rw [hPperph.eq, hH.eq]
+      _ = Pperp * H * Pperp := (Matrix.mul_assoc Pperp H Pperp).symm
+  have hsub_plus : (Ssub + Hsub).PosSemidef := by
+    have : Ssub + Hsub = Pperpᴴ * (S + H) * Pperp := by
+      rw [hPperph.eq, Matrix.mul_add, Matrix.add_mul]
+    rw [this]; exact hplus.conjTranspose_mul_mul_same Pperp
+  have hsub_minus : (Ssub - Hsub).PosSemidef := by
+    have : Ssub - Hsub = Pperpᴴ * (S - H) * Pperp := by
+      dsimp only [Ssub, Hsub]
+      calc Pperp * S * Pperp - Pperp * H * Pperp
+          = (Pperp * S - Pperp * H) * Pperp := (Matrix.sub_mul _ _ _).symm
+        _ = Pperp * (S - H) * Pperp := by rw [← Matrix.mul_sub]
+        _ = Pperpᴴ * (S - H) * Pperp := by rw [hPperph.eq]
+    rw [this]; exact hminus.conjTranspose_mul_mul_same Pperp
+  obtain ⟨Rs, Ts, hRsh, _hTsh, hRs2, hTs_contr, hRsTsRs⟩ :=
+    hermitian_sandwich_douglas_factorization hSsub_psd hHsub_h hsub_plus hsub_minus
+  have hMsub_h : ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
+      Matrix.conjTranspose_mul Hsub Hsub, Matrix.conjTranspose_mul Ssub Ssub,
+      hHsub_h.eq, hSsub_psd.isHermitian.eq]
+    simp
+  have hSsub2_h : (Ssub * Ssub).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, hSsub_psd.isHermitian.eq]
+  have hmirror : ∀ j : Fin (Fintype.card n), hMsub_h.eigenvalues₀ j ≤ hSsub2_h.eigenvalues₀ j := fun j => by
+    have hH2 : (Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs) = Hsub * Hsub := by rw [hRsTsRs, hHsub_h.eq]
+    have hM_eq : (2 : ℂ) • ((Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs)) - (Rs * Rs) * (Rs * Rs) =
+        (2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub := by rw [hH2, hRs2]
+    have hS2_eq : (Rs * Rs) * (Rs * Rs) = Ssub * Ssub := by rw [hRs2]
+    have hM' : ((2 : ℂ) • ((Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs)) - (Rs * Rs) * (Rs * Rs)).IsHermitian :=
+      hM_eq.symm ▸ hMsub_h
+    have hS2' : ((Rs * Rs) * (Rs * Rs)).IsHermitian := hS2_eq.symm ▸ hSsub2_h
+    rw [eigenvalues₀_congr hM_eq.symm hMsub_h hM' j, eigenvalues₀_congr hS2_eq.symm hSsub2_h hS2' j]
+    exact mirror_eigenvalues₀_le hRsh hTs_contr hM' hS2' j
+  have hstep34 : ((Em * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re ≤
+      ∑ j : Fin (Fintype.card n), if j.1 < rm then hSsub2_h.eigenvalues₀ j else 0 := by
+    refine (re_trace_proj_mul_le_sum_eigenvalues₀ hEmh hEmid htr_m hMsub_h).trans ?_
+    refine Finset.sum_le_sum fun j _ => ?_
+    split_ifs
+    · exact hmirror j
+    · exact le_rfl
+  -- Positive eigenprojection `PE` of `Ssub²` orthogonal to `Ep`, compression dominance, global cap.
+  let eSub : Fin (Fintype.card n) ≃ n := Fintype.equivOfCardEq (Fintype.card_fin _)
+  have hSsub2_psd : (Ssub * Ssub).PosSemidef := by
+    have : Ssub * Ssub = Ssubᴴ * Ssub := by rw [hSsub_psd.isHermitian.eq]
+    rw [this]; exact Matrix.posSemidef_conjTranspose_mul_self Ssub
+  let Jpos : Finset n := Finset.univ.filter (fun i => (eSub.symm i).1 < rm ∧ 0 < hSsub2_h.eigenvalues i)
+  set US : Matrix n n ℂ := (hSsub2_h.eigenvectorUnitary : Matrix n n ℂ)
+  have hUS_mul : star US * US = 1 := Unitary.star_mul_self_of_mem hSsub2_h.eigenvectorUnitary.2
+  have hSsub2_spec : Ssub * Ssub = US * Matrix.diagonal (RCLike.ofReal ∘ hSsub2_h.eigenvalues) * star US := by
+    simpa [US, Unitary.conjStarAlgAut_apply] using hSsub2_h.spectral_theorem
+  let PE : Matrix n n ℂ := US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0) * star US
+  have hPEh : PE.IsHermitian := conjDiag_isHermitian US _ fun i => by split_ifs <;> simp
+  have hPEid : PE * PE = PE := conjDiag_indicator_mul_self hUS_mul Jpos
+  have hEpPE : Ep * PE = 0 := by
+    have hEpSsub : Ep * (Ssub * Ssub) = 0 := by
+      have hEpPperp : Ep * Pperp = 0 := by
+        dsimp only [Pperp]; rw [Matrix.mul_sub, Matrix.mul_one, hEpid, sub_self]
+      dsimp only [Ssub]
+      calc Ep * (Pperp * S * Pperp * (Pperp * S * Pperp))
+          = (Ep * Pperp) * (S * Pperp * (Pperp * S * Pperp)) := by simp only [Matrix.mul_assoc]
+        _ = 0 := by rw [hEpPperp, Matrix.zero_mul]
+    have hEpUS : Ep * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0)) = 0 := by
+      ext a b
+      simp only [Matrix.mul_apply, Matrix.diagonal_apply, Matrix.zero_apply]
+      by_cases hb : b ∈ Jpos
+      · have hpos : 0 < hSsub2_h.eigenvalues b := (Finset.mem_filter.mp hb).2.2
+        have heig : (Ssub * Ssub) *ᵥ US.col b = (hSsub2_h.eigenvalues b : ℂ) • US.col b := by
+          have h1 : (Ssub * Ssub) * US = US * Matrix.diagonal (RCLike.ofReal ∘ hSsub2_h.eigenvalues) := by
+            conv_lhs => rw [hSsub2_spec]
+            rw [Matrix.mul_assoc, Matrix.mul_assoc, hUS_mul, Matrix.mul_one]
+          ext c
+          have hc := congrFun (congrFun h1 c) b
+          simp only [Matrix.mul_apply, Matrix.diagonal_apply, mul_ite, mul_zero,
+            Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Function.comp_apply,
+            RCLike.ofReal_eq_complex_ofReal] at hc
+          simp only [Matrix.mulVec, dotProduct, Matrix.col_apply, Matrix.mul_apply,
+            Pi.smul_apply, smul_eq_mul]
+          rw [hc, mul_comm]
+        have hzero : (hSsub2_h.eigenvalues b : ℂ) • (Ep *ᵥ US.col b) = 0 := by
+          rw [← Matrix.mulVec_smul, ← heig, Matrix.mulVec_mulVec, hEpSsub, Matrix.zero_mulVec]
+        have hEpcol : Ep *ᵥ US.col b = 0 :=
+          (smul_eq_zero.mp hzero).resolve_left (Complex.ofReal_ne_zero.mpr hpos.ne')
+        have hrow := congrFun hEpcol a
+        have hrew : ∑ x : n, Ep a x * ∑ y : n, US x y * (if y = b then if y ∈ Jpos then (1 : ℂ) else 0 else 0) =
+            (Ep *ᵥ US.col b) a := by
+          simp only [Matrix.mulVec, dotProduct, Matrix.col_apply]
+          refine Finset.sum_congr rfl fun x _ => ?_
+          rw [Finset.sum_eq_single b]
+          · simp [hb]
+          · intro y _ hyb; simp [hyb]
+          · intro h; exact absurd (Finset.mem_univ b) h
+        rw [hrew, hrow]; rfl
+      · refine Finset.sum_eq_zero fun x _ => ?_
+        have : ∑ y : n, US x y * (if y = b then if y ∈ Jpos then (1 : ℂ) else 0 else 0) = 0 :=
+          Finset.sum_eq_zero fun y _ => by by_cases hyb : y = b <;> simp [hyb, hb]
+        rw [this, mul_zero]
+    dsimp only [PE]
+    calc Ep * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0) * star US)
+        = (Ep * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0))) * star US := by
+          simp only [Matrix.mul_assoc]
+      _ = 0 := by rw [hEpUS, Matrix.zero_mul]
+  have hPEEp : PE * Ep = 0 := by
+    have := congrArg Matrix.conjTranspose hEpPE
+    rwa [Matrix.conjTranspose_mul, hEph.eq, hPEh.eq, Matrix.conjTranspose_zero] at this
+  have htr_PE_Ssub2 : ((PE * (Ssub * Ssub)).trace).re =
+      ∑ j : Fin (Fintype.card n), if j.1 < rm then hSsub2_h.eigenvalues₀ j else 0 :=
+    re_trace_posEigProj_mul_eq hSsub2_psd hSsub2_h rm
+  have hcomp_dom : ((PE * (Ssub * Ssub)).trace).re ≤ ((PE * (S * S)).trace).re :=
+    compression_trace_dom hSh hEph hEpid hPEh hPEid hEpPE
+  have hPtot_h : (Ep + PE).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_add, hEph.eq, hPEh.eq]
+  have hPtot_id : (Ep + PE) * (Ep + PE) = Ep + PE := by
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, hEpid, hPEid, hEpPE, hPEEp]; abel
+  have htr_PE : (PE.trace).re = (Jpos.card : ℝ) := re_trace_conjDiag_indicator hUS_mul Jpos
+  have htr_tot : ((Ep + PE).trace).re = ((rp + Jpos.card : ℕ) : ℝ) := by
+    rw [Matrix.trace_add, Complex.add_re, htr_p, htr_PE]; push_cast; rfl
+  have hJ_le : Jpos.card ≤ rm := by
+    have hsub : Jpos ⊆ Finset.univ.filter (fun i : n => (eSub.symm i).1 < rm) :=
+      fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2.1⟩
+    refine (Finset.card_le_card hsub).trans ?_
+    have hcard_le : (Finset.univ.filter (fun i : n => (eSub.symm i).1 < rm)).card ≤
+        (Finset.range rm).card :=
+      Finset.card_le_card_of_injOn (fun i => (eSub.symm i).1)
+        (fun i hi => Finset.mem_range.mpr (Finset.mem_filter.mp hi).2)
+        (fun a _ b _ h => eSub.symm.injective (Fin.ext h))
+    simpa [Finset.card_range] using hcard_le
+  have hS2_psd : (S * S).PosSemidef := by
+    have : S * S = Sᴴ * S := by rw [hSh.eq]
+    rw [this]; exact Matrix.posSemidef_conjTranspose_mul_self S
+  have hS2_h : (S * S).IsHermitian := hS2_psd.isHermitian
+  have hcap := re_trace_proj_mul_le_sum_eigenvalues₀ hPtot_h hPtot_id htr_tot hS2_h
+  have hS2_nn₀ : ∀ j : Fin (Fintype.card n), 0 ≤ hS2_h.eigenvalues₀ j := fun j => by
+    let e2 : Fin (Fintype.card n) ≃ n := Fintype.equivOfCardEq (Fintype.card_fin _)
+    have : hS2_h.eigenvalues (e2 j) = hS2_h.eigenvalues₀ j := by simp [Matrix.IsHermitian.eigenvalues, e2]
+    rw [← this]; exact hS2_h.posSemidef_iff_eigenvalues_nonneg.mp hS2_psd (e2 j)
+  have hKF_S2 : ∑ j : Fin (Fintype.card n), (if j.1 < rp + Jpos.card then hS2_h.eigenvalues₀ j else 0) ≤
+      matrixKyFanNorm (S * S) (rp + rm) := by
+    have hmono : ∑ j : Fin (Fintype.card n), (if j.1 < rp + Jpos.card then hS2_h.eigenvalues₀ j else 0) ≤
+        ∑ j : Fin (Fintype.card n), (if j.1 < rp + rm then hS2_h.eigenvalues₀ j else 0) := by
+      refine Finset.sum_le_sum fun j _ => ?_
+      split_ifs with h1 h2 h2
+      · exact le_rfl
+      · omega
+      · exact hS2_nn₀ j
+      · exact le_rfl
+    refine hmono.trans_eq ?_
+    rw [matrixKyFanNorm_eq_sum]
+    have hsplit : ∑ j : Fin (Fintype.card n), (if j.1 < rp + rm then hS2_h.eigenvalues₀ j else 0) =
+        ∑ j ∈ Finset.univ.filter (fun j : Fin (Fintype.card n) => j.1 < rp + rm), hS2_h.eigenvalues₀ j := by
+      rw [Finset.sum_filter]
+    rw [hsplit]
+    refine Finset.sum_bij (fun j _ => j.1)
+      (fun j hj => Finset.mem_range.mpr (Finset.mem_filter.mp hj).2)
+      (fun _ _ _ _ h => Fin.ext h)
+      (fun r' hr' => ⟨⟨r', lt_of_lt_of_le (Finset.mem_range.mp hr') hr⟩,
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_range.mp hr'⟩, rfl⟩)
+      (fun j _ => (matrixSingularValue_eq_eigenvalues₀_of_posSemidef hS2_psd j).symm)
+  have htot_split : (((Ep + PE) * (S * S)).trace).re =
+      ((Ep * (S * S)).trace).re + ((PE * (S * S)).trace).re := by
+    rw [Matrix.add_mul, Matrix.trace_add, Complex.add_re]
+  linarith
+
 /-- **Theorem 2 :**
 For any `S ≥ 0` and Hermitian `H` with `S ± H ≥ 0`, every `k ≤ Fintype.card n` satisfies
 `F_k(S² - 2 H²) ≤ F_k(S²)`. -/
@@ -208,7 +429,6 @@ theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S 
     rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, Matrix.conjTranspose_mul,
       Matrix.conjTranspose_mul, hSh.eq, hH.eq]
     simp
-  -- Step 1: Diagonalize X and split the top-k singular values by eigenvalue sign.
   have heigX : ∀ i : n, ((matToCLM X)† ∘L matToCLM X) (hXh.eigenvectorBasis i) =
       ((hXh.eigenvalues i ^ 2 : ℝ) : ℂ) • hXh.eigenvectorBasis i := fun i => by
     rw [← matToCLM_conjTranspose, ← matToCLM_mul, hXh.eq]
@@ -261,7 +481,7 @@ theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S 
     rw [hbij, Finset.card_range]
   have htr_Pp : (Pp.trace).re = (Ipos.card : ℝ) := re_trace_conjDiag_indicator hUX_mul Ipos
   have htr_Pm : (Pm.trace).re = (Ineg.card : ℝ) := re_trace_conjDiag_indicator hUX_mul Ineg
-  have hKF_eq : matrixKyFanNorm X k = ((Pp * X).trace).re + ((Pm * (-X)).trace).re := by
+  have hKF_eq : matrixKyFanNorm X k = ((Pp * X).trace).re - ((Pm * X).trace).re := by
     have h1 : ((Pp * X).trace).re = ∑ i ∈ Ipos, hXh.eigenvalues i := by
       conv_lhs => rw [hX_spec]
       dsimp only [Pp]
@@ -271,8 +491,7 @@ theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S 
           ∑ i : n, if i ∈ Ipos then hXh.eigenvalues i else 0 :=
         Finset.sum_congr rfl fun i _ => by split_ifs <;> simp
       rw [hre, Finset.sum_ite_mem, Finset.univ_inter]
-    have h2 : ((Pm * (-X)).trace).re = ∑ i ∈ Ineg, (-hXh.eigenvalues i) := by
-      rw [Matrix.mul_neg, Matrix.trace_neg, Complex.neg_re]
+    have h2 : -((Pm * X).trace).re = ∑ i ∈ Ineg, (-hXh.eigenvalues i) := by
       conv_lhs => rw [hX_spec]
       dsimp only [Pm]
       rw [conjDiag_mul hUX_mul, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hUX_mul,
@@ -281,7 +500,7 @@ theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S 
           ∑ i : n, if i ∈ Ineg then -hXh.eigenvalues i else 0 :=
         Finset.sum_congr rfl fun i _ => by split_ifs <;> simp
       rw [hre, Finset.sum_ite_mem, Finset.univ_inter]
-    rw [h1, h2, matrixKyFanNorm_eq_sum]
+    rw [sub_eq_add_neg, h1, h2, matrixKyFanNorm_eq_sum]
     have hdisj : Disjoint Ipos Ineg := Finset.disjoint_filter.mpr fun _ _ h1' h2' => by linarith
     have hsum_abs : ∑ i ∈ Ipos, hXh.eigenvalues i + ∑ i ∈ Ineg, (-hXh.eigenvalues i) =
         ∑ i ∈ Ipos ∪ Ineg, |hXh.eigenvalues i| := by
@@ -304,209 +523,10 @@ theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S 
           · exact (Finset.mem_filter.mp hm).2.1
         exact ⟨(eX.symm i).1, Finset.mem_range.mpr hlt, by simp⟩)
       (fun r hr => hsvX ⟨r, lt_of_lt_of_le (Finset.mem_range.mp hr) hk⟩)
-  -- Step 2: Block trace cancellation on Pperp = 1 - Pp.
-  set Pperp : Matrix n n ℂ := 1 - Pp
-  set Ssub : Matrix n n ℂ := Pperp * S * Pperp
-  set Hsub : Matrix n n ℂ := Pperp * H * Pperp
-  have hPperph : Pperp.IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_sub, Matrix.conjTranspose_one, hPph.eq]
-  have hPperpid : Pperp * Pperp = Pperp := by
-    dsimp only [Pperp]; rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, Matrix.mul_one, hPpid]; abel
-  have hstep2 : matrixKyFanNorm X k ≤
-      ((Pp * (S * S)).trace).re + ((Pm * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re := by
-    have hcS := block_trace_cancel_step2 hSh hPph hPpid hPmh hPmid hPpPm
-    have hcH := block_trace_cancel_step2 hH hPph hPpid hPmh hPmid hPpPm
-    dsimp only at hcS hcH
-    have hexp_lhs : ((Pp * X).trace).re + ((Pm * (-X)).trace).re =
-        (((Pp * (S * S)).trace).re - ((Pm * (S * S)).trace).re) -
-          2 * (((Pp * (H * H)).trace).re - ((Pm * (H * H)).trace).re) := by
-      have h1 : Pp * X = Pp * (S * S) - (2 : ℂ) • (Pp * (H * H)) := by
-        dsimp only [X]; rw [Matrix.mul_sub, Matrix.mul_smul]
-      have h2 : Pm * (-X) = (2 : ℂ) • (Pm * (H * H)) - Pm * (S * S) := by
-        dsimp only [X]; rw [neg_sub, Matrix.mul_sub, Matrix.mul_smul]
-      rw [h1, h2, Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
-        Complex.sub_re, Complex.sub_re]
-      simp [Complex.mul_re]; ring
-    have hexp_rhs : ((Pm * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re =
-        2 * ((Pm * (Hsub * Hsub)).trace).re - ((Pm * (Ssub * Ssub)).trace).re := by
-      rw [Matrix.mul_sub, Matrix.mul_smul, Matrix.trace_sub, Matrix.trace_smul, Complex.sub_re]
-      simp [Complex.mul_re]
-    have hS_le : frobSq (Pp * S * Pp) + frobSq (Pp * S * (Pperp - Pm)) ≤ ((Pp * (S * S)).trace).re := by
-      have h1 := MatrixInequalities.hermitian_proj_trace_split hSh hPph hPperph hPpid hPperpid
-        (by dsimp only [Pperp]; abel)
-      have h2 := frobSq_sub_proj_le hSh hPph hPmh hPmid hPpPm
-      linarith
-    rw [hKF_eq, hexp_lhs, hexp_rhs, hcS, hcH]
-    linarith [frobSq_nonneg (Pp * H * Pp), frobSq_nonneg (Pp * H * (Pperp - Pm))]
-  -- Step 3 & 4: Compressed sandwich Douglas factorization + Theorem 1 + Hermitian Ky Fan trace bound.
-  have hSsub_psd : Ssub.PosSemidef := by
-    have : Ssub = Pperpᴴ * S * Pperp := by rw [hPperph.eq]
-    rw [this]; exact hS.conjTranspose_mul_mul_same Pperp
-  have hHsub_h : Hsub.IsHermitian := by
-    rw [Matrix.IsHermitian]
-    calc (Pperp * H * Pperp)ᴴ = Pperpᴴ * (Pperp * H)ᴴ := Matrix.conjTranspose_mul (Pperp * H) Pperp
-      _ = Pperpᴴ * (Hᴴ * Pperpᴴ) := by rw [Matrix.conjTranspose_mul Pperp H]
-      _ = Pperp * (H * Pperp) := by rw [hPperph.eq, hH.eq]
-      _ = Pperp * H * Pperp := (Matrix.mul_assoc Pperp H Pperp).symm
-  have hsub_plus : (Ssub + Hsub).PosSemidef := by
-    have : Ssub + Hsub = Pperpᴴ * (S + H) * Pperp := by
-      rw [hPperph.eq, Matrix.mul_add, Matrix.add_mul]
-    rw [this]; exact hplus.conjTranspose_mul_mul_same Pperp
-  have hsub_minus : (Ssub - Hsub).PosSemidef := by
-    have : Ssub - Hsub = Pperpᴴ * (S - H) * Pperp := by
-      dsimp only [Ssub, Hsub]
-      calc Pperp * S * Pperp - Pperp * H * Pperp
-          = (Pperp * S - Pperp * H) * Pperp := (Matrix.sub_mul _ _ _).symm
-        _ = Pperp * (S - H) * Pperp := by rw [← Matrix.mul_sub]
-        _ = Pperpᴴ * (S - H) * Pperp := by rw [hPperph.eq]
-    rw [this]; exact hminus.conjTranspose_mul_mul_same Pperp
-  obtain ⟨Rs, Ts, hRsh, _hTsh, hRs2, hTs_contr, hRsTsRs⟩ :=
-    hermitian_sandwich_douglas_factorization hSsub_psd hHsub_h hsub_plus hsub_minus
-  have hMsub_h : ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_sub, Matrix.conjTranspose_smul,
-      Matrix.conjTranspose_mul Hsub Hsub, Matrix.conjTranspose_mul Ssub Ssub,
-      hHsub_h.eq, hSsub_psd.isHermitian.eq]
-    simp
-  have hSsub2_h : (Ssub * Ssub).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, hSsub_psd.isHermitian.eq]
-  have hmirror : ∀ j : Fin (Fintype.card n), hMsub_h.eigenvalues₀ j ≤ hSsub2_h.eigenvalues₀ j := fun j => by
-    have hH2 : (Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs) = Hsub * Hsub := by rw [hRsTsRs, hHsub_h.eq]
-    have hM_eq : (2 : ℂ) • ((Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs)) - (Rs * Rs) * (Rs * Rs) =
-        (2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub := by rw [hH2, hRs2]
-    have hS2_eq : (Rs * Rs) * (Rs * Rs) = Ssub * Ssub := by rw [hRs2]
-    have hM' : ((2 : ℂ) • ((Rs * Ts * Rs)ᴴ * (Rs * Ts * Rs)) - (Rs * Rs) * (Rs * Rs)).IsHermitian :=
-      hM_eq.symm ▸ hMsub_h
-    have hS2' : ((Rs * Rs) * (Rs * Rs)).IsHermitian := hS2_eq.symm ▸ hSsub2_h
-    rw [eigenvalues₀_congr hM_eq.symm hMsub_h hM' j, eigenvalues₀_congr hS2_eq.symm hSsub2_h hS2' j]
-    exact mirror_eigenvalues₀_le hRsh hTs_contr hM' hS2' j
-  have hstep34 : ((Pm * ((2 : ℂ) • (Hsub * Hsub) - Ssub * Ssub)).trace).re ≤
-      ∑ j : Fin (Fintype.card n), if j.1 < Ineg.card then hSsub2_h.eigenvalues₀ j else 0 := by
-    refine (re_trace_proj_mul_le_sum_eigenvalues₀ hPmh hPmid htr_Pm hMsub_h).trans ?_
-    refine Finset.sum_le_sum fun j _ => ?_
-    split_ifs
-    · exact hmirror j
-    · exact le_rfl
-  -- Step 5: Positive eigenprojection `PE` of `Ssub²` orthogonal to `Pp`, compression dominance, global cap.
-  let eSub : Fin (Fintype.card n) ≃ n := Fintype.equivOfCardEq (Fintype.card_fin _)
-  have hSsub2_psd : (Ssub * Ssub).PosSemidef := by
-    have : Ssub * Ssub = Ssubᴴ * Ssub := by rw [hSsub_psd.isHermitian.eq]
-    rw [this]; exact Matrix.posSemidef_conjTranspose_mul_self Ssub
-  let Jpos : Finset n := Finset.univ.filter (fun i => (eSub.symm i).1 < Ineg.card ∧ 0 < hSsub2_h.eigenvalues i)
-  set US : Matrix n n ℂ := (hSsub2_h.eigenvectorUnitary : Matrix n n ℂ)
-  have hUS_mul : star US * US = 1 := Unitary.star_mul_self_of_mem hSsub2_h.eigenvectorUnitary.2
-  have hSsub2_spec : Ssub * Ssub = US * Matrix.diagonal (RCLike.ofReal ∘ hSsub2_h.eigenvalues) * star US := by
-    simpa [US, Unitary.conjStarAlgAut_apply] using hSsub2_h.spectral_theorem
-  let PE : Matrix n n ℂ := US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0) * star US
-  have hPEh : PE.IsHermitian := conjDiag_isHermitian US _ fun i => by split_ifs <;> simp
-  have hPEid : PE * PE = PE := conjDiag_indicator_mul_self hUS_mul Jpos
-  have hPpPE : Pp * PE = 0 := by
-    have hPpSsub : Pp * (Ssub * Ssub) = 0 := by
-      have hPpPperp : Pp * Pperp = 0 := by
-        dsimp only [Pperp]; rw [Matrix.mul_sub, Matrix.mul_one, hPpid, sub_self]
-      dsimp only [Ssub]
-      calc Pp * (Pperp * S * Pperp * (Pperp * S * Pperp))
-          = (Pp * Pperp) * (S * Pperp * (Pperp * S * Pperp)) := by simp only [Matrix.mul_assoc]
-        _ = 0 := by rw [hPpPperp, Matrix.zero_mul]
-    have hPpUS : Pp * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0)) = 0 := by
-      ext a b
-      simp only [Matrix.mul_apply, Matrix.diagonal_apply, Matrix.zero_apply]
-      by_cases hb : b ∈ Jpos
-      · have hpos : 0 < hSsub2_h.eigenvalues b := (Finset.mem_filter.mp hb).2.2
-        have heig : (Ssub * Ssub) *ᵥ US.col b = (hSsub2_h.eigenvalues b : ℂ) • US.col b := by
-          have h1 : (Ssub * Ssub) * US = US * Matrix.diagonal (RCLike.ofReal ∘ hSsub2_h.eigenvalues) := by
-            conv_lhs => rw [hSsub2_spec]
-            rw [Matrix.mul_assoc, Matrix.mul_assoc, hUS_mul, Matrix.mul_one]
-          ext c
-          have hc := congrFun (congrFun h1 c) b
-          simp only [Matrix.mul_apply, Matrix.diagonal_apply, mul_ite, mul_zero,
-            Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, Function.comp_apply,
-            RCLike.ofReal_eq_complex_ofReal] at hc
-          simp only [Matrix.mulVec, dotProduct, Matrix.col_apply, Matrix.mul_apply,
-            Pi.smul_apply, smul_eq_mul]
-          rw [hc, mul_comm]
-        have hzero : (hSsub2_h.eigenvalues b : ℂ) • (Pp *ᵥ US.col b) = 0 := by
-          rw [← Matrix.mulVec_smul, ← heig, Matrix.mulVec_mulVec, hPpSsub, Matrix.zero_mulVec]
-        have hPpcol : Pp *ᵥ US.col b = 0 :=
-          (smul_eq_zero.mp hzero).resolve_left (Complex.ofReal_ne_zero.mpr hpos.ne')
-        have hrow := congrFun hPpcol a
-        have hrew : ∑ x : n, Pp a x * ∑ y : n, US x y * (if y = b then if y ∈ Jpos then (1 : ℂ) else 0 else 0) =
-            (Pp *ᵥ US.col b) a := by
-          simp only [Matrix.mulVec, dotProduct, Matrix.col_apply]
-          refine Finset.sum_congr rfl fun x _ => ?_
-          rw [Finset.sum_eq_single b]
-          · simp [hb]
-          · intro y _ hyb; simp [hyb]
-          · intro h; exact absurd (Finset.mem_univ b) h
-        rw [hrew, hrow]; rfl
-      · refine Finset.sum_eq_zero fun x _ => ?_
-        have : ∑ y : n, US x y * (if y = b then if y ∈ Jpos then (1 : ℂ) else 0 else 0) = 0 :=
-          Finset.sum_eq_zero fun y _ => by by_cases hyb : y = b <;> simp [hyb, hb]
-        rw [this, mul_zero]
-    dsimp only [PE]
-    calc Pp * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0) * star US)
-        = (Pp * (US * Matrix.diagonal (fun i => if i ∈ Jpos then (1 : ℂ) else 0))) * star US := by
-          simp only [Matrix.mul_assoc]
-      _ = 0 := by rw [hPpUS, Matrix.zero_mul]
-  have hPEPp : PE * Pp = 0 := by
-    have := congrArg Matrix.conjTranspose hPpPE
-    rwa [Matrix.conjTranspose_mul, hPph.eq, hPEh.eq, Matrix.conjTranspose_zero] at this
-  have htr_PE_Ssub2 : ((PE * (Ssub * Ssub)).trace).re =
-      ∑ j : Fin (Fintype.card n), if j.1 < Ineg.card then hSsub2_h.eigenvalues₀ j else 0 :=
-    re_trace_posEigProj_mul_eq hSsub2_psd hSsub2_h Ineg.card
-  have hcomp_dom : ((PE * (Ssub * Ssub)).trace).re ≤ ((PE * (S * S)).trace).re :=
-    compression_trace_dom hSh hPph hPpid hPEh hPEid hPpPE
-  have hPtot_h : (Pp + PE).IsHermitian := by
-    rw [Matrix.IsHermitian, Matrix.conjTranspose_add, hPph.eq, hPEh.eq]
-  have hPtot_id : (Pp + PE) * (Pp + PE) = Pp + PE := by
-    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, hPpid, hPEid, hPpPE, hPEPp]; abel
-  have htr_PE : (PE.trace).re = (Jpos.card : ℝ) := re_trace_conjDiag_indicator hUS_mul Jpos
-  have htr_tot : ((Pp + PE).trace).re = ((Ipos.card + Jpos.card : ℕ) : ℝ) := by
-    rw [Matrix.trace_add, Complex.add_re, htr_Pp, htr_PE]; push_cast; rfl
-  have hJ_le : Jpos.card ≤ Ineg.card := by
-    have hsub : Jpos ⊆ Finset.univ.filter (fun i : n => (eSub.symm i).1 < Ineg.card) :=
-      fun i hi => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hi).2.1⟩
-    refine (Finset.card_le_card hsub).trans ?_
-    have hcard_le : (Finset.univ.filter (fun i : n => (eSub.symm i).1 < Ineg.card)).card ≤
-        (Finset.range Ineg.card).card :=
-      Finset.card_le_card_of_injOn (fun i => (eSub.symm i).1)
-        (fun i hi => Finset.mem_range.mpr (Finset.mem_filter.mp hi).2)
-        (fun a _ b _ h => eSub.symm.injective (Fin.ext h))
-    simpa [Finset.card_range] using hcard_le
-  have hS2_psd : (S * S).PosSemidef := by
-    have : S * S = Sᴴ * S := by rw [hSh.eq]
-    rw [this]; exact Matrix.posSemidef_conjTranspose_mul_self S
-  have hS2_h : (S * S).IsHermitian := hS2_psd.isHermitian
-  have hcap := re_trace_proj_mul_le_sum_eigenvalues₀ hPtot_h hPtot_id htr_tot hS2_h
-  have hS2_nn₀ : ∀ j : Fin (Fintype.card n), 0 ≤ hS2_h.eigenvalues₀ j := fun j => by
-    let e2 : Fin (Fintype.card n) ≃ n := Fintype.equivOfCardEq (Fintype.card_fin _)
-    have : hS2_h.eigenvalues (e2 j) = hS2_h.eigenvalues₀ j := by simp [Matrix.IsHermitian.eigenvalues, e2]
-    rw [← this]; exact hS2_h.posSemidef_iff_eigenvalues_nonneg.mp hS2_psd (e2 j)
-  have hKF_S2 : ∑ j : Fin (Fintype.card n), (if j.1 < Ipos.card + Jpos.card then hS2_h.eigenvalues₀ j else 0) ≤
-      matrixKyFanNorm (S * S) k := by
-    have hmono : ∑ j : Fin (Fintype.card n), (if j.1 < Ipos.card + Jpos.card then hS2_h.eigenvalues₀ j else 0) ≤
-        ∑ j : Fin (Fintype.card n), (if j.1 < k then hS2_h.eigenvalues₀ j else 0) := by
-      refine Finset.sum_le_sum fun j _ => ?_
-      split_ifs with h1 h2 h2
-      · exact le_rfl
-      · omega
-      · exact hS2_nn₀ j
-      · exact le_rfl
-    refine hmono.trans_eq ?_
-    rw [matrixKyFanNorm_eq_sum]
-    have hsplit : ∑ j : Fin (Fintype.card n), (if j.1 < k then hS2_h.eigenvalues₀ j else 0) =
-        ∑ j ∈ Finset.univ.filter (fun j : Fin (Fintype.card n) => j.1 < k), hS2_h.eigenvalues₀ j := by
-      rw [Finset.sum_filter]
-    rw [hsplit]
-    refine Finset.sum_bij (fun j _ => j.1)
-      (fun j hj => Finset.mem_range.mpr (Finset.mem_filter.mp hj).2)
-      (fun _ _ _ _ h => Fin.ext h)
-      (fun r hr => ⟨⟨r, lt_of_lt_of_le (Finset.mem_range.mp hr) hk⟩,
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_range.mp hr⟩, rfl⟩)
-      (fun j _ => (matrixSingularValue_eq_eigenvalues₀_of_posSemidef hS2_psd j).symm)
-  have htot_split : (((Pp + PE) * (S * S)).trace).re =
-      ((Pp * (S * S)).trace).re + ((PE * (S * S)).trace).re := by
-    rw [Matrix.add_mul, Matrix.trace_add, Complex.add_re]
-  linarith
+  rw [hKF_eq]
+  have hbound := hermitian_sandwich_block_projection_bound hS hH hplus hminus
+    hPph hPpid hPmh hPmid hPpPm htr_Pp htr_Pm (by omega)
+  simpa only [hcard_sum] using hbound
 
 /-- **Theorem 2 Corollary (All-`S_p` Bounded Hermitian Sandwich Inequality, `p ≥ 1`):**
 For any `S ≥ 0`, Hermitian `H` with `S ± H ≥ 0`, and any `p ≥ 1`:

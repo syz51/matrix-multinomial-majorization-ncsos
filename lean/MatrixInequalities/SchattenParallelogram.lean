@@ -47,7 +47,7 @@ theorem contraction_self_commutator_parallelogram_psd {n : Type u} [Fintype n] [
 For any `S ≥ 0`, contraction `T` (`1 - Tᴴ T ≥ 0`), `R = S^{1/2}`, `W = R T R`, `P = Wᴴ W`,
 and every `j : Fin (Fintype.card n)`:
 `λ_j(S² - 2P) ≤ λ_j(S²)` and `λ_j(2P - S²) ≤ λ_j(S²)`. -/
-theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
+private lemma mirror_eigenvalues₀_le_psd_aux {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef)
     (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
     (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
@@ -161,6 +161,25 @@ theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
       hS2.eigenvalues₀_antitone k.2
     exact mul_le_mul_of_nonneg_right hanti (sq_nonneg _)
   exact hsub_le.trans hS2_le
+
+/-- **Spectral Mirror Eigenvalue Bounds (`S ≥ 0`, `1 - Tᴴ T ≥ 0`):**
+Proves Hermiticity of `S² - 2 P`, `2 P - S²`, and `S²` (`P = (S^{1/2} T S^{1/2})ᴴ (S^{1/2} T S^{1/2})`),
+and certifies `λ_j(S² - 2 P) ≤ λ_j(S²)` and `λ_j(2 P - S²) ≤ λ_j(S²)` for every `j`. -/
+theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
+    {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef) :
+    ∃ (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
+      (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
+      (hS2 : (S * S).IsHermitian),
+      ∀ j : Fin (Fintype.card n),
+        hSub.eigenvalues₀ j ≤ hS2.eigenvalues₀ j ∧ hMir.eigenvalues₀ j ≤ hS2.eigenvalues₀ j := by
+  have hS2 : (S * S).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, hS.isHermitian.eq]
+  have hP : ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)).IsHermitian :=
+    (Matrix.posSemidef_conjTranspose_mul_self _).isHermitian
+  have h2P : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian := by
+    rw [Matrix.IsHermitian, Matrix.conjTranspose_smul, hP.eq]; simp
+  refine ⟨hS2.sub h2P, h2P.sub hS2, hS2, fun j =>
+    mirror_eigenvalues₀_le_psd_aux hS hT (hS2.sub h2P) (h2P.sub hS2) hS2 j⟩
 
 /-- **Theorem 3 :** -/
 theorem contraction_parallelogram_schatten_ge_two_psd {n : Type u} [Fintype n] [DecidableEq n]

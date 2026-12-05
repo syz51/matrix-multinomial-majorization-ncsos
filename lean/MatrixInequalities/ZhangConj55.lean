@@ -263,7 +263,7 @@ private lemma bloch_plane_pow_and_symmBinomialOpC (cA cB α β cosθ sinθ : ℝ
 /-- **Theorem 3(a) (Matrix-Level Zhang Conjecture 5.5 at `d = 2`, All Even `k = 2n`):**
 For EVERY Hermitian `A, B : Matrix (Fin 2) (Fin 2) ℂ` and EVERY `n : ℕ`,
 `(A + B)^(2n) ≺_w R_{2n}(A, B)` in exact `IsHermitian.eigenvalues₀`. -/
-theorem zhang_conj55_d2_even_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
+private lemma zhang_conj55_d2_even_matrix_aux {A B : Matrix (Fin 2) (Fin 2) ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ)
     (hH : ((A + B) ^ (2 * n)).IsHermitian)
     (hR : (symmBinomialOpC A B (2 * n)).IsHermitian) :
@@ -324,11 +324,18 @@ theorem zhang_conj55_d2_even_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
   constructor <;> linarith [hevH.1, hevH.2, hevR.1, hevR.2, hH_ev.1, hH_ev.2, hR_ev.1, hR_ev.2,
     hscalar.1, hscalar.2]
 
-/-- **Theorem 3(a) (Matrix-Level Complete Resolution of Zhang Conj. 5.5 at `d = 2`, Odd `k = 2n + 1 ≥ 5`):**
-For EVERY non-commuting Hermitian pair `A, B : Matrix (Fin 2) (Fin 2) ℂ` (`A * B ≠ B * A`) and
-EVERY `n ≥ 2` (`k = 2n + 1 ≥ 5`), weak majorization `(A + B)^k ≺_w R_k(A, B)` holds
-**if and only if** `0 ≤ Re tr(A + B)`. -/
-theorem zhang_conj55_d2_odd_iff_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
+/-- **Matrix-Level Resolution of Zhang Conj. 5.5 at `d = 2` (Even `k = 2n`):**
+Proves Hermiticity of `(A + B)^{2n}` and `R_{2n}(A, B)` and unconditional weak majorization
+`(A + B)^{2n} ≺_w R_{2n}(A, B)` for every `n : ℕ`. -/
+theorem zhang_conj55_d2_even_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ) :
+    ∃ (hH : ((A + B) ^ (2 * n)).IsHermitian)
+      (hR : (symmBinomialOpC A B (2 * n)).IsHermitian),
+      weakMaj2 hH hR :=
+  ⟨(hA.add hB).pow (2 * n), symmBinomialOpC_isHermitian hA hB (2 * n),
+    zhang_conj55_d2_even_matrix_aux hA hB n _ _⟩
+
+private lemma zhang_conj55_d2_odd_iff_matrix_aux {A B : Matrix (Fin 2) (Fin 2) ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hnc : A * B ≠ B * A)
     {n : ℕ} (hn : 2 ≤ n)
     (hH : ((A + B) ^ (2 * n + 1)).IsHermitian)
@@ -452,6 +459,19 @@ theorem zhang_conj55_d2_odd_iff_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
     constructor <;> linarith [hevH.1, hevH.2, hevR.1, hevR.2, hH_ev.1, hH_ev.2, hR_ev.1, hR_ev.2,
       hok.1, hok.2]
 
+/-- **Matrix-Level Complete Resolution of Zhang Conj. 5.5 at `d = 2` (Odd `k = 2n + 1 ≥ 5`):**
+For EVERY non-commuting Hermitian pair `A, B : Matrix (Fin 2) (Fin 2) ℂ` and `n ≥ 2`,
+proves Hermiticity of `(A + B)^{2n+1}` and `R_{2n+1}(A, B)` and certifies
+`(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ 0 ≤ Re tr(A + B)`. -/
+theorem zhang_conj55_d2_odd_iff_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (hnc : A * B ≠ B * A)
+    {n : ℕ} (hn : 2 ≤ n) :
+    ∃ (hH : ((A + B) ^ (2 * n + 1)).IsHermitian)
+      (hR : (symmBinomialOpC A B (2 * n + 1)).IsHermitian),
+      weakMaj2 hH hR ↔ 0 ≤ ((A + B).trace).re :=
+  ⟨(hA.add hB).pow (2 * n + 1), symmBinomialOpC_isHermitian hA hB (2 * n + 1),
+    zhang_conj55_d2_odd_iff_matrix_aux hA hB hnc hn _ _⟩
+
 /-- **Theorem 3(d) (Matrix-Level `f⁽⁴⁾ > 0` Separation of Kumar–Meka Thm. 9 from Weak Majorization):**
 For `f(x) = x³ - 10x + (1/100) x⁴` (`f⁽⁴⁾ = 6/25 > 0`) on raw `A = !![1, 0; 0, -1]`,
 `B = !![0, 1; 1, 0]`, the matrix trace inequality holds (`Re tr(f(A + B)) < Re tr(R_f(A, B))`),
@@ -566,7 +586,6 @@ example :
     rw [Matrix.IsHermitian]; ext i j; fin_cases i <;> fin_cases j <;> simp [A, Matrix.conjTranspose_apply]
   have hB : B.IsHermitian := by
     rw [Matrix.IsHermitian]; ext i j; fin_cases i <;> fin_cases j <;> simp [B, Matrix.conjTranspose_apply]
-  exact ⟨(hA.add hB).pow 4, symmBinomialOpC_isHermitian hA hB 4,
-    zhang_conj55_d2_even_matrix hA hB 2 ((hA.add hB).pow 4) (symmBinomialOpC_isHermitian hA hB 4)⟩
+  exact zhang_conj55_d2_even_matrix hA hB 2
 
 end MatrixInequalities

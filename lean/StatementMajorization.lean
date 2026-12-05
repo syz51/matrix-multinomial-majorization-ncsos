@@ -26,77 +26,77 @@ theorem opNorm_psd_sandwich_pow_two_pow_le {m : Type u} [Fintype m] [DecidableEq
 end DyadicSandwichStatements
 
 theorem thompson_exp_log_majorization {d k : ℕ} (hkd : k ≤ d)
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
-    ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-      ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+        ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
   sorry
 
 theorem thompson_exp_det_eq {d : ℕ}
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
-    ∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
-      ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
+        ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) := by
   sorry
 
 theorem thompson_exp_rpow_weak_majorization {d k : ℕ} (hkd : k ≤ d) {p : ℝ} (hp : 0 < p)
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
-    ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p ≤
-      ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p ≤
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ^ p := by
   sorry
 
 theorem thompson_exp_weak_majorization {d k : ℕ} (hkd : k ≤ d)
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian) :
-    ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-      ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian),
+      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
   sorry
 
 theorem exp_product_real_part_majorization {d k : ℕ} (hkd : k ≤ d)
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
-    (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian) :
-    ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-      ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
+      (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian),
+      ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+        ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) := by
   sorry
 
 theorem all_dim_exp_majorization_chain {d : ℕ}
-    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-    (hAB : (matrixExp (A + B)).IsHermitian)
-    (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
-    (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian) :
-    (∀ (k : ℕ) (hkd : k ≤ d),
-      ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
-    (∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
-      ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm)) ∧
-    (∀ (k : ℕ) (hkd : k ≤ d),
-      ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ∧
-      ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
-        ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
-    ((matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).trace).re =
-      (((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).trace).re := by
+    {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    ∃ (hAB : (matrixExp (A + B)).IsHermitian)
+      (hMid : (matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).IsHermitian)
+      (hRe : ((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).IsHermitian),
+      (∀ (k : ℕ) (hkd : k ≤ d),
+        ∏ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∏ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
+      (∏ j : Fin d, hAB.eigenvalues₀ (j.cast (Fintype.card_fin d).symm) =
+        ∏ j : Fin d, hMid.eigenvalues₀ (j.cast (Fintype.card_fin d).symm)) ∧
+      (∀ (k : ℕ) (hkd : k ≤ d),
+        ∑ j : Fin k, hAB.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ∧
+        ∑ j : Fin k, hMid.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm) ≤
+          ∑ j : Fin k, hRe.eigenvalues₀ ((j.castLE hkd).cast (Fintype.card_fin d).symm)) ∧
+      ((matrixExp ((2 : ℂ)⁻¹ • A) * matrixExp B * matrixExp ((2 : ℂ)⁻¹ • A)).trace).re =
+        (((2 : ℂ)⁻¹ • (matrixExp A * matrixExp B + matrixExp B * matrixExp A)).trace).re := by
   sorry
 
 theorem zhang_conj55_d2_even_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
-    (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ)
-    (hH : ((A + B) ^ (2 * n)).IsHermitian)
-    (hR : (symmBinomialOpC A B (2 * n)).IsHermitian) :
-    weakMaj2 hH hR := by
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ) :
+    ∃ (hH : ((A + B) ^ (2 * n)).IsHermitian)
+      (hR : (symmBinomialOpC A B (2 * n)).IsHermitian),
+      weakMaj2 hH hR := by
   sorry
 
 theorem zhang_conj55_d2_odd_iff_matrix {A B : Matrix (Fin 2) (Fin 2) ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hnc : A * B ≠ B * A)
-    {n : ℕ} (hn : 2 ≤ n)
-    (hH : ((A + B) ^ (2 * n + 1)).IsHermitian)
-    (hR : (symmBinomialOpC A B (2 * n + 1)).IsHermitian) :
-    weakMaj2 hH hR ↔ 0 ≤ ((A + B).trace).re := by
+    {n : ℕ} (hn : 2 ≤ n) :
+    ∃ (hH : ((A + B) ^ (2 * n + 1)).IsHermitian)
+      (hR : (symmBinomialOpC A B (2 * n + 1)).IsHermitian),
+      weakMaj2 hH hR ↔ 0 ≤ ((A + B).trace).re := by
   sorry
 
 theorem f_fourth_pos_separates_km9_from_weak_maj_matrix :

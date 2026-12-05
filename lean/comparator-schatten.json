@@ -9,6 +9,7 @@
     "MatrixInequalities.contraction_parallelogram_schatten_one_psd",
     "MatrixInequalities.contraction_parallelogram_opNorm_psd",
     "MatrixInequalities.unsymmetrized_sp_witnesses_schatten",
+    "MatrixInequalities.LibF.hermitian_sandwich_block_projection_bound",
     "MatrixInequalities.LibF.hermitian_sandwich_kyFan_le",
     "MatrixInequalities.LibF.hermitian_sandwich_schatten_rpow_le",
     "MatrixInequalities.hermitian_sandwich_pow1_counterexample",

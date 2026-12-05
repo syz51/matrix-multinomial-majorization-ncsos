@@ -56,21 +56,41 @@ theorem elementary_sextic_jordan_exact_c3star :
   have h00 := congrFun (congrFun h0 0) 0
   simp at h00
 
-/-- **Headline Theorem 3 (All-Dimension Octic `831/10000` & Decic `69/10000` NC-SOS Bounds):**
-For every `n`, every PSD `A : Matrix n n ℂ`, and every Hermitian `B : Matrix n n ℂ`:
-`(831/10000) Re tr(A⁸) ≤ ‖(A + iB)⁴‖_F²` and `(69/10000) Re tr(A¹⁰) ≤ ‖(A + iB)⁵‖_F²`. -/
-theorem elementary_octic_jordan_and_decic_unsplit {n : Type*} [Fintype n] [DecidableEq n]
-    {A B : Matrix n n ℂ} (hA : A.PosSemidef) (hB : B.IsHermitian) :
-    let V := A + Complex.I • B
-    let A2 := A * A
-    let A4 := A2 * A2
-    let A5 := A4 * A
-    (831 / 10000 : ℝ) * ((A4 * A4).trace).re ≤
-      ((((V * V) * (V * V))ᴴ * ((V * V) * (V * V))).trace).re ∧
-    (69 / 10000 : ℝ) * ((A5 * A5).trace).re ≤
-      ((((V * V) * (V * V) * V)ᴴ * ((V * V) * (V * V) * V)).trace).re :=
-  ⟨MatrixInequalities.octic_jordan_831_10000_inequality hA hB,
-   MatrixInequalities.decic_unsplit_69_10000_inequality hA hB⟩
+/-- **Headline Theorem 3 (All-Dimension Octic `831/10000` & Decic `69/10000` NC-SOS Bounds + Unconstrained `n = 3 < 2` Separation):**
+(i) For every `n`, every PSD `A : Matrix n n ℂ`, and every Hermitian `B : Matrix n n ℂ`:
+`(831/10000) Re tr(A⁸) ≤ ‖(A + iB)⁴‖_F²` and `(69/10000) Re tr(A¹⁰) ≤ ‖(A + iB)⁵‖_F²`.
+(ii) Unconstrained dimension drop at `r = 4`: every nonzero `2 × 2` PSD `A` and arbitrary `2 × 2`
+Hermitian `B` satisfy `(877/10000) Re tr(A⁸) < ‖(A + iB)⁴‖_F²`, whereas an explicit `3 × 3`
+PSD/Hermitian pair achieves `‖(A + iB)⁴‖_F² < (832/10000) Re tr(A⁸)`. -/
+theorem elementary_octic_jordan_and_decic_unsplit :
+    (∀ {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ},
+      A.PosSemidef → B.IsHermitian →
+      let V := A + Complex.I • B
+      let A2 := A * A
+      let A4 := A2 * A2
+      let A5 := A4 * A
+      (831 / 10000 : ℝ) * ((A4 * A4).trace).re ≤
+        ((((V * V) * (V * V))ᴴ * ((V * V) * (V * V))).trace).re ∧
+      (69 / 10000 : ℝ) * ((A5 * A5).trace).re ≤
+        ((((V * V) * (V * V) * V)ᴴ * ((V * V) * (V * V) * V)).trace).re) ∧
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ},
+      A.PosSemidef → A ≠ 0 → B.IsHermitian →
+      let V := A + Complex.I • B
+      let A4 := (A * A) * (A * A)
+      (877 / 10000 : ℝ) * ((A4 * A4).trace).re <
+        ((((V * V) * (V * V))ᴴ * ((V * V) * (V * V))).trace).re) ∧
+    (∃ (A B : Matrix (Fin 3) (Fin 3) ℂ),
+      A.PosSemidef ∧ B.IsHermitian ∧
+      let V := A + Complex.I • B
+      let A4 := (A * A) * (A * A)
+      ((((V * V) * (V * V))ᴴ * ((V * V) * (V * V))).trace).re <
+        (832 / 10000 : ℝ) * ((A4 * A4).trace).re) := by
+  refine ⟨fun hA hB => ⟨MatrixInequalities.octic_jordan_831_10000_inequality hA hB,
+      MatrixInequalities.decic_unsplit_69_10000_inequality hA hB⟩,
+    fun hA hAne hB => MatrixInequalities.octic_2x2_lower_bound hA hAne hB, ?_⟩
+  have hw := MatrixInequalities.octic_3x3_matrix_upper_witness
+  dsimp only at hw
+  exact ⟨_, _, hw.1, hw.2.1, hw.2.2.2.2⟩
 
 /-- **Headline Theorem 4 (All-Order Nilpotent Real-Part Barrier & Sharpness):**
 For every `r ≥ 1` and every `n × n` nilpotent matrix `U^r = 0` with `1 + U + Uᴴ ≥ 0`,
@@ -94,20 +114,20 @@ and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R
 `A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
 decomposition of Zhang eq. (5.1). -/
 theorem elementary_zhang_conj55_d2_and_refutation :
-    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (_hA : A.IsHermitian) (_hB : B.IsHermitian) (n : ℕ),
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian → ∀ (n : ℕ),
       let R2n : Matrix (Fin 2) (Fin 2) ℂ :=
         (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1),
           ((Nat.choose (2 * n) p : ℕ) : ℂ) • (A ^ p * B ^ (2 * n - p) + B ^ (2 * n - p) * A ^ p)
-      ∀ (hH : ((A + B) ^ (2 * n)).IsHermitian) (hR : R2n.IsHermitian),
+      ∃ (hH : ((A + B) ^ (2 * n)).IsHermitian) (hR : R2n.IsHermitian),
       hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
         hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ∧
-    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (_hA : A.IsHermitian) (_hB : B.IsHermitian)
-      (_hnc : A * B ≠ B * A) (n : ℕ) (_hn : 2 ≤ n),
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian →
+      A * B ≠ B * A → ∀ (n : ℕ), 2 ≤ n →
       let R2n1 : Matrix (Fin 2) (Fin 2) ℂ :=
         (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1 + 1),
           ((Nat.choose (2 * n + 1) p : ℕ) : ℂ) •
             (A ^ p * B ^ (2 * n + 1 - p) + B ^ (2 * n + 1 - p) * A ^ p)
-      ∀ (hH : ((A + B) ^ (2 * n + 1)).IsHermitian) (hR : R2n1.IsHermitian),
+      ∃ (hH : ((A + B) ^ (2 * n + 1)).IsHermitian) (hR : R2n1.IsHermitian),
       (hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
         hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ↔
         0 ≤ ((A + B).trace).re) ∧
@@ -132,9 +152,9 @@ theorem elementary_zhang_conj55_d2_and_refutation :
           + ∑ q : Fin l, (W q)ᴴ * W q
         decomp ≠ R5 - (A + B) ^ 5 ∧
         decomp ≠ R6 - (A + B) ^ 6) := by
-  refine ⟨fun hA hB n hH hR => MatrixInequalities.zhang_conj55_d2_even_matrix hA hB n hH hR,
-    fun hA hB hnc _n hn hH hR =>
-      MatrixInequalities.zhang_conj55_d2_odd_iff_matrix hA hB hnc hn hH hR, ?_⟩
+  refine ⟨fun hA hB n => MatrixInequalities.zhang_conj55_d2_even_matrix hA hB n,
+    fun hA hB hnc _n hn =>
+      MatrixInequalities.zhang_conj55_d2_odd_iff_matrix hA hB hnc hn, ?_⟩
   have h := MatrixInequalities.zhang_thm53_commutator_sos_nonexistence_k5_k6
   dsimp only at h
   exact ⟨!![3, 1, 0; 1, 3, 1; 0, 1, 1], !![3, -1, 0; -1, (149 / 50 : ℂ), -1; 0, -1, 1],
