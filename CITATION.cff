@@ -3,6 +3,7 @@ message: "If you cite this paper or its Lean 4 formalization, please cite it usi
 type: software
 title: "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities"
 version: 1.0.0
+doi: 10.5281/zenodo.24864983
 date-released: "2026-12-05"
 authors:
   - family-names: Sun
