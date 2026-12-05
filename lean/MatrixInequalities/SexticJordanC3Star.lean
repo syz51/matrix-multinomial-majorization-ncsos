@@ -14,6 +14,8 @@ Certifies the exact Jordan-split sextic NC-SOS constant and unsplit dual ceiling
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 namespace SexticC3CertData
 
@@ -215,7 +217,7 @@ private lemma y3_3_herm {A P M : Matrix n n ℂ} (hA : Aᴴ = A) (hP : Pᴴ = P)
 /-- **Theorem 1.1 /54`):**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `((73 - 13 √13) / 54) * Re tr(A⁶) ≤ ‖(A + i B)³‖_F²`. -/
-theorem sextic_jordan_exact_c3star_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
+theorem sextic_jordan_exact_c3star_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A3 := A * A * A
     let V := A + Complex.I • B

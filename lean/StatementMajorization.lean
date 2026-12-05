@@ -11,11 +11,13 @@ set_option autoImplicit false
 open scoped Matrix BigOperators ComplexOrder
 open MatrixInequalities.LibF
 
+universe u
+
 namespace MatrixInequalities
 
 section DyadicSandwichStatements
 
-theorem opNorm_psd_sandwich_pow_two_pow_le {m : Type*} [Fintype m] [DecidableEq m] (r : ℕ) :
+theorem opNorm_psd_sandwich_pow_two_pow_le {m : Type u} [Fintype m] [DecidableEq m] (r : ℕ) :
     ∀ {U V : Matrix m m ℂ}, U.IsHermitian → V.PosSemidef →
       ‖matToCLM (U * V * U)‖ ^ (2 ^ r) ≤
         ‖matToCLM (U ^ (2 ^ r) * V ^ (2 ^ r) * U ^ (2 ^ r))‖ := by
@@ -107,7 +109,7 @@ theorem f_fourth_pos_separates_km9_from_weak_maj_matrix :
       (fH.trace).re < (Rf.trace).re ∧ hRf.eigenvalues₀ 0 < hfH.eigenvalues₀ 0 := by
   sorry
 
-theorem zhang_lemma23_top_proj_nonneg {n : Type*} [Fintype n] [DecidableEq n]
+theorem zhang_lemma23_top_proj_nonneg {n : Type u} [Fintype n] [DecidableEq n]
     {F X E : Matrix n n ℂ} (hF : F.IsHermitian) (hX : X.IsHermitian)
     (hE : E.IsHermitian) (hE2 : E * E = E) {lam : ℝ}
     (hFE : F * E = (lam : ℂ) • E) (hle : ((lam : ℂ) • 1 - F).PosSemidef) :

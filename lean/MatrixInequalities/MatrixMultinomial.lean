@@ -12,6 +12,8 @@ set_option autoImplicit false
 open scoped Matrix BigOperators ComplexOrder
 open MatrixInequalities.LibF MatrixInequalities.LibOp
 
+universe u
+
 namespace MatrixInequalities
 
 /-! ## Part 2: Raw `PosSemidef` Sharp `8/9` Trinomial & `13/16` 4-Matrix Multinomial -/
@@ -23,7 +25,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Spectral Range-Projected Douglas Factorization for 3 PSD Matrices:**
 Given raw PSD `A, B, C : Matrix n n ℂ` with `S = A + B + C`, constructs Hermitian `R` (`R² = S`)
 and `EA, EB, EC` with `EAᴴ EA + EBᴴ EB + ECᴴ EC ≤ 1` and `R (E_•ᴴ E_•) R = •`. -/
-theorem psd_sum_douglas_factorization {n : Type*} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ}
+theorem psd_sum_douglas_factorization {n : Type u} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     ∃ (R EA EB EC : Matrix n n ℂ),
       R.IsHermitian ∧
@@ -218,7 +220,7 @@ theorem psd_sum_douglas_factorization {n : Type*} [Fintype n] [DecidableEq n] {A
 /-- **Theorem 2 :**
 For EVERY finite `n` and EVERY three PSD matrices `A, B, C : Matrix n n ℂ`:
 `(8 / 9) Re tr((A + B + C)⁴) ≤ ∑_{a+b+c=4} C(4; a, b, c) Re tr(Aᵃ Bᵇ Cᶜ)`. -/
-theorem noncommutative_trinomial_eight_ninths_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem noncommutative_trinomial_eight_ninths_psd {n : Type u} [Fintype n] [DecidableEq n]
     {A B C : Matrix n n ℂ} (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     (8 / 9 : ℝ) * (((A + B + C) * (A + B + C) * (A + B + C) * (A + B + C)).trace).re ≤
       trinomialQuarticSum A B C := by
@@ -269,7 +271,7 @@ lemma m4Multinomial_eq_multinomial4QuarticSum (A B C D : Matrix n n ℂ) :
 /-- **Theorem 1.1 :**
 For EVERY finite `n` and EVERY four PSD matrices `A0, A1, A2, A3 : Matrix n n ℂ`:
 `(13 / 16) Re tr((A0 + A1 + A2 + A3)⁴) ≤ multinomial4QuarticSum A0 A1 A2 A3`. -/
-theorem multinomial4_13_16_bound_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem multinomial4_13_16_bound_psd {n : Type u} [Fintype n] [DecidableEq n]
     {A0 A1 A2 A3 : Matrix n n ℂ}
     (hA0 : A0.PosSemidef) (hA1 : A1.PosSemidef) (hA2 : A2.PosSemidef) (hA3 : A3.PosSemidef) :
     let S := A0 + A1 + A2 + A3

@@ -102,7 +102,7 @@ theorem elementary_zhang_conj55_d2_and_refutation :
       hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
         hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ∧
     (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
-      (hnc : A * B ≠ B * A) {n : ℕ} (hn : 2 ≤ n),
+      (hnc : A * B ≠ B * A) (n : ℕ) (hn : 2 ≤ n),
       let R2n1 : Matrix (Fin 2) (Fin 2) ℂ :=
         (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1 + 1),
           ((Nat.choose (2 * n + 1) p : ℕ) : ℂ) •
@@ -119,10 +119,10 @@ theorem elementary_zhang_conj55_d2_and_refutation :
         (W : Fin l → Matrix (Fin 3) (Fin 3) ℂ),
         let X : Matrix (Fin 3) (Fin 3) ℂ := A - B
         let R5 : Matrix (Fin 3) (Fin 3) ℂ :=
-          (1 / 2 : ℂ) • ∑ p ∈ Finset.range 6,
+          (1 / 2 : ℂ) • ∑ p ∈ Finset.range (5 + 1),
             ((Nat.choose 5 p : ℕ) : ℂ) • (A ^ p * B ^ (5 - p) + B ^ (5 - p) * A ^ p)
         let R6 : Matrix (Fin 3) (Fin 3) ℂ :=
-          (1 / 2 : ℂ) • ∑ p ∈ Finset.range 7,
+          (1 / 2 : ℂ) • ∑ p ∈ Finset.range (6 + 1),
             ((Nat.choose 6 p : ℕ) : ℂ) • (A ^ p * B ^ (6 - p) + B ^ (6 - p) * A ^ p)
         let decomp : Matrix (Fin 3) (Fin 3) ℂ :=
           (∑ j : Fin m, (c j : ℂ) •
@@ -133,7 +133,8 @@ theorem elementary_zhang_conj55_d2_and_refutation :
         decomp ≠ R5 - (A + B) ^ 5 ∧
         decomp ≠ R6 - (A + B) ^ 6) := by
   refine ⟨fun hA hB n hH hR => MatrixInequalities.zhang_conj55_d2_even_matrix hA hB n hH hR,
-    fun hA hB hnc hn hH hR => MatrixInequalities.zhang_conj55_d2_odd_iff_matrix hA hB hnc hn hH hR, ?_⟩
+    fun hA hB hnc _n hn hH hR =>
+      MatrixInequalities.zhang_conj55_d2_odd_iff_matrix hA hB hnc hn hH hR, ?_⟩
   have h := MatrixInequalities.zhang_thm53_commutator_sos_nonexistence_k5_k6
   dsimp only at h
   exact ⟨!![3, 1, 0; 1, 3, 1; 0, 1, 1], !![3, -1, 0; -1, (149 / 50 : ℂ), -1; 0, -1, 1],

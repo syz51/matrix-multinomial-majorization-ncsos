@@ -15,11 +15,13 @@ set_option autoImplicit false
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 section MultinomialStatements
 
-theorem psd_sum_douglas_factorization {n : Type*} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ}
+theorem psd_sum_douglas_factorization {n : Type u} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     ∃ (R EA EB EC : Matrix n n ℂ),
       R.IsHermitian ∧
@@ -30,7 +32,7 @@ theorem psd_sum_douglas_factorization {n : Type*} [Fintype n] [DecidableEq n] {A
       R * (ECᴴ * EC) * R = C := by
   sorry
 
-theorem noncommutative_trinomial_eight_ninths_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem noncommutative_trinomial_eight_ninths_psd {n : Type u} [Fintype n] [DecidableEq n]
     {A B C : Matrix n n ℂ} (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     (8 / 9 : ℝ) * (((A + B + C) * (A + B + C) * (A + B + C) * (A + B + C)).trace).re ≤
       trinomialQuarticSum A B C := by
@@ -46,7 +48,7 @@ theorem mercedes_benz_povm_sharpness_psd :
       trinomialQuarticSum A0 A1 A2 = 16 / 9 := by
   sorry
 
-theorem multinomial4_13_16_bound_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem multinomial4_13_16_bound_psd {n : Type u} [Fintype n] [DecidableEq n]
     {A0 A1 A2 A3 : Matrix n n ℂ}
     (hA0 : A0.PosSemidef) (hA1 : A1.PosSemidef) (hA2 : A2.PosSemidef) (hA3 : A3.PosSemidef) :
     let S := A0 + A1 + A2 + A3
@@ -69,11 +71,11 @@ end MultinomialStatements
 
 section PlanarMgonStatements
 
-theorem orderedQuarticMultinomialSum_three {n : Type*} [Fintype n] (A : Fin 3 → Matrix n n ℂ) :
+theorem orderedQuarticMultinomialSum_three {n : Type u} [Fintype n] (A : Fin 3 → Matrix n n ℂ) :
     orderedQuarticMultinomialSum A = trinomialQuarticSum (A 0) (A 1) (A 2) := by
   sorry
 
-theorem orderedQuarticMultinomialSum_four {n : Type*} [Fintype n] (A : Fin 4 → Matrix n n ℂ) :
+theorem orderedQuarticMultinomialSum_four {n : Type u} [Fintype n] (A : Fin 4 → Matrix n n ℂ) :
     orderedQuarticMultinomialSum A = multinomial4QuarticSum (A 0) (A 1) (A 2) (A 3) := by
   sorry
 

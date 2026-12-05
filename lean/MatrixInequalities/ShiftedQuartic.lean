@@ -22,6 +22,8 @@ Certifies the shifted quartic parity-cliff bypass:
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 section ShiftedQuarticBypass
@@ -398,7 +400,7 @@ theorem shifted_quartic_block_bypass {Rpos Rneg P B : Matrix n n ℂ} {c : ℝ}
 /-- **Coordinate-Free Shifted Quartic Spectral Bypass:**
 For ANY Hermitian `A, B : Matrix n n ℂ` and `c : ℝ` with `A + c • 1 ≥ 0`,
 `∑ i, (λ_i(A))⁴ - 2 c² ∑ i, (max (λ_i(A)) 0)² ≤ ‖(A + i B)²‖_F²`. -/
-theorem shifted_quartic_spectral_bypass {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ} {c : ℝ}
+theorem shifted_quartic_spectral_bypass {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ} {c : ℝ}
     (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAc : (A + (c : ℂ) • (1 : Matrix n n ℂ)).PosSemidef) :
     let ev := hA.eigenvalues

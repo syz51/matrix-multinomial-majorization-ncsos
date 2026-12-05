@@ -11,11 +11,13 @@ set_option autoImplicit false
 open scoped Matrix BigOperators ComplexOrder
 open MatrixInequalities.LibF
 
+universe u
+
 namespace MatrixInequalities
 
 section SchattenStatements
 
-theorem contraction_self_commutator_parallelogram_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem contraction_self_commutator_parallelogram_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R
@@ -24,7 +26,7 @@ theorem contraction_self_commutator_parallelogram_psd {n : Type*} [Fintype n] [D
     frobSq (P - Q) + frobSq (S * S - P - Q) ≤ ((S * S * S * S).trace).re := by
   sorry
 
-theorem mirror_eigenvalues₀_le_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem mirror_eigenvalues₀_le_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef)
     (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
     (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
@@ -32,7 +34,7 @@ theorem mirror_eigenvalues₀_le_psd {n : Type*} [Fintype n] [DecidableEq n]
     hSub.eigenvalues₀ j ≤ hS2.eigenvalues₀ j ∧ hMir.eigenvalues₀ j ≤ hS2.eigenvalues₀ j := by
   sorry
 
-theorem contraction_parallelogram_schatten_ge_two_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem contraction_parallelogram_schatten_ge_two_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef)
     {p : ℝ} (hp : 2 ≤ p) :
     let R := psdSqrt hS
@@ -43,7 +45,7 @@ theorem contraction_parallelogram_schatten_ge_two_psd {n : Type*} [Fintype n] [D
       matrixSchattenNorm p (S * S) ^ p := by
   sorry
 
-theorem contraction_parallelogram_schatten_le_two_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem contraction_parallelogram_schatten_le_two_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef)
     {p q : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (hq : 1 < q) (hpq : p⁻¹ + q⁻¹ = 1) :
     let R := psdSqrt hS
@@ -54,7 +56,7 @@ theorem contraction_parallelogram_schatten_le_two_psd {n : Type*} [Fintype n] [D
       matrixSchattenNorm p (S * S) ^ q := by
   sorry
 
-theorem contraction_parallelogram_schatten_one_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem contraction_parallelogram_schatten_one_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R
@@ -64,7 +66,7 @@ theorem contraction_parallelogram_schatten_one_psd {n : Type*} [Fintype n] [Deci
       matrixSchattenNorm 1 (S * S) := by
   sorry
 
-theorem contraction_parallelogram_opNorm_psd {n : Type*} [Fintype n] [DecidableEq n]
+theorem contraction_parallelogram_opNorm_psd {n : Type u} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R
@@ -117,14 +119,14 @@ namespace LibF
 
 section HermitianSandwichStatements
 
-theorem hermitian_sandwich_kyFan_le {n : Type*} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
+theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
     (hS : S.PosSemidef) (hH : H.IsHermitian)
     (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
     {k : ℕ} (hk : k ≤ Fintype.card n) :
     matrixKyFanNorm (S * S - (2 : ℂ) • (H * H)) k ≤ matrixKyFanNorm (S * S) k := by
   sorry
 
-theorem hermitian_sandwich_schatten_rpow_le {n : Type*} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
+theorem hermitian_sandwich_schatten_rpow_le {n : Type u} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
     (hS : S.PosSemidef) (hH : H.IsHermitian)
     (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
     {p : ℝ} (hp : 1 ≤ p) :

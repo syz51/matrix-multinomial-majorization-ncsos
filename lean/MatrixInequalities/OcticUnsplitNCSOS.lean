@@ -10,6 +10,8 @@ For every finite `n`, every positive semidefinite `A ≥ 0`, and every Hermitian
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 namespace OcticUnsplitCertData
@@ -133,7 +135,7 @@ private lemma y4_2_herm {A B : Matrix n n ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
 /-- **Theorem 2.1 :**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(5/64) * Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²`. -/
-theorem octic_ncsos_5_64_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
+theorem octic_ncsos_5_64_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A4 := A2 * A2

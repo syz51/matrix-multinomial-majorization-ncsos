@@ -13,6 +13,8 @@ import MatrixInequalities.LibF.DouglasFactorization
 
 set_option autoImplicit false
 
+universe u
+
 namespace MatrixInequalities.LibF
 
 open ContinuousLinearMap InnerProductSpace Matrix
@@ -193,7 +195,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Theorem 2 :**
 For any `S ≥ 0` and Hermitian `H` with `S ± H ≥ 0`, every `k ≤ Fintype.card n` satisfies
 `F_k(S² - 2 H²) ≤ F_k(S²)`. -/
-theorem hermitian_sandwich_kyFan_le {n : Type*} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
+theorem hermitian_sandwich_kyFan_le {n : Type u} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
     (hS : S.PosSemidef) (hH : H.IsHermitian)
     (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
     {k : ℕ} (hk : k ≤ Fintype.card n) :
@@ -509,7 +511,7 @@ theorem hermitian_sandwich_kyFan_le {n : Type*} [Fintype n] [DecidableEq n] {S H
 /-- **Theorem 2 Corollary (All-`S_p` Bounded Hermitian Sandwich Inequality, `p ≥ 1`):**
 For any `S ≥ 0`, Hermitian `H` with `S ± H ≥ 0`, and any `p ≥ 1`:
 `‖S² - 2 H²‖_{S_p}^p ≤ ‖S²‖_{S_p}^p`. -/
-theorem hermitian_sandwich_schatten_rpow_le {n : Type*} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
+theorem hermitian_sandwich_schatten_rpow_le {n : Type u} [Fintype n] [DecidableEq n] {S H : Matrix n n ℂ}
     (hS : S.PosSemidef) (hH : H.IsHermitian)
     (hplus : (S + H).PosSemidef) (hminus : (S - H).PosSemidef)
     {p : ℝ} (hp : 1 ≤ p) :

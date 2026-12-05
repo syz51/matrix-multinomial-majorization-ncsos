@@ -11,6 +11,8 @@ integer Gram blocks (`48` squares total).
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 namespace DecicCertData
@@ -164,7 +166,7 @@ private lemma y5_2_herm {A B : Matrix n n ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
 /-- **Theorem 2.3 :**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(69/10000) * Re tr(A¹⁰) ≤ ‖(A + i B)⁵‖_F²`. -/
-theorem decic_unsplit_69_10000_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
+theorem decic_unsplit_69_10000_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A5 := A2 * A2 * A

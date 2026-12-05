@@ -19,6 +19,8 @@ Certifies the all-order nilpotent real-part barrier:
 
 open scoped Matrix BigOperators ComplexOrder
 
+universe u
+
 namespace MatrixInequalities
 
 /-! ## Part 1: Theorem 1 — All-Order Nilpotent Real-Part Barrier (`U^r = 0 ⇒ H ≤ r I`) -/
@@ -99,7 +101,7 @@ lemma posSemidef_quad_sum_le {H : Matrix n n ℂ} (hH : H.PosSemidef) {r : ℕ}
 For every `r : ℕ` and every `U : Matrix n n ℂ` with `U ^ r = 0`, if `H = 1 + U + Uᴴ ≥ 0`
 then `r • 1 - H ≥ 0` in the Loewner order. Proved via the orthogonal kernel-flag
 decomposition `0 = ker(U⁰) ⊆ ker(U¹) ⊆ ⋯ ⊆ ker(Uʳ) = ℂⁿ`. -/
-theorem nilpotent_real_part_barrier {n : Type*} [Fintype n] [DecidableEq n] {r : ℕ} {U : Matrix n n ℂ}
+theorem nilpotent_real_part_barrier {n : Type u} [Fintype n] [DecidableEq n] {r : ℕ} {U : Matrix n n ℂ}
     (hUr : U ^ r = 0) (hH : (1 + U + Uᴴ).PosSemidef) :
     ((r : ℂ) • (1 : Matrix n n ℂ) - (1 + U + Uᴴ)).PosSemidef := by
   let H : Matrix n n ℂ := 1 + U + Uᴴ
