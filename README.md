@@ -15,11 +15,11 @@ Building on recent noncommutative binomial and majorization results of Kumar–M
 
 For all complex positive semidefinite (PSD) matrices $`A, B, C`$ and $`A_0, A_1, A_2, A_3`$ of arbitrary dimension $`n \ge 1`$, the ordered quartic multinomial sums satisfy
 
-$$\frac{8}{9} \operatorname{Re}\operatorname{tr}\!\left((A+B+C)^4\right) \le M_3^{\mathrm{ord}}(A, B, C), \qquad \frac{13}{16} \operatorname{Re}\operatorname{tr}\!\left((A_0+A_1+A_2+A_3)^4\right) \le M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3),$$
+$$\frac{8}{9} \mathrm{Re}\mathrm{tr}\!\left((A+B+C)^4\right) \le M_3^{\mathrm{ord}}(A, B, C), \qquad \frac{13}{16} \mathrm{Re}\mathrm{tr}\!\left((A_0+A_1+A_2+A_3)^4\right) \le M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3),$$
 
 attained sharply by the Mercedes-Benz qubit POVM ($`m = 3`$) and the planar 4-gon POVM ($`m = 4`$, proved via an exact 11-orbit / 33-norm integer NC-SOS identity). For every integer $`m \ge 3`$, the regular planar $`m`$ vertex rank 1 PSD POVM $`A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)`$ satisfies $`\sum_{r=0}^{m-1} A_r = I_2`$ and the exact law
 
-$$M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right) = \left(1 - \frac{3}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)\right)\operatorname{tr}(S^4).$$
+$$M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right) = \left(1 - \frac{3}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)\right)\mathrm{tr}(S^4).$$
 
 ### 2. Full Schatten $`S_p`$ contraction parallelogram and universal Ky Fan Hermitian sandwich majorization (Theorem 2)
 
@@ -35,15 +35,15 @@ For every dimension $`d \ge 1`$ and all Hermitian $`A, B \in M_d(\mathbb{C})`$, 
 
 $$\lambda\!\left(e^{A+B}\right) \prec_{\log} \lambda\!\left(e^{A/2} e^B e^{A/2}\right) \prec \lambda\!\left(\frac{e^A e^B + e^B e^A}{2}\right),$$
 
-including exact $`k = d`$ determinant equality and trace equality. At $`d = 2`$, we completely resolve Zhang Conjecture 5.5 for the symmetric binomial operator $`R_k(A, B)`$: $`(A+B)^{2n} \prec_w R_{2n}(A, B)`$ holds unconditionally for all $`n \ge 0`$, while for noncommuting $`A, B`$ and odd $`2n + 1 \ge 5`$, $`(A+B)^{2n+1} \prec_w R_{2n+1}(A, B)`$ holds if and only if $`\operatorname{tr}(A+B) \ge 0`$. We separate $`f^{(4)} > 0`$ trace dominance from weak majorization on Pauli matrices, and exhibit an explicit $`3 \times 3`$ strictly positive definite pair with simple-spectrum $`A + B = \operatorname{diag}(6, 299/50, 2)`$ refuting the commutator-plus-SOS decomposition of Zhang Proposition 5.1 and Theorem 5.3 (eq. 5.1) for $`k = 5, 6`$.
+including exact $`k = d`$ determinant equality and trace equality. At $`d = 2`$, we completely resolve Zhang Conjecture 5.5 for the symmetric binomial operator $`R_k(A, B)`$: $`(A+B)^{2n} \prec_w R_{2n}(A, B)`$ holds unconditionally for all $`n \ge 0`$, while for noncommuting $`A, B`$ and odd $`2n + 1 \ge 5`$, $`(A+B)^{2n+1} \prec_w R_{2n+1}(A, B)`$ holds if and only if $`\mathrm{tr}(A+B) \ge 0`$. We separate $`f^{(4)} > 0`$ trace dominance from weak majorization on Pauli matrices, and exhibit an explicit $`3 \times 3`$ strictly positive definite pair with simple-spectrum $`A + B = \mathrm{diag}(6, 299/50, 2)`$ refuting the commutator-plus-SOS decomposition of Zhang Proposition 5.1 and Theorem 5.3 (eq. 5.1) for $`k = 5, 6`$.
 
 ### 4. Nilpotent barrier, shifted quartic bypass, and exact Jordan-split NC-SOS hierarchy (Theorem 4)
 
 We prove the sharp all-order nilpotent real-part barrier ($`U^r = 0`$, $`I + U + U^{\ast} \succeq 0 \implies I + U + U^{\ast} \preceq r I`$, attained for every $`r \ge 1`$ by the strictly upper-triangular all-ones matrix $`U_r`$) and a 5-line shifted quartic bypass for semibounded $`A \succeq -c I`$ with zero-slack $`2 \times 2`$ attainment. Splitting $`B = P - M`$ ($`P, M \succeq 0`$, $`PM = MP = 0`$) breaks the provable $`23/48`$ unsplit degree 6 NC-SOS dual wall and yields, for all $`n \ge 1`$, $`A \succeq 0`$, and Hermitian $`B`$:
 
-$$c_3^{\ast} \operatorname{Re}\operatorname{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000} \operatorname{Re}\operatorname{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000} \operatorname{Re}\operatorname{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
+$$c_3^{\ast} \mathrm{Re}\mathrm{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000} \mathrm{Re}\mathrm{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000} \mathrm{Re}\mathrm{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
 
-with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an octic $`n = 3 < n = 2`$ strict separation (`< 832/10000` vs. `> 877/10000`) on the trace-orthogonal slice $`\operatorname{tr}(B) = \operatorname{tr}(AB) = 0`$, and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
+with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an octic $`n = 3 < n = 2`$ strict separation (`< 832/10000` vs. `> 877/10000`) on the trace-orthogonal slice $`\mathrm{tr}(B) = \mathrm{tr}(AB) = 0`$, and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
 
 ## Five-Kernel, Three-Language Verification Architecture
 

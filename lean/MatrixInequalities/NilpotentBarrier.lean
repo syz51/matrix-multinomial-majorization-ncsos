@@ -3,6 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic
+import MatrixInequalities.Defs
 
 /-!
 # All-Order Nilpotent Real-Part Barrier 

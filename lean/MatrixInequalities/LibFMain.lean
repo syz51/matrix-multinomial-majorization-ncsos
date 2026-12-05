@@ -51,7 +51,7 @@ open Matrix
 open scoped Matrix ComplexOrder
 
 /-- Master barrel non-vacuity witness: exercises non-commuting `2×2` Horn weak log-majorization,
-McCarthy–Clarkson (`p = 3` and `p = 3/2`), Golden–Thompson, and full  discharge of
+McCarthy–Clarkson (`p = 3` and `p = 3/2`), and Golden–Thompson. -/
 example :
     let A : Matrix (Fin 2) (Fin 2) ℂ := !![2, 0; 0, 1]
     let B : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]

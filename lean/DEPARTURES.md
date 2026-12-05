@@ -4,7 +4,7 @@ This document records every difference in definitions, quantifiers, hypotheses, 
 
 1. **Trace-orthogonal slice in the $`2 \times 2`$ octic lower bound (`octic_2x2_trace_orth_lower_bound`).**
    - *Lean 4 (`NCSOSWitnesses.lean`):* Certifies `(877/10000) Re tr(A^8) < ‖(A + iB)^4‖_F^2` for all nonzero PSD `A` and Hermitian `B` in `Matrix (Fin 2) (Fin 2) ℂ` satisfying the trace-orthogonality hypotheses `B.trace = 0` and `(A * B).trace = 0` (the exact class containing both the $`2 \times 2`$ rank 1 extremizer and the $`3 \times 3`$ rank 1 tridiagonal witness `octic_3x3_matrix_upper_witness`, which explicitly certifies `B.trace = 0 ∧ (A * B).trace = 0`).
-   - *Manuscript:* Theorem 4(iv) explicitly states the Lean-certified $`n = 3 < n = 2`$ separation on the trace-orthogonal class $`\operatorname{tr}(B) = \operatorname{tr}(AB) = 0`$, and Section 5 separately notes our 60-digit FLINT/SymPy cross-check confirming that the unconstrained $`2 \times 2`$ stationary point (`c_4*(2) ≈ 0.0877426888 > 877/10000`) has strictly positive-definite Hessian in the diagonal entries of $`B`$.
+   - *Manuscript:* Theorem 4(iv) explicitly states the Lean-certified $`n = 3 < n = 2`$ separation on the trace-orthogonal class $`\mathrm{tr}(B) = \mathrm{tr}(AB) = 0`$, and Section 5 separately notes our 60-digit FLINT/SymPy cross-check confirming that the unconstrained $`2 \times 2`$ stationary point (`c_4*(2) ≈ 0.0877426888 > 877/10000`) has strictly positive-definite Hessian in the diagonal entries of $`B`$.
 
 2. **Explicit Hermiticity proof arguments for Mathlib `IsHermitian.eigenvalues₀`.**
    - *Manuscript:* Writes $`\lambda_j(e^{A+B})`$, $`\lambda_j(R_k(A, B))`$, and $`\lambda_j(S^2 - 2P)`$ implicitly using the fact that these matrices are Hermitian.
@@ -23,7 +23,7 @@ This document records every difference in definitions, quantifiers, hypotheses, 
 
 6. **Indefinite $`U_4`$ trace positivity vs. exact rational value.**
    - *Lean 4 (`NCSOSWitnesses.lean`):* `octic_indefinite_U4_witness` certifies `0 < ((A4 * A4).trace).re` (proved via `(A^4)_{0,0} = 21/16`), which suffices to refute any positive constant $`c_4 > 0`$ without $`A \succeq 0`$.
-   - *Manuscript & `scripts/verify_flint.py`:* Theorem 4(iv) and Section 5 state the Lean-certified positivity $`\operatorname{Re}\operatorname{tr}(A^8) > 0`$ and additionally report the exact rational value $`\operatorname{Re}\operatorname{tr}(A^8) = 1641/64`$ verified symbolically in `scripts/verify_flint.py`.
+   - *Manuscript & `scripts/verify_flint.py`:* Theorem 4(iv) and Section 5 state the Lean-certified positivity $`\mathrm{Re}\mathrm{tr}(A^8) > 0`$ and additionally report the exact rational value $`\mathrm{Re}\mathrm{tr}(A^8) = 1641/64`$ verified symbolically in `scripts/verify_flint.py`.
 
 7. **Inline proof-level lemmas vs. standalone comparator declarations.**
    - Lemma 6 (block-cancellation and spectral-mirror projection bound) is proved inside `LibF/HermitianSandwich.lean` (`block_trace_cancel_step2` + `hermitian_sandwich_kyFan_le`) and transitively verified by all five kernels via `hermitian_sandwich_kyFan_le`. Similarly, the POVM properties `mgonMatrix_posSemidef` and `sum_mgonMatrix_eq_one` live in `PlanarMgonTrig.lean` and are transitively verified inside `SolutionMultinomial`.
