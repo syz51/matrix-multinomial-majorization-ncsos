@@ -241,32 +241,41 @@ theorem shifted_quartic_sharpness_witness_psd :
   have hval := shifted_quartic_sharpness_witness
   dsimp only at hval
   have hev_mem : ∀ i : Fin 2, hA.eigenvalues i = 3 ∨ hA.eigenvalues i = -(1 / 2 : ℝ) := fun i => by
-    have hvec := hA.mulVec_eigenvectorBasis i
-    have hne : (hA.eigenvectorBasis i).ofLp ≠ 0 := by
+    set v : Fin 2 → ℂ := (hA.eigenvectorBasis i).ofLp
+    set lam : ℝ := hA.eigenvalues i
+    have hvec : A *ᵥ v = lam • v := hA.mulVec_eigenvectorBasis i
+    have hne : v ≠ 0 := by
       intro h0
       have hn : ‖hA.eigenvectorBasis i‖ = 1 := hA.eigenvectorBasis.orthonormal.1 i
       have hzero : hA.eigenvectorBasis i = 0 := by
         ext j; exact congrFun h0 j
       rw [hzero, norm_zero] at hn
       norm_num at hn
-    have h0 := congrFun hvec 0
-    have h1 := congrFun hvec 1
-    simp [A, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Complex.real_smul] at h0 h1
-    by_cases hv0 : (hA.eigenvectorBasis i).ofLp 0 = 0
-    · have hv1 : (hA.eigenvectorBasis i).ofLp 1 ≠ 0 := by
+    have h0 : (3 : ℂ) * v 0 = (lam : ℂ) * v 0 := by
+      have ht := congrFun hvec 0
+      simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply,
+        Complex.real_smul] at ht
+      have hA00 : A 0 0 = (3 : ℂ) := rfl
+      have hA01 : A 0 1 = 0 := rfl
+      rw [hA00, hA01] at ht
+      linear_combination ht
+    have h1 : (-(1 / 2 : ℂ)) * v 1 = (lam : ℂ) * v 1 := by
+      have ht := congrFun hvec 1
+      simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply,
+        Complex.real_smul] at ht
+      have hA10 : A 1 0 = 0 := rfl
+      have hA11 : A 1 1 = -(1 / 2 : ℂ) := rfl
+      rw [hA10, hA11] at ht
+      linear_combination ht
+    by_cases hv0 : v 0 = 0
+    · have hv1 : v 1 ≠ 0 := by
         intro hv1; apply hne; ext j; fin_cases j <;> assumption
       right
-      have hmul : (-(1 / 2 : ℂ)) * (hA.eigenvectorBasis i).ofLp 1 =
-          ((hA.eigenvalues i : ℝ) : ℂ) * (hA.eigenvectorBasis i).ofLp 1 := by
-        linear_combination h1
-      have hceq : (-(1 / 2 : ℂ)) = ((hA.eigenvalues i : ℝ) : ℂ) := mul_right_cancel₀ hv1 hmul
+      have hceq : (-(1 / 2 : ℂ)) = (lam : ℂ) := mul_right_cancel₀ hv1 h1
       have hre := congrArg Complex.re hceq
       norm_num at hre; linarith
     · left
-      have hmul : (3 : ℂ) * (hA.eigenvectorBasis i).ofLp 0 =
-          ((hA.eigenvalues i : ℝ) : ℂ) * (hA.eigenvectorBasis i).ofLp 0 := by
-        linear_combination h0
-      have hceq : (3 : ℂ) = ((hA.eigenvalues i : ℝ) : ℂ) := mul_right_cancel₀ hv0 hmul
+      have hceq : (3 : ℂ) = (lam : ℂ) := mul_right_cancel₀ hv0 h0
       have hre := congrArg Complex.re hceq
       norm_num at hre; linarith
   have htr_ev : hA.eigenvalues 0 + hA.eigenvalues 1 = 5 / 2 := by
