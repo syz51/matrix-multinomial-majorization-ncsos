@@ -21,6 +21,7 @@ import Headline
 #print axioms MatrixInequalities.hermitian_sandwich_pow1_counterexample
 #print axioms MatrixInequalities.hermitian_sandwich_pow3_pow4_psd_counterexamples
 #print axioms MatrixInequalities.hermitian_sandwich_d3_cayley_unitary_counterexample
+#print axioms MatrixInequalities.opNorm_psd_sandwich_pow_two_pow_le
 #print axioms MatrixInequalities.thompson_exp_log_majorization
 #print axioms MatrixInequalities.thompson_exp_det_eq
 #print axioms MatrixInequalities.thompson_exp_rpow_weak_majorization

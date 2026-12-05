@@ -5,7 +5,7 @@ import MatrixInequalities.PlanarMgonTrig
 
 Proves the exact all-`m` (`m ≥ 3`) planar `m`-gon ordered quartic multinomial law directly on
 genuine `2 × 2` complex PSD matrices `A_r = mgonMatrix m r` (`∑_{r=0}^{m-1} A_r = I`):
-`Re tr(M_m^{ord}(A)) = 2 - (6 / m²) cot²(π / m)` (relative deficit `(3 / m²) cot²(π / m)`).
+`M_m^{ord}(A) = 2 - (6 / m²) cot²(π / m)` (relative deficit `(3 / m²) cot²(π / m)`).
 -/
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ section OrderedQuarticMultinomial
 variable {n : Type*} [Fintype n]
 
 /-- At `m = 3`, `orderedQuarticMultinomialSum` equals `trinomialQuarticSum`. -/
-theorem orderedQuarticMultinomialSum_three (A : Fin 3 → Matrix n n ℂ) :
+theorem orderedQuarticMultinomialSum_three {n : Type*} [Fintype n] (A : Fin 3 → Matrix n n ℂ) :
     orderedQuarticMultinomialSum A = trinomialQuarticSum (A 0) (A 1) (A 2) := by
   unfold orderedQuarticMultinomialSum trinomialQuarticSum
   have hp2 : (Finset.univ : Finset (Fin 3 × Fin 3)).filter (fun p => p.1 < p.2) =
@@ -33,7 +33,7 @@ theorem orderedQuarticMultinomialSum_three (A : Fin 3 → Matrix n n ℂ) :
   ring
 
 /-- At `m = 4`, `orderedQuarticMultinomialSum` equals `multinomial4QuarticSum`. -/
-theorem orderedQuarticMultinomialSum_four (A : Fin 4 → Matrix n n ℂ) :
+theorem orderedQuarticMultinomialSum_four {n : Type*} [Fintype n] (A : Fin 4 → Matrix n n ℂ) :
     orderedQuarticMultinomialSum A = multinomial4QuarticSum (A 0) (A 1) (A 2) (A 3) := by
   unfold orderedQuarticMultinomialSum multinomial4QuarticSum
   have hp2 : (Finset.univ : Finset (Fin 4 × Fin 4)).filter (fun p => p.1 < p.2) =

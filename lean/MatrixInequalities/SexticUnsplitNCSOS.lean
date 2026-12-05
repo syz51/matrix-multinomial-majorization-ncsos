@@ -9,7 +9,7 @@ import MatrixInequalities.MultinomialCore
 /-!
 # Exact `23/48` Sextic NC-SOS Identity & Optimality 
 
-Certifies Theorem 3 of :
+Certifies the unsplit `23/48` sextic NC-SOS identity and inequality:
 
 1. `sextic_ncsos_23_48_exact_identity`: For every finite index type `n`, every Hermitian `R`
    (`A := R * R ≥ 0`), and every Hermitian `B`,
@@ -63,11 +63,11 @@ lemma psdSqrt_mul_self {A : Matrix n n ℂ} (hA : A.PosSemidef) :
   rw [hsq, ← hA.isHermitian.spectral_theorem]
 
 omit [DecidableEq n] in
-/-- **Theorem 3a (1-Line Exact `23/48` Sextic NC-SOS Identity, `Matrix Analysis` / `C2.1`):**
+/-- **1-Line Exact `23/48` Sextic NC-SOS Identity:**
 For every Hermitian `R` (`A := R * R ≥ 0`) and every Hermitian `B`,
 `48 ‖(A + i B)³‖_F² = 23 Re tr(A⁶) + ‖5 A³ - 12 R B² R‖_F²`
 `  + 12 ‖A² B + B A² - 2 A B A - 2 B³‖_F² + 72 ‖A B A‖_F² + 192 ‖A R B R‖_F²`. -/
-theorem sextic_ncsos_23_48_exact_identity {R B : Matrix n n ℂ}
+theorem sextic_ncsos_23_48_exact_identity {n : Type*} [Fintype n] [DecidableEq n] {R B : Matrix n n ℂ}
     (hR : R.IsHermitian) (hB : B.IsHermitian) :
     let A := R * R
     let A2 := A * A
@@ -428,10 +428,10 @@ theorem sextic_ncsos_23_48_exact_identity {R B : Matrix n n ℂ}
   rw [hfrob_V3, hXX, hYY, hT1, hT2, hT3, hT4]
   ring
 
-/-- **Theorem 3b (Coordinate-Free `23/48` Sextic NC-SOS Inequality, `Matrix Analysis` / `C2.1`):**
+/-- **Coordinate-Free `23/48` Sextic NC-SOS Inequality:**
 For EVERY positive semidefinite `A` and Hermitian `B` in `Matrix n n ℂ`,
 `(23 / 48) Re tr(A⁶) ≤ ‖(A + i B)³‖_F²`. -/
-theorem sextic_ncsos_23_48_inequality {A B : Matrix n n ℂ}
+theorem sextic_ncsos_23_48_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A3 := A * A * A
     let V := A + Complex.I • B

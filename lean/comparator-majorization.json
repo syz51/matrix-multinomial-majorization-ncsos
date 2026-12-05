@@ -2,6 +2,7 @@
   "challenge_module": "StatementMajorization",
   "solution_module": "SolutionMajorization",
   "theorem_names": [
+    "MatrixInequalities.opNorm_psd_sandwich_pow_two_pow_le",
     "MatrixInequalities.thompson_exp_log_majorization",
     "MatrixInequalities.thompson_exp_det_eq",
     "MatrixInequalities.thompson_exp_rpow_weak_majorization",

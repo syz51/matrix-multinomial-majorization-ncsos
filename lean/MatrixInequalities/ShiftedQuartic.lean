@@ -9,7 +9,7 @@ import MatrixInequalities.SchattenCore
 /-!
 # 5-Line Shifted Quartic Parity-Cliff Bypass 
 
-Certifies Theorem 2 of :
+Certifies the shifted quartic parity-cliff bypass:
 
 - `hermitian_complex_square_frobSq`: Exact Frobenius expansion
   `‖(A + i B)²‖_F² = Re tr(A⁴) + Re tr(B⁴) + 2 Re tr(A B A B)` for Hermitian `A, B`.
@@ -269,7 +269,7 @@ private lemma block_trace_sq_ge {P B : Matrix n n ℂ}
   rw [htrMN] at hQQ_ge
   linarith
 
-/-- **Theorem 2a (5-Line Shifted Quartic Bypass — Block-Split Form, `Matrix Analysis` / `C2.1`):**
+/-- **5-Line Shifted Quartic Bypass — Block-Split Form:**
 Given Hermitian `A = A₊ - A₋` (`A₊ = R₊²`, `A₋ = R₋²`) supported on complementary orthogonal
 projections `P, Q = 1 - P` with `0 ≤ A₋ ≤ c Q` (`c ≥ 0`), and any Hermitian `B`,
 `Re tr(A⁴) - 2 c² Re tr(A₊²) ≤ ‖(A + i B)²‖_F²`. -/
@@ -395,10 +395,10 @@ theorem shifted_quartic_block_bypass {Rpos Rneg P B : Matrix n n ℂ} {c : ℝ}
   rw [hsq_exp] at hsq
   linarith
 
-/-- **Theorem 2b (Coordinate-Free Shifted Quartic Spectral Bypass, `Matrix Analysis` / `C2.1`):**
+/-- **Coordinate-Free Shifted Quartic Spectral Bypass:**
 For ANY Hermitian `A, B : Matrix n n ℂ` and `c : ℝ` with `A + c • 1 ≥ 0`,
 `∑ i, (λ_i(A))⁴ - 2 c² ∑ i, (max (λ_i(A)) 0)² ≤ ‖(A + i B)²‖_F²`. -/
-theorem shifted_quartic_spectral_bypass {A B : Matrix n n ℂ} {c : ℝ}
+theorem shifted_quartic_spectral_bypass {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ} {c : ℝ}
     (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAc : (A + (c : ℂ) • (1 : Matrix n n ℂ)).PosSemidef) :
     let ev := hA.eigenvalues

@@ -3,7 +3,7 @@ import MatrixInequalities.NCSOSWordAlgebra
 /-!
 # Coordinate-Free All-`n` Octic `831/10000` Jordan-Split NC-SOS Inequality 
 
-Certifies Theorem 2.2 of (`Matrix Analysis`, unconditional, `matrix-inequalities`):
+Certifies the all-`n` Jordan-split octic `831/10000` NC-SOS inequality:
 For every finite `n`, every positive semidefinite `A ≥ 0`, and every Hermitian `B`,
 `(831/10000) Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²` (`0.0984%` from the exact `3 × 3` optimum `c₄*(3)`)
 via `5` Bareiss-certified integer Gram blocks (`52` squares) over the spectral Jordan split
@@ -429,7 +429,7 @@ private lemma y4_3_herm {A P M : Matrix n n ℂ} (hA : Aᴴ = A) (hP : Pᴴ = P)
 /-- **Theorem 2.2 :**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(831/10000) * Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²` (`0.0984%` from the exact `3 × 3` optimum `c₄*(3)`). -/
-theorem octic_jordan_831_10000_inequality {A B : Matrix n n ℂ}
+theorem octic_jordan_831_10000_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A4 := A2 * A2

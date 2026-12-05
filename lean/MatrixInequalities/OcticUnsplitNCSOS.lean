@@ -3,7 +3,7 @@ import MatrixInequalities.NCSOSWordAlgebra
 /-!
 # Coordinate-Free All-`n` Octic `5/64` Unsplit NC-SOS Inequality 
 
-Certifies Theorem 2.1 of (`Matrix Analysis`, unconditional, `matrix-inequalities`):
+Certifies the all-`n` unsplit octic `5/64` NC-SOS inequality:
 For every finite `n`, every positive semidefinite `A ≥ 0`, and every Hermitian `B`,
 `(5/64) Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²` via `8` Bareiss-certified integer Gram blocks (`17` squares).
 -/
@@ -133,7 +133,7 @@ private lemma y4_2_herm {A B : Matrix n n ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
 /-- **Theorem 2.1 :**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(5/64) * Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²`. -/
-theorem octic_ncsos_5_64_inequality {A B : Matrix n n ℂ}
+theorem octic_ncsos_5_64_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A4 := A2 * A2

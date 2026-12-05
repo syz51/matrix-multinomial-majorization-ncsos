@@ -63,7 +63,7 @@ example :
       matrixSchattenNorm (3 / 2) (A + B) ^ (3 : ℝ) + matrixSchattenNorm (3 / 2) (A - B) ^ (3 : ℝ) ≤
         2 * (matrixSchattenNorm (3 / 2) A ^ (3 / 2 : ℝ) +
           matrixSchattenNorm (3 / 2) B ^ (3 / 2 : ℝ)) ^ (2 : ℝ) ∧
-      ((matrixExp (A + B)).trace).re ≤ ((matrixExp A * matrixExp B).trace).re ∧
+      ((matrixExp (A + B)).trace).re ≤ ((matrixExp A * matrixExp B).trace).re := by
   intro A B
   have hA : A.IsHermitian := by
     rw [Matrix.IsHermitian]; ext i j; fin_cases i <;> fin_cases j <;> simp [A, Matrix.conjTranspose_apply]
@@ -81,6 +81,6 @@ example :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) A B
   have hpow32 : (3 : ℝ) / (3 / 2 : ℝ) = 2 := by norm_num
   rw [hpow32] at hmc32
-  exact ⟨hAB_ne, hhorn, hmc3, hmc32, golden_thompson_trace_exp_le hA hB,
+  exact ⟨hAB_ne, hhorn, hmc3, hmc32, golden_thompson_trace_exp_le hA hB⟩
 
 end MatrixInequalities.LibF

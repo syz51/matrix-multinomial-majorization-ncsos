@@ -21,6 +21,13 @@ This document records every difference in definitions, quantifiers, hypotheses, 
 5. **Matrix exponential via `NormedSpace.exp` (`matrixExp`).**
    - *Lean 4 (`LibF/MatrixExpLieTrotter.lean`):* Defines `matrixExp A := clmToMat (NormedSpace.exp (matToCLM A))` using Mathlib's Banach-algebra exponential series on `EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)`, proved Hermitian (`matrixExp_isHermitian`) and positive semidefinite (`matrixExp_posSemidef`) for Hermitian `A`, and satisfying the Lie–Trotter product limit (`tendsto_lie_trotter`).
 
-6. **Background remarks and numerical benchmarks not formalized in Lean 4.**
-   - All 47 numbered theorem, proposition, and lemma statements (Theorems 1–4, Propositions 5 and 7, Lemmas 6 and 8) are 100% formalized and 5-kernel verified in Lean 4.
-   - Only contextual decimal approximations (`1 - 3/π^2 ≈ 0.696036449`, `c_3^* ≈ 0.4838487670`, `0.968%` unsplit gap, `c_4^*(2) ≈ 0.0877426888`, `0.0985%` octic gap) and the unconstrained $`2 \times 2`$ Hessian check in Section 5 come from `scripts/verify_flint.py` (60-digit FLINT/Arb + exact SymPy) rather than Lean 4.
+6. **Indefinite $`U_4`$ trace positivity vs. exact rational value.**
+   - *Lean 4 (`NCSOSWitnesses.lean`):* `octic_indefinite_U4_witness` certifies `0 < ((A4 * A4).trace).re` (proved via `(A^4)_{0,0} = 21/16`), which suffices to refute any positive constant $`c_4 > 0`$ without $`A \succeq 0`$.
+   - *Manuscript & `scripts/verify_flint.py`:* Theorem 4(iv) and Section 5 state the Lean-certified positivity $`\operatorname{Re}\operatorname{tr}(A^8) > 0`$ and additionally report the exact rational value $`\operatorname{Re}\operatorname{tr}(A^8) = 1641/64`$ verified symbolically in `scripts/verify_flint.py`.
+
+7. **Inline proof-level lemmas vs. standalone comparator declarations.**
+   - Lemma 6 (block-cancellation and spectral-mirror projection bound) is proved inside `LibF/HermitianSandwich.lean` (`block_trace_cancel_step2` + `hermitian_sandwich_kyFan_le`) and transitively verified by all five kernels via `hermitian_sandwich_kyFan_le`. Similarly, the POVM properties `mgonMatrix_posSemidef` and `sum_mgonMatrix_eq_one` live in `PlanarMgonTrig.lean` and are transitively verified inside `SolutionMultinomial`.
+
+8. **Background remarks and numerical benchmarks not formalized in Lean 4.**
+   - All 48 comparator-checked declarations covering Theorems 1–4, Propositions 5 and 7, and Lemmas 6 and 8 are 100% formalized and 5-kernel verified in Lean 4.
+   - Only contextual decimal approximations (`1 - 3/π^2 ≈ 0.696036449`, `c_3^* ≈ 0.4838487670`, `0.968%` unsplit gap, `c_4^*(2) ≈ 0.0877426888`, `0.0985%` octic gap vs. the explicit `3 × 3` witness), the exact $`U_4`$ trace `1641/64`, and the unconstrained $`2 \times 2`$ Hessian check in Section 5 come from `scripts/verify_flint.py` (60-digit FLINT/Arb + exact SymPy) rather than Lean 4.

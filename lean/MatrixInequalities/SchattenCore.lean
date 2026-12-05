@@ -11,7 +11,7 @@ import MatrixInequalities.MultinomialCore
 /-!
 # All-`S_p` Contraction Parallelogram, Hermitian Sandwich Weak Majorization, `25/32` 4-Matrix Multinomial 
 
-Certifies the algebraic, operator-theoretic, and exact-rational theorems of (`Matrix Analysis` / `F1.0`; originating idea ), extending (`MatrixMultinomialAndMajorization`),
+Certifies the algebraic, operator-theoretic, and exact-rational theorems of (`Matrix Analysis` / `Matrix Analysis`), extending (`MatrixMultinomialAndMajorization`),
 Kumar–Meka (`arXiv:2611.33774`), Zhang (`arXiv:2601.07286`), and Bampouras–Llinares (`arXiv:2605.10469`):
 
 1. **Theorem 1 — Entrywise Spectral Mirror Bound (All `d ≥ 1`):**

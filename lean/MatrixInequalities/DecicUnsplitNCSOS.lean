@@ -3,7 +3,7 @@ import MatrixInequalities.NCSOSWordAlgebra
 /-!
 # All-`n` Decic `69/10000` Unsplit NC-SOS Inequality 
 
-Certifies Theorem 2.3 of (`Matrix Analysis`, unconditional, `matrix-inequalities`):
+Certifies the all-`n` unsplit decic `69/10000` NC-SOS inequality:
 Coordinate-free all-`n` decic NC-SOS `(69/10000) Re tr(A¹⁰) ≤ ‖(A + i B)⁵‖_F²`
 for every finite `n`, every PSD `A ≥ 0`, and every Hermitian `B`, via `4` Bareiss-certified
 integer Gram blocks (`48` squares total).
@@ -164,7 +164,7 @@ private lemma y5_2_herm {A B : Matrix n n ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
 /-- **Theorem 2.3 :**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(69/10000) * Re tr(A¹⁰) ≤ ‖(A + i B)⁵‖_F²`. -/
-theorem decic_unsplit_69_10000_inequality {A B : Matrix n n ℂ}
+theorem decic_unsplit_69_10000_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A5 := A2 * A2 * A

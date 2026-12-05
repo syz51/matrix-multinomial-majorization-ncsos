@@ -27,7 +27,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Theorem 1 :**
 For any `S ≥ 0` and contraction `T` (`1 - T Tᴴ ≥ 0`), with `R = S^{1/2}`, `W = R T R`,
 `P = Wᴴ W`, `Q = W Wᴴ`: `‖P - Q‖_F² + ‖S² - P - Q‖_F² ≤ Re tr(S⁴)`. -/
-theorem contraction_self_commutator_parallelogram_psd
+theorem contraction_self_commutator_parallelogram_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R
@@ -45,7 +45,7 @@ theorem contraction_self_commutator_parallelogram_psd
 For any `S ≥ 0`, contraction `T` (`1 - Tᴴ T ≥ 0`), `R = S^{1/2}`, `W = R T R`, `P = Wᴴ W`,
 and every `j : Fin (Fintype.card n)`:
 `λ_j(S² - 2P) ≤ λ_j(S²)` and `λ_j(2P - S²) ≤ λ_j(S²)`. -/
-theorem mirror_eigenvalues₀_le_psd
+theorem mirror_eigenvalues₀_le_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - Tᴴ * T).PosSemidef)
     (hSub : (S * S - (2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS))).IsHermitian)
     (hMir : ((2 : ℂ) • ((psdSqrt hS * T * psdSqrt hS)ᴴ * (psdSqrt hS * T * psdSqrt hS)) - S * S).IsHermitian)
@@ -161,7 +161,7 @@ theorem mirror_eigenvalues₀_le_psd
   exact hsub_le.trans hS2_le
 
 /-- **Theorem 3 :** -/
-theorem contraction_parallelogram_schatten_ge_two_psd
+theorem contraction_parallelogram_schatten_ge_two_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef)
     {p : ℝ} (hp : 2 ≤ p) :
     let R := psdSqrt hS
@@ -176,7 +176,7 @@ theorem contraction_parallelogram_schatten_ge_two_psd
   simpa only [R, W, P, Q, psdSqrt_mul_self hS] using h
 
 /-- **Theorem 3 Dual :** -/
-theorem contraction_parallelogram_schatten_le_two_psd
+theorem contraction_parallelogram_schatten_le_two_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef)
     {p q : ℝ} (hp1 : 1 < p) (hp2 : p ≤ 2) (hq : 1 < q) (hpq : p⁻¹ + q⁻¹ = 1) :
     let R := psdSqrt hS
@@ -192,7 +192,7 @@ theorem contraction_parallelogram_schatten_le_two_psd
 
 /-- **Theorem 3 Endpoint `p = 1` (Raw `PosSemidef` Form):**
 `max ‖S² - P - Q‖_{S_1} ‖P - Q‖_{S_1} ≤ ‖S²‖_{S_1}`. -/
-theorem contraction_parallelogram_schatten_one_psd
+theorem contraction_parallelogram_schatten_one_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R
@@ -230,7 +230,7 @@ theorem contraction_parallelogram_schatten_one_psd
 
 /-- **Theorem 3 Endpoint `p = ∞` (Operator Norm, Raw `PosSemidef` Form):**
 `max ‖S² - P - Q‖_op ‖P - Q‖_op ≤ ‖S²‖_op` (where `‖M‖_op = matrixSingularValue M 0`). -/
-theorem contraction_parallelogram_opNorm_psd
+theorem contraction_parallelogram_opNorm_psd {n : Type*} [Fintype n] [DecidableEq n]
     {S T : Matrix n n ℂ} (hS : S.PosSemidef) (hT : (1 - T * Tᴴ).PosSemidef) :
     let R := psdSqrt hS
     let W := R * T * R

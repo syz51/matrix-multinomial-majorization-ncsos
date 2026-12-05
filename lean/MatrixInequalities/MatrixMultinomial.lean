@@ -4,7 +4,7 @@ import MatrixInequalities.SchattenParallelogram
 # Raw `PosSemidef` Sharp `8/9` & `13/16` Multinomials & Thm. 2 Counterexamples
 
 Closes Theorem 2, Theorem 2 boundary counterexamples (`p = 1, 3, 4` & `d = 3` unitary),
-and Track A (`13/16` 4-matrix multinomial) directly on raw `Matrix.PosSemidef`.
+and all-m planar m-gon (`13/16` 4-matrix multinomial) directly on raw `Matrix.PosSemidef`.
 -/
 
 set_option autoImplicit false
@@ -23,7 +23,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Spectral Range-Projected Douglas Factorization for 3 PSD Matrices:**
 Given raw PSD `A, B, C : Matrix n n ℂ` with `S = A + B + C`, constructs Hermitian `R` (`R² = S`)
 and `EA, EB, EC` with `EAᴴ EA + EBᴴ EB + ECᴴ EC ≤ 1` and `R (E_•ᴴ E_•) R = •`. -/
-theorem psd_sum_douglas_factorization {A B C : Matrix n n ℂ}
+theorem psd_sum_douglas_factorization {n : Type*} [Fintype n] [DecidableEq n] {A B C : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     ∃ (R EA EB EC : Matrix n n ℂ),
       R.IsHermitian ∧
@@ -218,7 +218,7 @@ theorem psd_sum_douglas_factorization {A B C : Matrix n n ℂ}
 /-- **Theorem 2 :**
 For EVERY finite `n` and EVERY three PSD matrices `A, B, C : Matrix n n ℂ`:
 `(8 / 9) Re tr((A + B + C)⁴) ≤ ∑_{a+b+c=4} C(4; a, b, c) Re tr(Aᵃ Bᵇ Cᶜ)`. -/
-theorem noncommutative_trinomial_eight_ninths_psd
+theorem noncommutative_trinomial_eight_ninths_psd {n : Type*} [Fintype n] [DecidableEq n]
     {A B C : Matrix n n ℂ} (hA : A.PosSemidef) (hB : B.PosSemidef) (hC : C.PosSemidef) :
     (8 / 9 : ℝ) * (((A + B + C) * (A + B + C) * (A + B + C) * (A + B + C)).trace).re ≤
       trinomialQuarticSum A B C := by
@@ -260,7 +260,7 @@ theorem mercedes_benz_povm_sharpness_psd :
   exact ⟨hA0, hA1, hA2, hmb.1, hmb.2.1, hmb.2.2⟩
 
 omit [DecidableEq n] in
-/-- Exact definitional unification between 's `m4Multinomial` and 's `multinomial4QuarticSum`. -/
+/-- Exact definitional unification between `m4Multinomial` and `multinomial4QuarticSum`. -/
 lemma m4Multinomial_eq_multinomial4QuarticSum (A B C D : Matrix n n ℂ) :
     m4Multinomial A B C D = multinomial4QuarticSum A B C D := by
   unfold m4Multinomial multinomial4QuarticSum m4Tr4
@@ -269,7 +269,7 @@ lemma m4Multinomial_eq_multinomial4QuarticSum (A B C D : Matrix n n ℂ) :
 /-- **Theorem 1.1 :**
 For EVERY finite `n` and EVERY four PSD matrices `A0, A1, A2, A3 : Matrix n n ℂ`:
 `(13 / 16) Re tr((A0 + A1 + A2 + A3)⁴) ≤ multinomial4QuarticSum A0 A1 A2 A3`. -/
-theorem multinomial4_13_16_bound_psd
+theorem multinomial4_13_16_bound_psd {n : Type*} [Fintype n] [DecidableEq n]
     {A0 A1 A2 A3 : Matrix n n ℂ}
     (hA0 : A0.PosSemidef) (hA1 : A1.PosSemidef) (hA2 : A2.PosSemidef) (hA3 : A3.PosSemidef) :
     let S := A0 + A1 + A2 + A3

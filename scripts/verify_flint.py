@@ -149,8 +149,12 @@ def check_2_schatten_and_sandwich() -> None:
     assert 3**3 + 5**3 == 152 <= 730 == 9**3 + 1**3
     print("  [PASS] d=2 Hermitian sandwich: s_2 fails (3 > 1) while Fan & S_3 hold (152 <= 730)")
 
-    # 2c. Boundary counterexamples: p=1, p=3,4 PSD, d=3 Cayley unitary
-    # p=3,4 PSD: S = diag(1, 1/4), H = (1/17) [[1, 2], [2, 4]]
+    # 2c. Boundary counterexamples: k=1, k=3,4 PSD, d=3 Cayley unitary
+    # k=1: S = diag(2, 1), H = -S -> S - 2H = 3S, ratio 3
+    S1 = sp.diag(2, 1)
+    H1 = -S1
+    assert sum(abs(e) for e in (S1 - 2 * H1).eigenvals(multiple=True)) == 3 * sum(abs(e) for e in S1.eigenvals(multiple=True))
+    # k=3,4 PSD: S = diag(1, 1/4), H = (1/17) [[1, 2], [2, 4]]
     Sp = sp.Matrix([[1, 0], [0, sp.Rational(1, 4)]])
     Hp = sp.Rational(1, 17) * sp.Matrix([[1, 2], [2, 4]])
     assert all(e >= 0 for e in (Sp - Hp).eigenvals())
@@ -304,9 +308,10 @@ def check_4_ncsos_and_nilpotent() -> None:
         [tA2B4, tAB3AB, tA2B4, tB6],
     ])
     G3 = sp.Matrix([[tA6, tA4B2], [tA4B2, tAB2AB2]])
-    for name, G in (("G1", G1), ("G2", G2), ("G3", G3)):
+    G4 = sp.Matrix([[tA3BAB, tA2BA2B], [tA2BA2B, tA3BAB]])
+    for name, G in (("G1", G1), ("G2", G2), ("G3", G3), ("G4", G4)):
         assert all(e >= 0 for e in G.eigenvals(multiple=True)), f"{name} not PSD"
-    print("  [PASS] Unsplit deg-6 dual pseudo-moment Gram blocks G1, G2, G3 verified exact PSD (objective = 23/48)")
+    print("  [PASS] Unsplit deg-6 dual pseudo-moment Gram blocks G1..G4 verified exact PSD (objective = 23/48)")
 
     # 4d. Octic n=3 < n=2 separation, exact c_4^*(2) & c_4^*(3) benchmarks, and U_3/U_4 counterexamples
     # 2x2 rank-1 polynomial p2(x) = 2 x^4 + 4 x^2 - 4 x + 1, minimum at 2 x^3 + 2 x - 1 = 0
@@ -339,7 +344,9 @@ def check_4_ncsos_and_nilpotent() -> None:
     h00 = float(sp.re(H_b[0, 0]))
     hdet = float(sp.re(H_b.det()))
     assert h00 > 0 and hdet > 0, f"Hessian in (b1, b2) not PD: h00={h00}, det={hdet}"
-    print(f"  [PASS] Octic 2x2 opt c_4^*(2) = {sp.N(c4_2, 16)} > 877/10000 > 832/10000 > f_3(0.416,0.073) = {float(f3_w):.10f} > 831/10000")
+    octic_gap_pct = (float(f3_w) - 831 / 10000) / float(f3_w) * 100
+    assert abs(octic_gap_pct - 0.098456) < 1e-4
+    print(f"  [PASS] Octic 2x2 opt c_4^*(2) = {sp.N(c4_2, 16)} > 877/10000 > 832/10000 > f_3(0.416,0.073) = {float(f3_w):.10f} > 831/10000 (gap = {octic_gap_pct:.4f}%)")
 
     # 4e. Indefinite nilpotent U_3 and U_4 counterexamples
     U3 = sp.Matrix([[0, 1, 1], [0, 0, 1], [0, 0, 0]])
@@ -349,7 +356,7 @@ def check_4_ncsos_and_nilpotent() -> None:
     A_u4 = sp.Rational(1, 2) * (U4 + U4.T)
     assert U4**4 == sp.zeros(4) and (A_u4**4)[0, 0] == sp.Rational(21, 16)
     tr_A8 = sp.simplify((A_u4**8).trace())
-    assert tr_A8 > 0
+    assert tr_A8 == sp.Rational(1641, 64)
     print(f"  [PASS] Indefinite nilpotent counterexamples: U_3 -> Re Tr(A^6) = 33/32; U_4 -> Re Tr(A^8) = {tr_A8}")
 
 

@@ -1,7 +1,7 @@
 import MatrixInequalities.CordesDyadic
 
 /-!
-# All-`d` Exponential Majorization Chain )
+# All-`d` Exponential Majorization Chain
 
 Certifies `λ(e^{A+B}) ≺_log λ(e^{A/2} e^B e^{A/2}) ≺ λ(Re(e^A e^B))` for arbitrary
 Hermitian `A, B : Matrix (Fin d) (Fin d) ℂ` (`d ≥ 1`).
@@ -535,7 +535,7 @@ theorem exp_product_real_part_majorization {d k : ℕ} (hkd : k ≤ d)
   rw [hlhs_eq, hrhs_eq] at hkf
   exact hkf
 
-/-- **Full All-`d` Exponential Majorization Chain ):**
+/-- **Full All-`d` Exponential Majorization Chain:**
 For EVERY `d : ℕ` and EVERY pair of Hermitian matrices `A, B : Matrix (Fin d) (Fin d) ℂ`:
 1. Full log-majorization `λ(e^{A + B}) ≺_log λ(e^{A / 2} e^B e^{A / 2})`:
    `∏_{j < k} λ_j(e^{A + B}) ≤ ∏_{j < k} λ_j(e^{A / 2} e^B e^{A / 2})` (`∀ k ≤ d`)

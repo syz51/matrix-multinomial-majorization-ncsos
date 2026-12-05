@@ -5,25 +5,25 @@
 
 **[Read the Paper (PDF)](paper/matrix-multinomial-majorization-ncsos.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
-This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 47 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
+This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 48 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
 ## Main Results
 
 Building on recent noncommutative binomial and majorization results of Kumar–Meka (`arXiv:2611.33774v1`) and Zhang (*Linear Algebra Appl.* **755**, 2026, `doi:10.1016/j.laa.2026.10.036`), we prove four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices:
 
-### 1. Sharp noncommutative matrix multinomial bounds and planar $`m`$-gon law (Theorem 1)
+### 1. Sharp noncommutative matrix multinomial bounds and planar polygon law (Theorem 1)
 
 For all complex positive semidefinite (PSD) matrices $`A, B, C`$ and $`A_0, A_1, A_2, A_3`$ of arbitrary dimension $`n \ge 1`$, the ordered quartic multinomial sums satisfy
 
-$$\frac{8}{9}\,\operatorname{Re}\operatorname{tr}\!\left((A+B+C)^4\right) \le M_3^{\mathrm{ord}}(A, B, C), \qquad \frac{13}{16}\,\operatorname{Re}\operatorname{tr}\!\left((A_0+A_1+A_2+A_3)^4\right) \le M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3),$$
+$$\frac{8}{9} \operatorname{Re}\operatorname{tr}\!\left((A+B+C)^4\right) \le M_3^{\mathrm{ord}}(A, B, C), \qquad \frac{13}{16} \operatorname{Re}\operatorname{tr}\!\left((A_0+A_1+A_2+A_3)^4\right) \le M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3),$$
 
-attained sharply by the Mercedes-Benz qubit POVM ($`m = 3`$) and the planar 4-gon POVM ($`m = 4`$, proved via an exact 11-orbit integer NC-SOS identity). For every integer $`m \ge 3`$, the regular planar $`m`$-gon rank 1 PSD POVM $`A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)`$ satisfies $`\sum_{r=0}^{m-1} A_r = I_2`$ and the exact law
+attained sharply by the Mercedes-Benz qubit POVM ($`m = 3`$) and the planar 4-gon POVM ($`m = 4`$, proved via an exact 11-orbit / 33-norm integer NC-SOS identity). For every integer $`m \ge 3`$, the regular planar $`m`$ vertex rank 1 PSD POVM $`A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)`$ satisfies $`\sum_{r=0}^{m-1} A_r = I_2`$ and the exact law
 
 $$M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right) = \left(1 - \frac{3}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)\right)\operatorname{tr}(S^4).$$
 
-### 2. All-$`S_p`$ contraction parallelogram and universal Ky Fan Hermitian sandwich majorization (Theorem 2)
+### 2. Full Schatten $`S_p`$ contraction parallelogram and universal Ky Fan Hermitian sandwich majorization (Theorem 2)
 
-For every PSD matrix $`S`$ and Hermitian $`H`$ obeying $`-S \preceq H \preceq S`$, every Ky Fan $`k`$-norm and every Schatten $`p`$-norm ($`1 \le p < \infty`$) satisfy
+For every PSD matrix $`S`$ and Hermitian $`H`$ obeying $`-S \preceq H \preceq S`$, every Ky Fan norm ($`1 \le k \le n`$) and every Schatten norm ($`1 \le p < \infty`$) satisfy
 
 $$\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}, \qquad \lVert S^2 - 2H^2 \rVert_{S_p}^p \le \lVert S^2 \rVert_{S_p}^p.$$
 
@@ -41,13 +41,13 @@ including exact $`k = d`$ determinant equality and trace equality. At $`d = 2`$,
 
 We prove the sharp all-order nilpotent real-part barrier ($`U^r = 0`$, $`I + U + U^{\ast} \succeq 0 \implies I + U + U^{\ast} \preceq r I`$, attained for every $`r \ge 1`$ by the strictly upper-triangular all-ones matrix $`U_r`$) and a 5-line shifted quartic bypass for semibounded $`A \succeq -c I`$ with zero-slack $`2 \times 2`$ attainment. Splitting $`B = P - M`$ ($`P, M \succeq 0`$, $`PM = MP = 0`$) breaks the provable $`23/48`$ unsplit degree 6 NC-SOS dual wall and yields, for all $`n \ge 1`$, $`A \succeq 0`$, and Hermitian $`B`$:
 
-$$c_3^{\ast}\,\operatorname{Re}\operatorname{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000}\,\operatorname{Re}\operatorname{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000}\,\operatorname{Re}\operatorname{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
+$$c_3^{\ast} \operatorname{Re}\operatorname{tr}(A^6) \le \lVert (A + iB)^3 \rVert_F^2 \quad \left(c_3^{\ast} = \frac{73 - 13\sqrt{13}}{54}\right), \qquad \frac{831}{10000} \operatorname{Re}\operatorname{tr}(A^8) \le \lVert (A + iB)^4 \rVert_F^2, \qquad \frac{69}{10000} \operatorname{Re}\operatorname{tr}(A^{10}) \le \lVert (A + iB)^5 \rVert_F^2,$$
 
 with exact $`2 \times 2`$ attainment of $`c_3^{\ast}`$, an octic $`n = 3 < n = 2`$ strict separation (`< 832/10000` vs. `> 877/10000`) on the trace-orthogonal slice $`\operatorname{tr}(B) = \operatorname{tr}(AB) = 0`$, and indefinite nilpotent $`U_3, U_4`$ counterexamples proving $`A \succeq 0`$ is load-bearing.
 
 ## Five-Kernel, Three-Language Verification Architecture
 
-Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) verifies all **47 theorem declarations** across four parallel sharded comparator configs (`comparator-multinomial.json`, `comparator-schatten.json`, `comparator-majorization.json`, `comparator-ncsos.json`) plus [`lean/Headline.lean`](lean/Headline.lean) using **five independent Lean 4 kernels in three programming languages**:
+Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) verifies all **48 theorem declarations** across four parallel sharded comparator configs (`comparator-multinomial.json`, `comparator-schatten.json`, `comparator-majorization.json`, `comparator-ncsos.json`) plus [`lean/Headline.lean`](lean/Headline.lean) using **five independent Lean 4 kernels in three programming languages**:
 
 | Kernel | Language | Tool & Verification Mode |
 | :--- | :--- | :--- |
@@ -86,7 +86,7 @@ matrix-multinomial-majorization-ncsos/
 │       ├── FormalMath/                 # Apache-2.0 exterior/compound & von Neumann support
 │       ├── LibOp/ & LibF/              # Schatten norms, Clarkson, Douglas, Lie-Trotter, sandwich
 │       ├── *.lean                      # Zero-sorry proof modules for all 4 pillars
-│       └── VerifyAxioms.lean           # #print axioms audit on all 47 + 5 headline theorems
+│       └── VerifyAxioms.lean           # #print axioms audit on all 48 + 5 headline theorems
 └── scripts/
     ├── pyproject.toml
     ├── uv.lock

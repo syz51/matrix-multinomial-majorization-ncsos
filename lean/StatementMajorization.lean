@@ -13,6 +13,16 @@ open MatrixInequalities.LibF
 
 namespace MatrixInequalities
 
+section DyadicSandwichStatements
+
+theorem opNorm_psd_sandwich_pow_two_pow_le {m : Type*} [Fintype m] [DecidableEq m] (r : ℕ) :
+    ∀ {U V : Matrix m m ℂ}, U.IsHermitian → V.PosSemidef →
+      ‖matToCLM (U * V * U)‖ ^ (2 ^ r) ≤
+        ‖matToCLM (U ^ (2 ^ r) * V ^ (2 ^ r) * U ^ (2 ^ r))‖ := by
+  sorry
+
+end DyadicSandwichStatements
+
 theorem thompson_exp_log_majorization {d k : ℕ} (hkd : k ≤ d)
     {A B : Matrix (Fin d) (Fin d) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAB : (matrixExp (A + B)).IsHermitian)

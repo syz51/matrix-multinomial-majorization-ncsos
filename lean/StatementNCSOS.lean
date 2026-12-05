@@ -17,14 +17,12 @@ namespace MatrixInequalities
 
 section NCSOSStatements
 
-variable {n : Type*} [Fintype n] [DecidableEq n]
-
-theorem nilpotent_real_part_barrier {r : ℕ} {U : Matrix n n ℂ}
+theorem nilpotent_real_part_barrier {n : Type*} [Fintype n] [DecidableEq n] {r : ℕ} {U : Matrix n n ℂ}
     (hUr : U ^ r = 0) (hH : (1 + U + Uᴴ).PosSemidef) :
     ((r : ℂ) • (1 : Matrix n n ℂ) - (1 + U + Uᴴ)).PosSemidef := by
   sorry
 
-theorem shifted_quartic_spectral_bypass {A B : Matrix n n ℂ} {c : ℝ}
+theorem shifted_quartic_spectral_bypass {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ} {c : ℝ}
     (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAc : (A + (c : ℂ) • (1 : Matrix n n ℂ)).PosSemidef) :
     let ev := hA.eigenvalues
@@ -32,7 +30,7 @@ theorem shifted_quartic_spectral_bypass {A B : Matrix n n ℂ} {c : ℝ}
     (∑ i : n, ev i ^ 4) - 2 * c ^ 2 * (∑ i : n, (max (ev i) 0) ^ 2) ≤ frobSq (V * V) := by
   sorry
 
-theorem sextic_ncsos_23_48_exact_identity {R B : Matrix n n ℂ}
+theorem sextic_ncsos_23_48_exact_identity {n : Type*} [Fintype n] [DecidableEq n] {R B : Matrix n n ℂ}
     (hR : R.IsHermitian) (hB : B.IsHermitian) :
     let A := R * R
     let A2 := A * A
@@ -48,14 +46,14 @@ theorem sextic_ncsos_23_48_exact_identity {R B : Matrix n n ℂ}
       + 192 * frobSq (A * R * B * R) := by
   sorry
 
-theorem sextic_ncsos_23_48_inequality {A B : Matrix n n ℂ}
+theorem sextic_ncsos_23_48_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A3 := A * A * A
     let V := A + Complex.I • B
     (23 / 48 : ℝ) * ((A3 * A3).trace).re ≤ frobSq (V * V * V) := by
   sorry
 
-theorem sextic_jordan_exact_c3star_inequality {A B : Matrix n n ℂ}
+theorem sextic_jordan_exact_c3star_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A3 := A * A * A
     let V := A + Complex.I • B
@@ -84,7 +82,7 @@ theorem sextic_unsplit_23_48_dual_ceiling :
     ∧ (∀ z0 z1 : ℝ, tA3BAB * (z0 ^ 2 + z1 ^ 2) + 2 * tA2BA2B * z0 * z1 ≥ 0) := by
   sorry
 
-theorem octic_ncsos_5_64_inequality {A B : Matrix n n ℂ}
+theorem octic_ncsos_5_64_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A4 := A2 * A2
@@ -92,7 +90,7 @@ theorem octic_ncsos_5_64_inequality {A B : Matrix n n ℂ}
     (5 / 64 : ℝ) * ((A4 * A4).trace).re ≤ frobSq ((V * V) * (V * V)) := by
   sorry
 
-theorem octic_jordan_831_10000_inequality {A B : Matrix n n ℂ}
+theorem octic_jordan_831_10000_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A4 := A2 * A2
@@ -100,7 +98,7 @@ theorem octic_jordan_831_10000_inequality {A B : Matrix n n ℂ}
     (831 / 10000 : ℝ) * ((A4 * A4).trace).re ≤ frobSq ((V * V) * (V * V)) := by
   sorry
 
-theorem decic_unsplit_69_10000_inequality {A B : Matrix n n ℂ}
+theorem decic_unsplit_69_10000_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A2 := A * A
     let A5 := A2 * A2 * A

@@ -94,11 +94,23 @@ and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R
 `A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
 decomposition of Zhang eq. (5.1). -/
 theorem elementary_zhang_conj55_d2_and_refutation :
-    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ)
-      (hH : ((A + B) ^ (2 * n)).IsHermitian)
-      (hR : (MatrixInequalities.symmBinomialOpC A B (2 * n)).IsHermitian),
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) (n : ℕ),
+      let R2n : Matrix (Fin 2) (Fin 2) ℂ :=
+        (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1),
+          ((Nat.choose (2 * n) p : ℕ) : ℂ) • (A ^ p * B ^ (2 * n - p) + B ^ (2 * n - p) * A ^ p)
+      ∀ (hH : ((A + B) ^ (2 * n)).IsHermitian) (hR : R2n.IsHermitian),
       hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
         hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ∧
+    (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
+      (hnc : A * B ≠ B * A) {n : ℕ} (hn : 2 ≤ n),
+      let R2n1 : Matrix (Fin 2) (Fin 2) ℂ :=
+        (1 / 2 : ℂ) • ∑ p ∈ Finset.range (2 * n + 1 + 1),
+          ((Nat.choose (2 * n + 1) p : ℕ) : ℂ) •
+            (A ^ p * B ^ (2 * n + 1 - p) + B ^ (2 * n + 1 - p) * A ^ p)
+      ∀ (hH : ((A + B) ^ (2 * n + 1)).IsHermitian) (hR : R2n1.IsHermitian),
+      (hH.eigenvalues₀ 0 ≤ hR.eigenvalues₀ 0 ∧
+        hH.eigenvalues₀ 0 + hH.eigenvalues₀ 1 ≤ hR.eigenvalues₀ 0 + hR.eigenvalues₀ 1) ↔
+        0 ≤ ((A + B).trace).re) ∧
     (∃ (A B : Matrix (Fin 3) (Fin 3) ℂ),
       A.PosDef ∧ B.PosDef ∧
       A + B = Matrix.diagonal ![(6 : ℂ), (299 / 50 : ℂ), 2] ∧
@@ -106,15 +118,22 @@ theorem elementary_zhang_conj55_d2_and_refutation :
         (f : Fin m → ℝ → ℝ) (_hf : ∀ j, Monotone (f j))
         (W : Fin l → Matrix (Fin 3) (Fin 3) ℂ),
         let X : Matrix (Fin 3) (Fin 3) ℂ := A - B
+        let R5 : Matrix (Fin 3) (Fin 3) ℂ :=
+          (1 / 2 : ℂ) • ∑ p ∈ Finset.range 6,
+            ((Nat.choose 5 p : ℕ) : ℂ) • (A ^ p * B ^ (5 - p) + B ^ (5 - p) * A ^ p)
+        let R6 : Matrix (Fin 3) (Fin 3) ℂ :=
+          (1 / 2 : ℂ) • ∑ p ∈ Finset.range 7,
+            ((Nat.choose 6 p : ℕ) : ℂ) • (A ^ p * B ^ (6 - p) + B ^ (6 - p) * A ^ p)
         let decomp : Matrix (Fin 3) (Fin 3) ℂ :=
           (∑ j : Fin m, (c j : ℂ) •
             let Fj : Matrix (Fin 3) (Fin 3) ℂ :=
               Matrix.diagonal ![(f j 6 : ℂ), (f j (299 / 50) : ℂ), (f j 2 : ℂ)]
             (X * (X * Fj - Fj * X) - (X * Fj - Fj * X) * X))
           + ∑ q : Fin l, (W q)ᴴ * W q
-        decomp ≠ MatrixInequalities.symmBinomialOpC A B 5 - (A + B) ^ 5 ∧
-        decomp ≠ MatrixInequalities.symmBinomialOpC A B 6 - (A + B) ^ 6) := by
-  refine ⟨fun hA hB n hH hR => MatrixInequalities.zhang_conj55_d2_even_matrix hA hB n hH hR, ?_⟩
+        decomp ≠ R5 - (A + B) ^ 5 ∧
+        decomp ≠ R6 - (A + B) ^ 6) := by
+  refine ⟨fun hA hB n hH hR => MatrixInequalities.zhang_conj55_d2_even_matrix hA hB n hH hR,
+    fun hA hB hnc hn hH hR => MatrixInequalities.zhang_conj55_d2_odd_iff_matrix hA hB hnc hn hH hR, ?_⟩
   have h := MatrixInequalities.zhang_thm53_commutator_sos_nonexistence_k5_k6
   dsimp only at h
   exact ⟨!![3, 1, 0; 1, 3, 1; 0, 1, 1], !![3, -1, 0; -1, (149 / 50 : ℂ), -1; 0, -1, 1],

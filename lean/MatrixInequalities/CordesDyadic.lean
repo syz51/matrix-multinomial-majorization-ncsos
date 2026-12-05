@@ -134,7 +134,7 @@ theorem opNorm_psd_sandwich_sq_le {U V : Matrix m m ℂ}
 /-- **Dyadic Cordes / Araki–Lieb–Thirring Operator-Norm Inequality (All `r : ℕ`):**
 For any Hermitian `U` and PSD `V` on `Matrix m m ℂ`,
 `‖matToCLM (U * V * U)‖ ^ (2 ^ r) ≤ ‖matToCLM (U ^ (2 ^ r) * V ^ (2 ^ r) * U ^ (2 ^ r))‖`. -/
-theorem opNorm_psd_sandwich_pow_two_pow_le (r : ℕ) :
+theorem opNorm_psd_sandwich_pow_two_pow_le {m : Type*} [Fintype m] [DecidableEq m] (r : ℕ) :
     ∀ {U V : Matrix m m ℂ}, U.IsHermitian → V.PosSemidef →
       ‖matToCLM (U * V * U)‖ ^ (2 ^ r) ≤
         ‖matToCLM (U ^ (2 ^ r) * V ^ (2 ^ r) * U ^ (2 ^ r))‖ := by

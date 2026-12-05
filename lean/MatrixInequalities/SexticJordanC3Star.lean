@@ -3,8 +3,8 @@ import MatrixInequalities.Q4SchurEngine
 /-!
 # Exact All-`n` Sextic Jordan-Split `c₃* = (73 - 13√13)/54` Closure & `23/48` Dual Wall 
 
-Certifies Theorems 1.1–1.2 of (`Matrix Analysis`, unconditional, `matrix-inequalities`):
-1. `sextic_jordan_exact_c3star_inequality`: Exact all-`n` closure of 's `0.968%` gap
+Certifies the exact Jordan-split sextic NC-SOS constant and unsplit dual ceiling:
+1. `sextic_jordan_exact_c3star_inequality`: Exact all-`n` closure of the `0.968%` gap
    `23/48 → c₃* = (73 - 13√13)/54` via `5` rank-revealing `ℚ(t)` (`3 t⁴ + t² - 1 = 0`)
    Jordan-split Gram blocks (`17` squares total, denominators `≤ 2880`).
 2. `sextic_unsplit_23_48_dual_ceiling`: Exact rational dual pseudo-moment
@@ -215,7 +215,7 @@ private lemma y3_3_herm {A P M : Matrix n n ℂ} (hA : Aᴴ = A) (hP : Pᴴ = P)
 /-- **Theorem 1.1 /54`):**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `((73 - 13 √13) / 54) * Re tr(A⁶) ≤ ‖(A + i B)³‖_F²`. -/
-theorem sextic_jordan_exact_c3star_inequality {A B : Matrix n n ℂ}
+theorem sextic_jordan_exact_c3star_inequality {n : Type*} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
     (hA : A.PosSemidef) (hB : B.IsHermitian) :
     let A3 := A * A * A
     let V := A + Complex.I • B
