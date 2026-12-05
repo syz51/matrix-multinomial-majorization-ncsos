@@ -62,12 +62,12 @@
 \begin{document}
 
 \begin{abstract}
-We establish four interconnected families of sharp matrix inequalities, counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}.
-First, for positive semidefinite (PSD) matrices we prove sharp ordered quartic matrix multinomial lower bounds with exact constants $\frac{8}{9}$ for $m = 3$ (attained by the Mercedes-Benz qubit POVM) and $\frac{13}{16}$ for $m = 4$ (attained by the planar $4$-gon POVM via an exact $11$-orbit integer NC-SOS identity), together with the exact all-$m$ ($m \ge 3$) planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$.
-Second, for every $S \succeq 0$ and contraction $T$ ($I - TT^* \succeq 0$) with $W = S^{1/2} T S^{1/2}$, $P = W^*W$, $Q = WW^*$, we prove the full Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelogram inequality and the underlying universal Ky Fan Hermitian sandwich majorization $\lVert S^2 - 2H^2\rVert_{(k)} \le \lVert S^2\rVert_{(k)}$ ($-S \preceq H \preceq S$), complemented by sharp boundary counterexamples for unsymmetrized terms, odd/higher powers, and $d = 3$ unitary conjugations.
-Third, we prove the all-dimension full exponential majorization chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2}e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$, completely resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; all odd degrees $2n+1 \ge 5$ if and only if $\tr(A+B) \ge 0$), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair refuting the commutator-plus-SOS decomposition of Zhang's Proposition~5.1 and Theorem~5.3 for $k = 5, 6$.
-Fourth, we prove the all-order nilpotent real-part barrier ($U^r = 0$, $I + U + U^* \succeq 0 \implies I + U + U^* \preceq r I$), a $5$-line shifted quartic bypass for semibounded $A \succeq -c I$, and a Jordan-split NC-SOS hierarchy for $\lVert(A+iB)^r\rVert_F^2 \ge c_r \tr(A^{2r})$ ($A \succeq 0$, $B = B^*$) yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the formally certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS impossibility ceiling), all-$n$ octic ($\frac{5}{64}$ unsplit, $\frac{831}{10000}$ Jordan-split) and decic ($\frac{69}{10000}$) bounds, an unconstrained strict $n = 3 < n = 2$ octic dimension drop ($c_4^*(3) < \frac{832}{10000} < \frac{877}{10000} \le c_4^*(2)$), and indefinite nilpotent $U_3, U_4$ counterexamples.
-Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations across four parallel shards) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
+We establish four interconnected families of sharp finite-dimensional matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}.
+First, for positive semidefinite (PSD) matrices we prove sharp ordered quartic matrix multinomial lower bounds with exact constants $\frac{8}{9}$ for $m = 3$ and $\frac{13}{16}$ for $m = 4$ (via an explicit $11$-orbit integer NC-SOS identity), together with the exact planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for all $m \ge 3$.
+Second, we prove the universal Ky Fan Hermitian sandwich majorization $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ ($-S \preceq H \preceq S$) and deduce the full Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelogram inequality, together with sharp boundary counterexamples.
+Third, we give a self-contained proof of the all-dimension exponential majorization chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2}e^B e^{A/2}) \prec \lambda(\frac{1}{2}(e^A e^B + e^B e^A))$, resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair refuting the commutator-plus-SOS mechanism of Zhang's Proposition~5.1 and Theorem~5.3 at $k = 5, 6$.
+Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove the sharp all-order nilpotent real-part barrier, a five-line shifted quartic bound for semibounded $A \succeq -cI$, and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, and an unconditional $n = 3 < n = 2$ octic dimension drop.
+Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
 \end{abstract}
 
 \maketitle
@@ -76,18 +76,30 @@ Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarat
 
 Noncommutative trace and eigenvalue inequalities for Hermitian and positive semidefinite (PSD) matrices sit at the intersection of matrix analysis, operator theory, quantum information, and noncommutative real algebraic geometry~\cite{Bhatia1997,BurgdorfKlepPovh2016}.
 Two recent advances sharpened the structural picture for powers of sums of noncommuting matrices:
-Kumar and Meka~\cite{KumarMeka2026} established the noncommutative binomial trace inequality $\tr((A+B)^k) \le \sum_{\ell=0}^k \binom{k}{\ell} \tr(A^\ell B^{k-\ell})$ for Hermitian $A, B$ and even $k$ (and all $k \ge 0$ when $A, B \succeq 0$), and Zhang~\cite{Zhang2026} proved weak majorization $\lambda((A+B)^k) \prec_w \sigma(Q_k)$ for $k = 3, 4$, where $Q_k = \sum_{p=0}^k \binom{k}{p} A^p B^{k-p}$ and $R_k = \frac{1}{2}(Q_k + Q_k^*)$, posing Conjecture~5.5 (whether $\lambda((A+B)^k) \prec_w \lambda(R_k)$ holds for higher $k$) and proposing a commutator-plus-SOS mechanism (Proposition~5.1 and Theorem~5.3, eq.~(5.1)).
+Kumar and Meka~\cite{KumarMeka2026} established the noncommutative binomial trace inequality $\tr((A+B)^k) \le \sum_{\ell=0}^k \binom{k}{\ell} \tr(A^\ell B^{k-\ell})$ for Hermitian $A, B$ and even $k$ (and all $k \ge 0$ when $A, B \succeq 0$), and Zhang~\cite{Zhang2026} proved weak majorization $\lambda((A+B)^k) \prec_w s(Q_k)$ for $k = 3, 4$, where $Q_k = \sum_{p=0}^k \binom{k}{p} A^p B^{k-p}$ and $R_k = \frac{1}{2}(Q_k + Q_k^*)$, posing Conjecture~5.5 (whether $\lambda((A+B)^k) \prec_w \lambda(R_k)$ holds for higher $k$) and proposing a commutator-plus-SOS mechanism (Proposition~5.1 and Theorem~5.3, eq.~(5.1)).
 
-In this paper we resolve the sharp constants, dimensional transitions, and structural obstructions across four closely linked problems:
-(1) ordered quartic multinomial inequalities for $m \ge 3$ PSD matrices;
-(2) Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelograms and universal Ky Fan Hermitian sandwich majorization;
-(3) the all-dimension exponential majorization chain and Zhang's conjectures; and
-(4) nilpotent real-part barriers, shifted quartic bounds, and exact Jordan-split noncommutative sum-of-squares (NC-SOS) inequalities for $\lVert(A+iB)^r\rVert_F^2$ versus $\tr(A^{2r})$.
+A common theme links these questions: when we compare a symmetric power of a sum of noncommuting matrices against an ordered or decoupled counterpart, how far do operator-theoretic methods (Douglas factorization, Ky Fan variational principles, Schatten interpolation, and exterior compounds) carry us, where do exact noncommutative sum-of-squares (NC-SOS) certificates take over, and what algebraic or spectral obstructions block naive relaxations?
+In this paper we answer these questions across four closely connected problems:
+\begin{enumerate}
+  \item \emph{Ordered quartic matrix multinomial inequalities (Section~\ref{sec:multinomial}):} Passing from two PSD matrices to $m \ge 3$ reverses the Kumar--Meka direction strictly below $1$. We determine the exact sharp dimension-free constants $\frac{8}{9}$ ($m = 3$) and $\frac{13}{16}$ ($m = 4$), and derive the exact closed-form deficit of the planar $m$-gon positive operator-valued measure (POVM) for every $m \ge 3$.
+  \item \emph{Schatten-$S_p$ contraction parallelograms and Hermitian sandwiches (Section~\ref{sec:schatten}):} The proof of the $\frac{8}{9}$ trinomial bound hinges on an exact Frobenius ($p = 2$) self-commutator parallelogram inequality for contractions. Extending it to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches $-S \preceq H \preceq S$, together with sharp boundary counterexamples.
+  \item \emph{Exponential majorization and Zhang's conjectures (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees and the exponential series, we give a self-contained proof of the all-dimension exponential majorization chain, completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair refuting Zhang's commutator-plus-SOS decomposition at $k = 5, 6$.
+  \item \emph{Powers of $A + iB$, nilpotent barriers, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here nilpotent matrices $U^r = 0$ explain why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and tight all-dimension octic/decic bounds.
+\end{enumerate}
 
-Throughout, $\Mat{n}$ denotes the algebra of $n \times n$ complex matrices with conjugate transpose $M^*$, trace $\tr(M)$, and squared Frobenius norm $\lVert M \rVert_F^2 := \RePart\tr(M^* M)$.
-We write $\Herm{n}$ for Hermitian matrices, $\PSD{n}$ for PSD matrices ($A \succeq 0$), and $\lambda_1(H) \ge \dots \ge \lambda_n(H)$ (resp.\ $s_1(M) \ge \dots \ge s_n(M)$) for the sorted eigenvalues of $H \in \Herm{n}$ (resp.\ singular values of $M \in \Mat{n}$).
-For $1 \le k \le n$ and $1 \le p < \infty$, the Ky Fan $k$-norm and Schatten $p$-norm are $\lVert M \rVert_{(k)} := \sum_{j=1}^k s_j(M)$ and $\lVert M \rVert_{S_p} := (\sum_{j=1}^n s_j(M)^p)^{1/p}$, with $\lVert M \rVert_{S_\infty} := s_1(M)$.
-For vectors $x, y \in \R^n$ sorted nonincreasingly, $x \prec_w y$ means $\sum_{j=1}^k x_j \le \sum_{j=1}^k y_j$ for all $1 \le k \le n$; $x \prec y$ adds $\sum_{j=1}^n x_j = \sum_{j=1}^n y_j$; and for $x, y \ge 0$, $x \prec_{\log} y$ means $\prod_{j=1}^k x_j \le \prod_{j=1}^k y_j$ ($1 \le k \le n$) with equality at $k = n$.
+\subsection{Notation}
+Throughout, $\Mat{n}$ denotes the algebra of $n \times n$ complex matrices with identity $I = I_n$, conjugate transpose $M^*$, Hermitian part $\RePart(M) := \frac{1}{2}(M + M^*)$, trace $\tr(M)$, Frobenius inner product $\langle X, Y \rangle_F := \RePart\tr(X^* Y)$, and squared Frobenius norm $\lVert M \rVert_F^2 := \RePart\tr(M^* M)$.
+We write $\Herm{n}$ for Hermitian matrices, $\PSD{n}$ for PSD matrices ($A \succeq 0$), $A \preceq B$ for the Loewner order ($B - A \succeq 0$), $A \succ 0$ for strictly positive definite (SPD) matrices, and $S^{1/2} \in \PSD{n}$ for the unique PSD square root of $S \in \PSD{n}$.
+The standard matrix units are $E_{ij} \in \Mat{n}$ (with $1$ in entry $(i, j)$ and $0$ elsewhere), $\mathbf{1} = (1, \dots, 1)^\top \in \C^n$ denotes the all-ones vector of the ambient dimension, and $\sigma_x = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $\sigma_z = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ are the Pauli matrices.
+
+For $H \in \Herm{n}$ and $M \in \Mat{n}$, we write $\lambda(H) = (\lambda_1(H), \dots, \lambda_n(H))$ with $\lambda_1(H) \ge \dots \ge \lambda_n(H)$ for the sorted eigenvalues of $H$, and $s(M) = (s_1(M), \dots, s_n(M))$ with $s_1(M) \ge \dots \ge s_n(M)$ for the sorted singular values of $M$.
+For $1 \le k \le n$ and $1 \le p < \infty$, the Ky Fan $k$-norm (with the convention $\lVert M \rVert_{(0)} := 0$), Schatten $p$-norm, and operator norm are
+\[
+  \lVert M \rVert_{(k)} := \sum_{j=1}^k s_j(M), \qquad
+  \lVert M \rVert_{S_p} := \Bigl(\sum_{j=1}^n s_j(M)^p\Bigr)^{1/p}, \qquad
+  \lVert M \rVert_{\mathrm{op}} = \lVert M \rVert_{S_\infty} := s_1(M).
+\]
+For vectors $x, y \in \R^n$ sorted nonincreasingly, \emph{weak majorization} $x \prec_w y$ means $\sum_{j=1}^k x_j \le \sum_{j=1}^k y_j$ for all $1 \le k \le n$; \emph{majorization} $x \prec y$ adds $\sum_{j=1}^n x_j = \sum_{j=1}^n y_j$; and for $x, y \ge 0$, \emph{log-majorization} $x \prec_{\log} y$ means $\prod_{j=1}^k x_j \le \prod_{j=1}^k y_j$ for $1 \le k \le n$ with equality at $k = n$.
 
 \subsection{Main results}
 
@@ -96,29 +108,29 @@ For an ordered $m$-tuple $A_0, \dots, A_{m-1} \in \Mat{n}$, define the \emph{ord
   M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})
   \;:=\; \sum_{a_0 + \dots + a_{m-1} = 4} \binom{4}{a_0, \dots, a_{m-1}} \RePart\tr\!\left(A_0^{a_0} \cdots A_{m-1}^{a_{m-1}}\right).
 \end{equation}
-While for $m = 2$ the Kumar--Meka inequality gives $M_2^{\mathrm{ord}}(A, B) \ge \tr((A+B)^4)$ (ratio $\ge 1$), for $m \ge 3$ non-interleaving of three or more factors reverses the direction strictly below $1$.
+While for $m = 2$ the Kumar--Meka inequality gives $M_2^{\mathrm{ord}}(A, B) \ge \tr((A+B)^4)$ (ratio $\ge 1$), for $m \ge 3$ the absence of interleaved words such as $ABAC$ reverses the direction strictly below $1$.
 
 \begin{theorem}[Noncommutative Matrix Multinomial Bounds and Planar $m$-gon Law]\label{thm:multinomial}
-Let $n \ge 1$ and $S = \sum_{r=0}^{m-1} A_r$.
+Let $n \ge 1$.
 \begin{enumerate}
   \item[\textup{(i)}] \textup{(Sharp $m = 3$ trinomial bound.)} For all $A, B, C \in \PSD{n}$,
   \[
     \frac{8}{9}\,\RePart\tr\!\left((A+B+C)^4\right) \;\le\; M_3^{\mathrm{ord}}(A, B, C).
   \]
-  Equality is attained at $n = 2$ by the regular Mercedes-Benz qubit POVM $A_r = \frac{1}{3}\bigl(\begin{smallmatrix} 1 & \bar{\omega}_3^r \\ \omega_3^r & 1 \end{smallmatrix}\bigr)$ ($\omega_3 = e^{2\pi i/3}$), where $\tr(S^4) = 2$ and $M_3^{\mathrm{ord}} = \frac{16}{9}$.
+  Equality is attained at $n = 2$ by taking $(A, B, C) = (A_0, A_1, A_2)$ to be the regular Mercedes-Benz qubit POVM $A_r = \frac{1}{3}\bigl(\begin{smallmatrix} 1 & \bar{\omega}_3^r \\ \omega_3^r & 1 \end{smallmatrix}\bigr)$ ($\omega_3 = e^{2\pi i/3}$), where $A + B + C = I_2$, $\tr((A+B+C)^4) = 2$, and $M_3^{\mathrm{ord}}(A, B, C) = \frac{16}{9}$.
   \item[\textup{(ii)}] \textup{(Sharp $m = 4$ multinomial bound.)} For all $A_0, A_1, A_2, A_3 \in \PSD{n}$,
   \[
     \frac{13}{16}\,\RePart\tr\!\left((A_0+A_1+A_2+A_3)^4\right) \;\le\; M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3).
   \]
-  Equality is attained at $n = 2$ by the planar $4$-gon effects $A_0 = \diag(1, 0)$, $A_1 = \frac{1}{2}\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$, $A_2 = \diag(0, 1)$, $A_3 = \frac{1}{2}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$, where $\tr(S^4) = 32$ and $M_4^{\mathrm{ord}} = 26$.
-  \item[\textup{(iii)}] \textup{(All-$m$ planar $m$-gon law.)} For every integer $m \ge 3$, the regular planar $m$-gon rank-$1$ PSD POVM $A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)$ ($\zeta_m = e^{2\pi i/m}$) satisfies $\sum_{r=0}^{m-1} A_r = I_2$, $\tr(S^4) = 2$, and
+  Equality is attained at $n = 2$ by the planar $4$-gon effects $A_0 = \diag(1, 0)$, $A_1 = \frac{1}{2}\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$, $A_2 = \diag(0, 1)$, $A_3 = \frac{1}{2}\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 1 \end{smallmatrix}\bigr)$ (a scaled, unitarily rotated copy of the $m = 4$ POVM in~\textup{(iii)}), where $S := \sum_{r=0}^3 A_r = 2 I_2$, $\tr(S^4) = 32$, and $M_4^{\mathrm{ord}} = 26$.
+  \item[\textup{(iii)}] \textup{(All-$m$ planar $m$-gon law.)} For every integer $m \ge 3$, the regular planar $m$-gon rank-$1$ PSD POVM $A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)$ ($\zeta_m = e^{2\pi i/m}$) satisfies $S := \sum_{r=0}^{m-1} A_r = I_2$, $\tr(S^4) = 2$, and
   \[
     M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) \;=\; 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right) \;=\; \left(1 - \frac{3}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)\right)\tr(S^4).
   \]
 \end{enumerate}
 \end{theorem}
 
-The proof of Theorem~\ref{thm:multinomial}(i) rests on a self-commutator parallelogram inequality for contractions ($p = 2$). Extending this identity to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches.
+The proof of Theorem~\ref{thm:multinomial}(i) rests on a self-commutator parallelogram inequality for contractions at $p = 2$. Extending this identity to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches.
 
 \begin{theorem}[All-$S_p$ Contraction Parallelogram and Hermitian Sandwich Majorization]\label{thm:schatten}
 Let $n \ge 1$ and $S \in \PSD{n}$.
@@ -135,17 +147,25 @@ Let $n \ge 1$ and $S \in \PSD{n}$.
     \lVert S^2 - P - Q \rVert_{S_p}^q + \lVert P - Q \rVert_{S_p}^q &\;\le\; \lVert S^2 \rVert_{S_p}^q && (1 < p \le 2,\; p^{-1} + q^{-1} = 1), \\
     \max\bigl(\lVert S^2 - P - Q \rVert_{S_p},\, \lVert P - Q \rVert_{S_p}\bigr) &\;\le\; \lVert S^2 \rVert_{S_p} && (p \in \{1, \infty\}).
   \end{align*}
-  Moreover, if $I - T^* T \succeq 0$, then every sorted eigenvalue satisfies $\lambda_j(S^2 - 2P) \le \lambda_j(S^2)$ and $\lambda_j(2P - S^2) \le \lambda_j(S^2)$ for all $1 \le j \le n$.
+  Moreover, using the equivalent contraction condition $I - T^* T \succeq 0$, every sorted eigenvalue satisfies $\lambda_j(S^2 - 2P) \le \lambda_j(S^2)$ and $\lambda_j(2P - S^2) \le \lambda_j(S^2)$ for all $1 \le j \le n$.
   \item[\textup{(iii)}] \textup{(Boundary counterexamples.)} Symmetrization over $(P, Q)$ and the quadratic exponent $2$ are both sharp:
   \begin{itemize}
     \item At $S = \diag(1, 2)$, $T = E_{21}$, $\lVert S^2 - 2P \rVert_{S_p}^p > \lVert S^2 \rVert_{S_p}^p$ for all $p \in \{1, 2, 3, 4\}$.
     \item For Hermitian sandwiches, $\lVert S^k - 2H^k \rVert_{S_1} \le \lVert S^k \rVert_{S_1}$ fails at $k = 1$ ($S = \diag(2, 1), H = -S$, ratio $3$) and even for PSD $0 \preceq H \preceq S$ at $k = 3, 4$ ($S = \diag(1, \frac{1}{4}), H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$).
-    \item At $d = 3$, the Cayley-unitary analogue $M = S^{1/2}(S - 2 U S U^*)S^{1/2}$ with $S = \diag(4, 2, 1)$ and cyclic shift $U$ satisfies $\lVert M \rVert_{S_1} = 23 > 21 = \lVert S^2 \rVert_{S_1}$.
+    \item At $n = 3$, the unitary-conjugation analogue $M = S^{1/2}(S - 2 U S U^*)S^{1/2}$ with $S = \diag(4, 2, 1)$ and cyclic shift $U = E_{21} + E_{32} + E_{13}$ satisfies $\lVert M \rVert_{S_1} = 23 > 21 = \lVert S^2 \rVert_{S_1}$.
   \end{itemize}
 \end{enumerate}
 \end{theorem}
 
-Next we turn to exponential and binomial majorization for pairs of Hermitian matrices $A, B \in \Herm{d}$, writing $R_k(A, B) := \frac{1}{2}\sum_{p=0}^k \binom{k}{p}(A^p B^{k-p} + B^{k-p} A^p)$.
+Next we turn to exponential and binomial majorization for pairs of Hermitian matrices $A, B \in \Herm{d}$.
+For each integer $k \ge 0$, define the symmetrized binomial operator
+\[
+  R_k(A, B) \;:=\; \frac{1}{2}\sum_{p=0}^k \binom{k}{p}\bigl(A^p B^{k-p} + B^{k-p} A^p\bigr),
+\]
+and extend this linearly to any real polynomial $f(x) = \sum_{k=0}^m c_k x^k$ by setting
+\[
+  R_f(A, B) \;:=\; \sum_{k=0}^m c_k\, R_k(A, B) \;\in\; \Herm{d}.
+\]
 
 \begin{theorem}[Exponential Majorization Chain and Zhang's Conjectures]\label{thm:majorization}
 \leavevmode
@@ -167,7 +187,7 @@ Next we turn to exponential and binomial majorization for pairs of Hermitian mat
     A \;=\; \begin{pmatrix} 3 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad
     B \;=\; \begin{pmatrix} 3 & -1 & 0 \\ -1 & \tfrac{149}{50} & -1 \\ 0 & -1 & 1 \end{pmatrix},
   \]
-  so that $A, B \succ 0$ and $H := A + B = \diag(6, \frac{299}{50}, 2)$ has simple spectrum, with $X := A - B$ and $E_1 := e_1 e_1^*$. Then
+  so that $A, B \succ 0$ and $H := A + B = \diag(6, \frac{299}{50}, 2)$ has simple spectrum, with $X := A - B$ and $E_1 := E_{11} = e_1 e_1^*$. Then
   \[
     \RePart\tr\!\left(E_1(R_5(A,B) - H^5)\right) = -\frac{145562}{15625} < 0, \qquad
     \RePart\tr\!\left(E_1(R_6(A,B) - H^6)\right) = -\frac{649928561}{1250000} < 0.
@@ -176,21 +196,23 @@ Next we turn to exponential and binomial majorization for pairs of Hermitian mat
 \end{enumerate}
 \end{theorem}
 
-Finally, we study lower bounds of the form $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$ for $A \in \PSD{n}$, $B \in \Herm{n}$, together with the associated nilpotent and semibounded obstructions.
+Finally, we pass from sums of two Hermitian matrices to the complex combination $V = A + iB$ ($A, B \in \Herm{n}$) and ask how small $\lVert (A + iB)^r \rVert_F^2$ can be relative to $\RePart\tr(A^{2r})$.
+If $A$ is allowed to be indefinite, then choosing $U = A + iB$ to be any $r$-nilpotent matrix ($U^r = 0$) makes $\lVert (A + iB)^r \rVert_F^2 = 0$ even when $A \neq 0$.
+Part~(i) below quantifies the exact spectral obstruction governing nilpotent matrices with semibounded real part, Part~(ii) establishes a sharp shifted lower bound at $r = 2$ for arbitrary semibounded $A \succeq -c I$, and Parts~(iii)--(iv) determine sharp and near-sharp dimension-free NC-SOS bounds for $A \succeq 0$ at $r = 3, 4, 5$.
 
-\begin{theorem}[Nilpotent Barrier, Shifted Quartic Bypass, and Jordan-Split NC-SOS Hierarchy]\label{thm:ncsos}
+\begin{theorem}[Nilpotent Barrier, Shifted Quartic Bound, and Jordan-Split NC-SOS Hierarchy]\label{thm:ncsos}
 Let $n \ge 1$.
 \begin{enumerate}
-  \item[\textup{(i)}] \textup{(All-order nilpotent real-part barrier.)} For every integer $r \ge 1$ and every $U \in \Mat{n}$ with $U^r = 0$ and $I + U + U^* \succeq 0$, one has $I + U + U^* \preceq r I$. For every $r \ge 1$, equality in top eigenvalue $r$ is attained by the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$ ($(U_r)_{ij} = \mathbf{1}_{i<j}$).
-  \item[\textup{(ii)}] \textup{(Shifted quartic parity-cliff bypass.)} For all $A, B \in \Herm{n}$ and $c \in \R$ with $A + c I \succeq 0$,
+  \item[\textup{(i)}] \textup{(All-order nilpotent real-part barrier.)} For every integer $r \ge 1$ and every $U \in \Mat{n}$ with $U^r = 0$ and $I + U + U^* \succeq 0$, one has $I + U + U^* \preceq r I$. For every $r \ge 1$, equality in top eigenvalue $r$ is attained by the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$ (with $(U_r)_{ij} = 1$ for $i < j$ and $0$ otherwise).
+  \item[\textup{(ii)}] \textup{(Shifted quartic lower bound for semibounded $A$.)} For all $A, B \in \Herm{n}$ and $c \in \R$ with $A + c I \succeq 0$,
   \[
     \sum_{j=1}^n \lambda_j(A)^4 - 2c^2 \sum_{j=1}^n \max(\lambda_j(A), 0)^2 \;\le\; \lVert (A + iB)^2 \rVert_F^2,
   \]
-  with exact zero-slack attainment at $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{1}{2}$ ($\lVert(A+iB)^2\rVert_F^2 = \frac{1225}{16}$).
+  with exact zero-slack attainment at $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{1}{2}$ (both sides equal $\frac{1225}{16}$).
   \item[\textup{(iii)}] \textup{(Sharp sextic Jordan-split NC-SOS and unsplit $\frac{23}{48}$ dual ceiling.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
   \[
     \frac{23}{48}\,\RePart\tr(A^6) \;<\; c_3^*\,\RePart\tr(A^6) \;\le\; \lVert (A + iB)^3 \rVert_F^2,
-    \qquad c_3^* \;:=\; \frac{73 - 13\sqrt{13}}{54} \approx 0.4838487670.
+    \qquad c_3^* \;=\; \frac{73 - 13\sqrt{13}}{54} \approx 0.4838487670.
   \]
   The constant $c_3^*$ is attained at $n = 2$ by $A = \diag(1, 0)$, $B = \sqrt{(\sqrt{13}-1)/6}\,\sigma_x$. By contrast, the $1$-line unsplit identity yields $\frac{23}{48} \approx 0.4791666667$, and an explicit rational dual pseudo-moment certifies that $\frac{23}{48}$ is the exact ceiling of the unsplit degree-$6$ NC-SOS relaxation.
   \item[\textup{(iv)}] \textup{(All-$n$ octic and decic NC-SOS hierarchy, $n = 3 < 2$ separation, and $A \succeq 0$ necessity.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
@@ -217,51 +239,153 @@ Set $S := A + B + C \succeq 0$ and $R := S^{1/2} \in \Herm{n}$. Since $0 \preceq
 
 \subsection{Proof of Theorem~\ref{thm:multinomial}\texorpdfstring{(i) ($\frac{8}{9}$ trinomial bound)}{(i) (8/9 trinomial bound)}}
 
-Applying Proposition~\ref{prop:douglas}, write $A = R P_A R$, $B = R P_B R$, $C = R P_C R$ with $P_A, P_B, P_C \succeq 0$ and $P_A + P_B + P_C \preceq I$.
-Expanding $(A+B+C)^4$ and subtracting $M_3^{\mathrm{ord}}(A, B, C)$ yields an exact commutator-Gram identity (formalized as \code{commutator\_gram\_quartic\_identity}): setting $X := [A, B]$, $Y := [B, C]$, and $Z := [C, A]$,
-\[
+Let $S := A + B + C$, and set the three skew-Hermitian commutators $X := [A, B]$, $Y := [B, C]$, and $Z := [C, A]$ ($X^* = -X$, $Y^* = -Y$, $Z^* = -Z$).
+We compare $\RePart\tr(S^4)$ with $M_3^{\mathrm{ord}}(A, B, C)$ term by term:
+\begin{itemize}
+  \item Every $(4)$ or $(3, 1)$ word agrees identically in $\RePart\tr(S^4)$ and $M_3^{\mathrm{ord}}(A, B, C)$ by cyclicity of trace.
+  \item Each $(2, 2)$ pair contributes $2\RePart\tr(ABAB - A^2 B^2) = \RePart\tr(X^2) = -\lVert X \rVert_F^2$, and cyclically $-\lVert Y \rVert_F^2$ and $-\lVert Z \rVert_F^2$.
+  \item Each $(2, 1, 1)$ multiset $\{A, A, B, C\}$ has $12$ words in $S^4$ ($4$ cyclic shifts each of $A^2BC$, $A^2CB$, $ABAC$), and since $\RePart\tr(A^2 CB) = \RePart\tr(A^2 BC)$ by trace reversal, its contribution to $\RePart\tr(S^4) - M_3^{\mathrm{ord}}$ is
+  \[
+    4\RePart\tr(ABAC - A^2 BC) \;=\; -2\RePart\tr(X Z) \;=\; 2\langle X, Z \rangle_F,
+  \]
+  using $\RePart\tr(BACA) = \RePart\tr(ABAC)$ and $\RePart\tr(ABCA) = \RePart\tr(A^2 BC)$; cyclically, the other two $(2,1,1)$ multisets contribute $2\langle Y, X \rangle_F$ and $2\langle Z, Y \rangle_F$.
+\end{itemize}
+Summing these terms yields the exact commutator-Gram identity
+\begin{align}\label{eq:comm-gram}
   \RePart\tr(S^4) - M_3^{\mathrm{ord}}(A, B, C)
-  \;=\; \lVert X + Y + Z \rVert_F^2 - 2\bigl(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2\bigr)
+  &\;=\; -\bigl(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2\bigr)
+         + 2\bigl(\langle X, Y \rangle_F + \langle Y, Z \rangle_F + \langle Z, X \rangle_F\bigr) \nonumber\\
+  &\;=\; \lVert X + Y + Z \rVert_F^2 - 2\bigl(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2\bigr)
   \;\le\; \frac{1}{3}\,\lVert X + Y + Z \rVert_F^2,
+\end{align}
+where the inequality follows from $\lVert X + Y + Z \rVert_F^2 \le 3(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2)$, i.e.\ $-2(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2) \le -\frac{2}{3}\lVert X + Y + Z \rVert_F^2$.
+
+Now apply Proposition~\ref{prop:douglas} and set $P_A := E_A^* E_A$, $P_B := E_B^* E_B$, $P_C := E_C^* E_C$, so that $A = R P_A R$, $B = R P_B R$, $C = R P_C R$ with $P_A + P_B + P_C \preceq I$.
+Define the root-of-unity combination $T := P_A + \omega_3 P_B + \bar{\omega}_3 P_C$ ($\omega_3 = e^{2\pi i/3}$).
+To see that $I - T T^* \succeq 0$, take any $x \in \C^n$ and let $w := T^* x = (P_A + \bar{\omega}_3 P_B + \omega_3 P_C)x$. Expanding the three nonnegative squared norms
+\[
+  0 \;\le\; \lVert E_A(w - x) \rVert^2 + \lVert E_B(w - \bar{\omega}_3 x) \rVert^2 + \lVert E_C(w - \omega_3 x) \rVert^2
 \]
-where the inequality follows from $\lVert X + Y + Z \rVert_F^2 \le 3(\lVert X \rVert_F^2 + \lVert Y \rVert_F^2 + \lVert Z \rVert_F^2)$.
-Now set $T := P_A + \omega_3 P_B + \omega_3^2 P_C$ ($\omega_3 = e^{2\pi i/3}$). An explicit $3$-term convex combination shows $I - T T^* \succeq 0$, so $T$ is a contraction, and writing $W := R T R$, $P := W^* W$, $Q := W W^*$ gives the exact self-commutator identity $\lVert P - Q \rVert_F^2 = 3\,\lVert X + Y + Z \rVert_F^2$.
-Combining both displays with the $p = 2$ contraction self-commutator parallelogram inequality (Theorem~\ref{thm:schatten}(ii), proved independently in Section~\ref{sec:schatten}) yields
+and using $\langle w, (P_A + P_B + P_C) w \rangle \le \lVert w \rVert^2$, $\langle x, (P_A + P_B + P_C) x \rangle \le \lVert x \rVert^2$, and the cross-term identity $-2\RePart\langle w, (P_A + \bar{\omega}_3 P_B + \omega_3 P_C) x \rangle = -2\lVert w \rVert^2$ gives
+\[
+  0 \;\le\; \lVert w \rVert^2 + \lVert x \rVert^2 - 2\lVert w \rVert^2 \;=\; \lVert x \rVert^2 - \lVert T^* x \rVert^2 \;=\; \langle x, (I - T T^*) x \rangle.
+\]
+Thus $T$ is a contraction. Setting $W := R T R = A + \omega_3 B + \bar{\omega}_3 C$, $P := W^* W$, and $Q := W W^*$, direct expansion with $\omega_3 - \bar{\omega}_3 = \bar{\omega}_3^2 - \omega_3^2 = i\sqrt{3}$ gives
+\[
+  P - Q \;=\; W^* W - W W^* \;=\; (\omega_3 - \bar{\omega}_3)[A, B] + (\bar{\omega}_3^2 - \omega_3^2)[B, C] + (\omega_3 - \bar{\omega}_3)[C, A] \;=\; i\sqrt{3}\,(X + Y + Z),
+\]
+whence $\lVert P - Q \rVert_F^2 = 3\,\lVert X + Y + Z \rVert_F^2$.
+Combining~\eqref{eq:comm-gram} with the elementary $p = 2$ contraction parallelogram inequality proved directly in~\eqref{eq:p2-parallelogram} of Section~\ref{sec:schatten-elem} yields
 \[
   9\bigl(\RePart\tr(S^4) - M_3^{\mathrm{ord}}(A, B, C)\bigr) \;\le\; \lVert P - Q \rVert_F^2 \;\le\; \lVert P - Q \rVert_F^2 + \lVert S^2 - P - Q \rVert_F^2 \;\le\; \RePart\tr(S^4).
 \]
 Dividing by $9$ gives $M_3^{\mathrm{ord}}(A, B, C) \ge \frac{8}{9}\RePart\tr(S^4)$.
-Direct $2 \times 2$ evaluation on the Mercedes-Benz POVM gives $A_0 + A_1 + A_2 = I_2$, $\tr(S^4) = 2$, and $M_3^{\mathrm{ord}} = \frac{16}{9}$.
+Direct $2 \times 2$ evaluation on the Mercedes-Benz POVM gives $A_0 + A_1 + A_2 = I_2$, $\tr(S^4) = 2$, and $M_3^{\mathrm{ord}}(A_0, A_1, A_2) = \frac{16}{9}$.
 
 \subsection{Proof of Theorem~\ref{thm:multinomial}\texorpdfstring{(ii) ($\frac{13}{16}$ four-matrix bound)}{(ii) (13/16 four-matrix bound)}}
 
-For $m = 4$, the naive $3$-contraction root-of-unity sum yields only $\frac{25}{32} = 0.78125$, leaving a $\frac{1}{32}$ gap to the planar $4$-gon value $\frac{13}{16} = 0.8125$.
-To close this gap sharply for all $n \ge 1$, we replace $A_k \succeq 0$ by $A_k = R_k^2$ ($R_k := A_k^{1/2} \in \Herm{n}$) and construct an exact integer $11$-orbit PSD-weighted cyclic trace NC-SOS identity totaling $33$ squared Frobenius norms:
-\[
-  16\,M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3) - 13\,\RePart\tr(S^4)
-  \;=\; \sum_{\alpha=1}^{33} c_\alpha\,\lVert L_\alpha(R_0, R_1, R_2, R_3) \rVert_F^2 \;\ge\; 0,
-\]
-with strictly positive integer weights $c_\alpha \in \Z_{>0}$ grouped into $11$ cyclic symmetry orbits, where each $L_\alpha$ is either a degree-$2$ commutator in $A_k = R_k^2$ or a PSD-weighted term $R_p X R_q$ with $X$ linear in $A_k$ (verified symbolically by exact cancellation of every cyclic word orbit in \code{Multinomial4NCSOS.lean} and bridged to raw $A_k \in \PSD{n}$ via \code{psdSqrt} in \code{MatrixMultinomial.lean}).
+For $m = 4$, averaging the $m = 3$ root-of-unity contraction argument over sub-triples yields only $\frac{25}{32} = 0.78125$, leaving a $\frac{1}{32}$ gap to the planar $4$-gon value $\frac{13}{16} = 0.8125$.
+To close this gap sharply for all $n \ge 1$, write $A_k = R_k^2$ with $R_k := A_k^{1/2} \in \Herm{n}$ ($k = 0, 1, 2, 3$) and let $S := A_0 + A_1 + A_2 + A_3$.
+Indexing $j$ cyclically modulo $4$ and using $\lVert R_p X R_q \rVert_F^2 = \RePart\tr(A_p X A_q X)$ for Hermitian $X$, direct cyclic-trace expansion verifies the exact $11$-orbit ($33$-square) integer NC-SOS identity
+\begin{align}\label{eq:13-16-sos}
+  &16\,M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3) - 13\,\RePart\tr(S^4) \nonumber\\
+  &\quad=\; 18\,\bigl\lVert [A_0 + A_2, A_1 + A_3] \bigr\rVert_F^2 \nonumber\\
+  &\qquad + \sum_{j=0}^{1} \Bigl(
+       10\,\bigl\lVert 2[A_j, A_{j+2}] + [A_j - A_{j+2}, A_{j+1} + A_{j+3}] \bigr\rVert_F^2 \nonumber\\
+  &\qquad\qquad\quad + \bigl\lVert 4[A_j, A_{j+2}] + [A_j - A_{j+2}, A_{j+1} + A_{j+3}] \bigr\rVert_F^2
+     \Bigr) \nonumber\\
+  &\qquad + \sum_{j=0}^{3} \Bigl(
+       24\,\bigl\lVert R_j (A_{j+1} - A_{j+3}) R_j \bigr\rVert_F^2
+       + \bigl\lVert R_j (5 A_{j+2} + A_{j+1} + A_{j+3} - A_j) R_j \bigr\rVert_F^2 \nonumber\\
+  &\qquad\qquad\quad + 2\,\bigl\lVert R_j (3 A_{j+2} + A_{j+1} + A_{j+3} - A_j) R_j \bigr\rVert_F^2
+     \Bigr) \nonumber\\
+  &\qquad + \sum_{j=0}^{3} \Bigl(
+       4\,\bigl\lVert R_j (A_j - A_{j+1} - A_{j+2} + A_{j+3}) R_{j+1} \bigr\rVert_F^2
+       + 14\,\bigl\lVert R_j (A_j - A_{j+1}) R_{j+1} \bigr\rVert_F^2 \nonumber\\
+  &\qquad\qquad\quad + 18\,\bigl\lVert R_j (A_{j+2} - A_{j+3}) R_{j+1} \bigr\rVert_F^2
+     \Bigr) \nonumber\\
+  &\qquad + \sum_{j=0}^{1} \Bigl(
+       34\,\bigl\lVert R_j (A_j - A_{j+2}) R_{j+2} \bigr\rVert_F^2
+       + 62\,\bigl\lVert R_j (A_{j+1} + A_{j+3}) R_{j+2} \bigr\rVert_F^2
+     \Bigr) \;\ge\; 0.
+\end{align}
+Every weight on the right-hand side is a positive integer, so $M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3) \ge \frac{13}{16}\RePart\tr(S^4)$ for all $n \ge 1$.
 Evaluating on the planar $4$-gon $A_0, A_1, A_2, A_3 \in \PSD{2}$ yields $S = 2 I_2$, $\tr(S^4) = 32$, and $M_4^{\mathrm{ord}} = 26 = \frac{13}{16}\cdot 32$.
 
 \subsection{Proof of Theorem~\ref{thm:multinomial}\texorpdfstring{(iii) (all-$m$ planar $m$-gon law)}{(iii) (all-m planar m-gon law)}}
 
-For any $m \ge 3$ and $A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)$, each $A_r = v_r v_r^*$ is rank-$1$ PSD with $v_r = \frac{1}{\sqrt{m}}\binom{1}{\zeta_m^r}$, and the geometric sum $\sum_{r=0}^{m-1} \zeta_m^r = 0$ gives $\sum_{r=0}^{m-1} A_r = I_2$.
-For any $a, b, c, d \in \{0, \dots, m-1\}$, direct matrix multiplication gives the exact quartic trace formula
+For any $m \ge 3$ and $A_r = \frac{1}{m}\bigl(\begin{smallmatrix} 1 & \bar{\zeta}_m^r \\ \zeta_m^r & 1 \end{smallmatrix}\bigr)$, each $A_r = v_r v_r^*$ is rank-$1$ PSD with $v_r = \frac{1}{\sqrt{m}}\binom{1}{\zeta_m^r}$, and the geometric sum $\sum_{r=0}^{m-1} \zeta_m^r = 0$ gives $S = \sum_{r=0}^{m-1} A_r = I_2$ and $\tr(S^4) = 2$.
+Set $C(a, b) := \RePart(\bar{\zeta}_m^a \zeta_m^b) = \cos\frac{2\pi(b-a)}{m}$. From $\bigl|\sum_{r=0}^{m-1}\zeta_m^r\bigr|^2 = m + 2\sum_{0 \le a < b < m} C(a, b) = 0$, we obtain the basic pair sum
 \[
-  \RePart\tr(A_a A_b A_c A_d)
-  \;=\; \frac{1}{m^4}\Bigl(2 + 2\RePart(\zeta_m^{b-a} + \zeta_m^{c-b} + \zeta_m^{d-c} + \zeta_m^{a-d}) + 2\RePart(\zeta_m^{c-a} + \zeta_m^{d-b}) + 2\RePart(\zeta_m^{a-b+c-d})\Bigr).
+  \sum_{0 \le a < b < m} C(a, b) \;=\; -\frac{m}{2}.
 \]
-In $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})$, every term with $a \le b \le c \le d$ has the same weight as in $\tr((\sum A_r)^4) = 2$ except for the alternating phase $\zeta_m^{a-b+c-d}$, which sums to zero over all unrestricted quadruples but yields a non-vanishing boundary contribution over ordered quadruples $a < b < c < d$ (and ordered triples/pairs).
-Evaluating and combining the exact geometric alternating-phase sums over ordered pairs ($a < b$), triples ($a < b < c$), and quadruples ($a < b < c < d$) via telescopic summation in $\zeta_m$ collapses the total deficit to $-\frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for every $m \ge 3$, giving
+For any $a, b, c, d \in \{0, \dots, m-1\}$, direct evaluation of $\langle v_a, v_b\rangle\langle v_b, v_c\rangle\langle v_c, v_d\rangle\langle v_d, v_a\rangle$ yields
+\begin{align*}
+  \RePart\tr(A_a A_b A_c A_d)
+  &\;=\; \frac{1}{m^4}\Bigl(2 + 2\bigl(C(a,b) + C(b,c) + C(c,d) + C(d,a) + C(a,c) + C(b,d)\bigr) \\
+  &\qquad\quad + 2\RePart(\zeta_m^{b-a+d-c})\Bigr).
+\end{align*}
+Splitting $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})$ into its five index-multiplicity classes and substituting $\sum_{a<b} C(a,b) = -\frac{m}{2}$ (noting that each pair $a < b$ appears in $m - 2$ ordered triples and in $\binom{m-2}{2}$ ordered quadruples) evaluates the first four classes immediately:
+\begin{align*}
+  \text{Class } (4): &\quad \frac{16m}{m^4}, &
+  \text{Class } (3,1): &\quad \frac{64\binom{m}{2} - 32m}{m^4}, \\
+  \text{Class } (2,2): &\quad \frac{48\binom{m}{2} - 24m}{m^4}, &
+  \text{Class } (2,1,1): &\quad \frac{144\binom{m}{3} - 72m(m-2)}{m^4}.
+\end{align*}
+For the strictly ordered quadruple class $(1,1,1,1)$ (weight $24$), the constant and pairwise $C(\cdot,\cdot)$ terms contribute $\frac{1}{m^4}\bigl(48\binom{m}{4} - 24m\binom{m-2}{2}\bigr)$. For the alternating phase sum, fixing $b < c$ and evaluating the inner geometric prefix sum over $a < b$ and suffix sum over $d > c$ factors the sum as $|1 - \zeta_m|^{-2} \sum_{0 \le b < c < m} (1 - \zeta_m^b)(\bar{\zeta}_m^c - \zeta_m)$; applying $\sum_{k=0}^{m-1} k\zeta_m^k = \frac{m}{\zeta_m - 1}$ and $|1 - \zeta_m|^2 = 4\sin^2(\pi/m)$ yields
 \[
-  M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) \;=\; 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)
+  48 \sum_{0 \le a < b < c < d < m} \RePart\!\left(\zeta_m^{b-a+d-c}\right)
+  \;=\; 12m(m-1) - \frac{6m^2}{\sin^2(\pi/m)}.
+\]
+Summing all five classes cancels every polynomial term in $m$ except $2m^4 + 6m^2$, yielding
+\[
+  M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})
+  \;=\; \frac{2m^4 + 6m^2 - 6m^2\csc^2(\pi/m)}{m^4}
+  \;=\; 2 - \frac{6}{m^2}\cot^2\!\left(\frac{\pi}{m}\right)
 \]
 for every $m \ge 3$ (recovering $\frac{16}{9}$ at $m = 3$, $\frac{13}{8}$ at $m = 4$, and converging as $m \to \infty$ to $2(1 - \frac{3}{\pi^2})$, relative ratio $1 - \frac{3}{\pi^2} \approx 0.696036449$).
 
 \section{Schatten \texorpdfstring{$S_p$}{Sp} Contraction Parallelogram and Hermitian Sandwich Majorization}\label{sec:schatten}
 
-We first isolate the universal Ky Fan majorization behind Theorem~\ref{thm:schatten}(i).
+To keep all logical dependencies strictly top-to-bottom without forward references, we first prove the two elementary ingredients of Theorem~\ref{thm:schatten}(ii) (the spectral mirror inequality and the $p = 2$ Frobenius parallelogram identity), next establish Lemma~\ref{lem:sandwich-core} and Theorem~\ref{thm:schatten}(i), and finally complete Theorem~\ref{thm:schatten}(ii)--(iii) via block dilation and McCarthy--Clarkson interpolation.
+
+\subsection{Spectral mirror inequality and the elementary \texorpdfstring{$p = 2$}{p = 2} parallelogram}\label{sec:schatten-elem}
+
+Let $S \in \PSD{n}$, $R := S^{1/2} \in \Herm{n}$, $T \in \Mat{n}$, $W := R T R$, $P := W^* W$, and $Q := W W^*$.
+
+\medskip
+\noindent\emph{Spectral mirror bounds.}
+Assume $I - T^* T \succeq 0$. Since $P \succeq 0$, we have $S^2 - 2P \preceq S^2$, so Weyl monotonicity immediately gives $\lambda_j(S^2 - 2P) \le \lambda_j(S^2)$ for all $1 \le j \le n$.
+For the mirror operator $2P - S^2$, let $u_1, \dots, u_n$ be an orthonormal eigenbasis of $S$ with $\lambda_1(S) \ge \dots \ge \lambda_n(S)$ and define the subspace
+\[
+  V_j \;:=\; \{x \in \C^n : T R x \perp u_1, \dots, u_{j-1}\}, \qquad \dim V_j \;\ge\; n - j + 1.
+\]
+For every $x \in V_j$, the vector $T R x$ lies in $\operatorname{span}\{u_j, \dots, u_n\}$, so
+\[
+  \langle x, P x \rangle \;=\; \langle T R x, S(T R x) \rangle \;\le\; \lambda_j(S)\,\lVert T R x \rVert^2 \;\le\; \lambda_j(S)\,\lVert R x \rVert^2 \;=\; \lambda_j(S)\,\langle x, S x \rangle,
+\]
+where the second inequality uses $I - T^* T \succeq 0$. Therefore, for every $x \in V_j$,
+\[
+  \langle x, (2P - S^2) x \rangle
+  \;\le\; 2\lambda_j(S)\langle x, S x \rangle - \lVert S x \rVert^2
+  \;=\; \lambda_j(S)^2 \lVert x \rVert^2 - \lVert (S - \lambda_j(S)I) x \rVert^2
+  \;\le\; \lambda_j(S^2) \lVert x \rVert^2,
+\]
+and the Courant--Fischer min-max theorem on $V_j$ gives $\lambda_j(2P - S^2) \le \lambda_j(S^2)$ for all $1 \le j \le n$.
+
+\medskip
+\noindent\emph{Elementary $p = 2$ parallelogram identity.}
+Assume $I - T T^* \succeq 0$, and set $U := S T^* S T$ and $K := S W - W S = R^3 T R - R T R^3$.
+Expanding both sides by cyclicity of trace yields the exact Frobenius identity
+\begin{align}\label{eq:p2-parallelogram}
+  &\RePart\tr(S^4) - \lVert P - Q \rVert_F^2 - \lVert S^2 - P - Q \rVert_F^2 \nonumber\\
+  &\qquad =\; 2\,\lVert K \rVert_F^2 + 4\,\RePart\tr\!\left((S T S)^*(I - T T^*)(S T S)\right) + 2\,\lVert U - U^* \rVert_F^2 \;\ge\; 0.
+\end{align}
+This directly establishes the $p = 2$ case of Theorem~\ref{thm:schatten}(ii) (used in Section~\ref{sec:multinomial}) without interpolation, and attains equality at $S = I_2$, $T = E_{12}$ (where $P = E_{22}$, $Q = E_{11}$, $\lVert P - Q \rVert_F^2 = 2$, $\lVert S^2 - P - Q \rVert_F^2 = 0$, and $\tr(S^4) = 2$).
+
+\subsection{Block-cancellation inequality and universal Ky Fan majorization}
+
+We now isolate the block-projection inequality behind Theorem~\ref{thm:schatten}(i).
 
 \begin{lemma}[Spectral Mirror and Block-Cancellation Inequality]\label{lem:sandwich-core}
 Let $S \in \PSD{n}$ and $H \in \Herm{n}$ satisfy $S \pm H \succeq 0$, and set $X := S^2 - 2H^2 \in \Herm{n}$. For any orthogonal projections $E_+, E_- \in \Herm{n}$ with $E_+ E_- = 0$ and $E := E_+ + E_-$,
@@ -272,7 +396,7 @@ Let $S \in \PSD{n}$ and $H \in \Herm{n}$ satisfy $S \pm H \succeq 0$, and set $X
 
 \begin{proof}
 Set $P_\perp := I - E_+$, $Q := P_\perp - E_-$, $S_{\mathrm{sub}} := P_\perp S P_\perp \in \PSD{n}$, and $H_{\mathrm{sub}} := P_\perp H P_\perp \in \Herm{n}$.
-Because $I = E_+ + E_- + Q$ is an orthogonal partition of the identity (with $E_+ + E_- + Q = I$ and pairwise orthogonal projections), for \emph{any} Hermitian matrix $A \in \Herm{n}$ the off-diagonal cross-block $\lVert E_+ A E_- \rVert_F^2$ cancels identically between $\tr(E_+ A^2) = \lVert E_+ A E_+ \rVert_F^2 + \lVert E_+ A E_- \rVert_F^2 + \lVert E_+ A Q \rVert_F^2$ and $\tr(E_- A^2) = \lVert E_- A E_+ \rVert_F^2 + \tr(E_- (P_\perp A P_\perp)^2)$, yielding the exact algebraic identity (\code{block\_trace\_cancel\_step2} in \code{LibF/DouglasFactorization.lean})
+Because $I = E_+ + E_- + Q$ is an orthogonal partition of the identity (pairwise orthogonal projections summing to $I$), for \emph{any} Hermitian matrix $A \in \Herm{n}$ the off-diagonal cross-block $\lVert E_+ A E_- \rVert_F^2$ cancels identically between $\tr(E_+ A^2) = \lVert E_+ A E_+ \rVert_F^2 + \lVert E_+ A E_- \rVert_F^2 + \lVert E_+ A Q \rVert_F^2$ and $\tr(E_- A^2) = \lVert E_- A E_+ \rVert_F^2 + \tr(E_- (P_\perp A P_\perp)^2)$, yielding the exact algebraic identity
 \[
   \tr(E_+ A^2) - \tr(E_- A^2)
   \;=\; \lVert E_+ A E_+ \rVert_F^2 + \lVert E_+ A Q \rVert_F^2 - \tr\!\left(E_- (P_\perp A P_\perp)^2\right).
@@ -281,8 +405,8 @@ Applying this identity to $A = S$ (noting $\lVert E_+ S E_+ \rVert_F^2 + \lVert 
 \[
   \tr(E_+ X) - \tr(E_- X) \;\le\; \tr(E_+ S^2) + \tr\!\left(E_-(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2)\right).
 \]
-Since $S_{\mathrm{sub}} \pm H_{\mathrm{sub}} = P_\perp (S \pm H) P_\perp \succeq 0$, Douglas range factorization produces a contraction $T$ with $H_{\mathrm{sub}} = S_{\mathrm{sub}}^{1/2} T S_{\mathrm{sub}}^{1/2}$ (so $H_{\mathrm{sub}}^2 = W^* W$ with $W = S_{\mathrm{sub}}^{1/2} T S_{\mathrm{sub}}^{1/2}$).
-Applying the spectral mirror bound $\lambda_j(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2) \le \lambda_j(S_{\mathrm{sub}}^2)$ (proved below in Theorem~\ref{thm:schatten}(ii)) and Ky Fan's variational principle~\cite{Fan1951} bounds the second term by
+Since $S_{\mathrm{sub}} \pm H_{\mathrm{sub}} = P_\perp (S \pm H) P_\perp \succeq 0$, Douglas range factorization produces a Hermitian contraction $T$ ($I - T^* T \succeq 0$) with $H_{\mathrm{sub}} = S_{\mathrm{sub}}^{1/2} T S_{\mathrm{sub}}^{1/2}$, so $H_{\mathrm{sub}}^2 = W^* W$ with $W = S_{\mathrm{sub}}^{1/2} T S_{\mathrm{sub}}^{1/2}$.
+Applying the spectral mirror bound $\lambda_j(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2) \le \lambda_j(S_{\mathrm{sub}}^2)$ proved in Section~\ref{sec:schatten-elem} and Ky Fan's variational principle~\cite{Fan1951} bounds the second term by
 \[
   \tr\!\left(E_-(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2)\right)
   \;\le\; \sum_{j=1}^{\operatorname{rank}(E_-)} \lambda_j(S_{\mathrm{sub}}^2)
@@ -297,22 +421,30 @@ Because $E_+ + P_E$ is an orthogonal projection of rank $\operatorname{rank}(E_+
 \]
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:schatten}]
-\emph{Part~(i).} Choose $E$ to be the orthogonal projection onto the span of $k$ eigenvectors of $X = S^2 - 2H^2$ attaining the top $k$ singular values $| \lambda_{i_1}(X) |, \dots, | \lambda_{i_k}(X) |$. Then $\lVert X \rVert_{(k)} = \tr(E_+ X) - \tr(E_- X) \le \lVert S^2 \rVert_{(k)}$ by Lemma~\ref{lem:sandwich-core}. By Fan's dominance theorem (Karamata convexity on singular values, formalized in \code{LibF/KyFanDominance.lean}), $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ for all $k$ implies $\lVert S^2 - 2H^2 \rVert_{S_p}^p \le \lVert S^2 \rVert_{S_p}^p$ for every $p \ge 1$.
+\subsection{Proof of Theorem~\ref{thm:schatten}}
 
-\emph{Part~(ii).} Let $R := S^{1/2} \in \Herm{n}$, $W := R T R$, $P := W^* W$, $Q := W W^*$, and form the $2n \times 2n$ block Hermitian matrices
+\begin{proof}[Proof of Theorem~\ref{thm:schatten}]
+\emph{Part~(i).} Choose $k$ orthonormal eigenvectors $v_{i_1}, \dots, v_{i_k}$ of $X = S^2 - 2H^2$ attaining the top $k$ singular values $|\lambda_{i_1}(X)|, \dots, |\lambda_{i_k}(X)|$.
+Let $E_+$ be the orthogonal projection onto $\operatorname{span}\{v_{i_r} : \lambda_{i_r}(X) \ge 0\}$ and $E_-$ be the orthogonal projection onto $\operatorname{span}\{v_{i_r} : \lambda_{i_r}(X) < 0\}$.
+Then $E_+ E_- = 0$, $E := E_+ + E_-$ has $\operatorname{rank}(E) = k$, and Lemma~\ref{lem:sandwich-core} gives
+\[
+  \lVert X \rVert_{(k)} \;=\; \sum_{r=1}^k |\lambda_{i_r}(X)| \;=\; \tr(E_+ X) - \tr(E_- X) \;\le\; \lVert S^2 \rVert_{(k)}.
+\]
+Since this weak majorization $s(S^2 - 2H^2) \prec_w s(S^2)$ holds for all $1 \le k \le n$, Fan's dominance theorem (Karamata convexity applied to $t \mapsto t^p$ for $p \ge 1$) yields $\lVert S^2 - 2H^2 \rVert_{S_p}^p \le \lVert S^2 \rVert_{S_p}^p$ for every $p \ge 1$.
+
+\emph{Part~(ii).} The spectral mirror clause and $p = 2$ identity were already proved in Section~\ref{sec:schatten-elem}. For general $1 \le p \le \infty$, let $R := S^{1/2} \in \Herm{n}$, $W := R T R$, $P := W^* W$, $Q := W W^*$, and form the $2n \times 2n$ block Hermitian dilation
 \[
   \widetilde{S} \;:=\; \begin{pmatrix} S & 0 \\ 0 & S \end{pmatrix} \succeq 0, \qquad
   \widetilde{H} \;:=\; \begin{pmatrix} 0 & W^* \\ W & 0 \end{pmatrix} \in \Herm{2n}.
 \]
-Because $I - T T^* \succeq 0$, a block congruence by $\diag(R, R)$ gives $\widetilde{S} \pm \widetilde{H} \succeq 0$.
+Because $I - T T^* \succeq 0$ (equivalently $\lVert T \rVert_{\mathrm{op}} \le 1$, so $\bigl(\begin{smallmatrix} I & \pm T^* \\ \pm T & I \end{smallmatrix}\bigr) \succeq 0$), block congruence by $\diag(R, R)$ gives $\widetilde{S} \pm \widetilde{H} \succeq 0$.
 Furthermore, $\widetilde{S}^2 - 2\widetilde{H}^2 = \diag(S^2 - 2P,\, S^2 - 2Q)$.
 Applying Part~(i) to $(\widetilde{S}, \widetilde{H})$ yields, for every $1 \le p < \infty$,
 \begin{equation}\label{eq:schatten-block-p}
   \lVert S^2 - 2P \rVert_{S_p}^p + \lVert S^2 - 2Q \rVert_{S_p}^p \;=\; \lVert \widetilde{S}^2 - 2\widetilde{H}^2 \rVert_{S_p}^p \;\le\; \lVert \widetilde{S}^2 \rVert_{S_p}^p \;=\; 2\,\lVert S^2 \rVert_{S_p}^p.
 \end{equation}
-Setting $X := S^2 - 2P$ and $Y := S^2 - 2Q$, observe that $\frac{X+Y}{2} = S^2 - P - Q$ and $\frac{Y-X}{2} = P - Q$.
-Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967} (formalized end-to-end via complex Riesz--Thorin interpolation and noncommutative Hölder in \code{LibOp} and \code{LibF/McCarthyClarkson.lean}):
+Setting $X := S^2 - 2P$ and $Y := S^2 - 2Q$, we have $\frac{X+Y}{2} = S^2 - P - Q$ and $\frac{Y-X}{2} = P - Q$.
+Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967}:
 \begin{itemize}
   \item For $2 \le p < \infty$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^p + \lVert \frac{X-Y}{2} \rVert_{S_p}^p \le \frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p) \le \lVert S^2 \rVert_{S_p}^p$.
   \item For $1 < p \le 2$ with $p^{-1} + q^{-1} = 1$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^q + \lVert \frac{X-Y}{2} \rVert_{S_p}^q \le (\frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p))^{q/p} \le \lVert S^2 \rVert_{S_p}^q$.
@@ -324,26 +456,27 @@ Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967} (formalized end
     \;\le\; \lVert S^2 \rVert_{S_\infty}.
   \]
 \end{itemize}
-At $p = 2$, an elementary $3$-line trace identity verifies $\lVert P - Q \rVert_F^2 + \lVert S^2 - P - Q \rVert_F^2 \le \tr(S^4)$ directly without interpolation.
-The spectral mirror inequalities $\lambda_j(S^2 - 2P), \lambda_j(2P - S^2) \le \lambda_j(S^2)$ follow directly without circularity: $S^2 - 2P \preceq S^2$ gives the first bound, while for $2P - S^2$, letting $u_1, \dots, u_n$ be an orthonormal eigenbasis of $S$ with $\lambda_1(S) \ge \dots \ge \lambda_n(S)$ and setting $V_j := \{x \in \C^n : T R x \perp u_1, \dots, u_{j-1}\}$ ($\dim V_j \ge n - j + 1$), every $x \in V_j$ satisfies $\langle T R x, S(T R x) \rangle \le \lambda_j(S)\lVert T R x \rVert^2 \le \lambda_j(S)\lVert R x \rVert^2$ (as $I - T^* T \succeq 0$), whence
-\[
-  \langle x, (2P - S^2)x \rangle
-  \;\le\; 2\lambda_j(S)\langle x, S x \rangle - \lVert S x \rVert^2
-  \;=\; \lambda_j(S)^2 \lVert x \rVert^2 - \lVert (S - \lambda_j(S) I) x \rVert^2
-  \;\le\; \lambda_j(S^2) \lVert x \rVert^2,
-\]
-and Courant--Fischer min-max on $V_j$ gives $\lambda_j(2P - S^2) \le \lambda_j(S^2)$.
 
-\emph{Part~(iii).} All three boundary counterexamples are verified directly by exact matrix arithmetic in \code{SchattenParallelogram.lean} and \code{MatrixMultinomial.lean} (for instance, at $S = \diag(1, 2)$, $T = E_{21}$, we have $S^2 = \diag(1, 4)$ and $S^2 - 2P = \diag(-3, 4)$, so $3^p + 4^p > 1^p + 4^p$ for $p = 1, 2, 3, 4$). Note also that at $S = \diag(3, 1)$, $H = \sqrt{3}\,\sigma_x$, we have $S^2 - 2H^2 = \diag(3, -5)$, so entrywise $s_2(S^2 - 2H^2) = 3 > 1 = s_2(S^2)$ fails even while Ky Fan weak majorization holds ($5 \le 9$ and $5 + 3 \le 9 + 1$).
+\emph{Part~(iii).} All three boundary counterexamples are verified by direct finite-dimensional arithmetic:
+\begin{itemize}
+  \item At $S = \diag(1, 2)$ and $T = E_{21}$, we have $W = \sqrt{2}\,E_{21}$, $P = W^* W = 2 E_{11}$, $S^2 = \diag(1, 4)$, and $S^2 - 2P = \diag(-3, 4)$, so $\lVert S^2 - 2P \rVert_{S_p}^p = 3^p + 4^p > 1^p + 4^p = \lVert S^2 \rVert_{S_p}^p$ for every $p \ge 1$ (in particular $p \in \{1, 2, 3, 4\}$).
+  \item At $k = 1$ with $S = \diag(2, 1)$ and $H = -S$, we have $S - 2H = 3S$, giving ratio $3$. For $0 \preceq H \preceq S$ at $k \in \{3, 4\}$ with $S = \diag(1, \frac{1}{4})$ and rank-$1$ $H = \frac{1}{17}\bigl(\begin{smallmatrix} 1 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$ (note $S - H = \frac{1}{68}\bigl(\begin{smallmatrix} 64 & -8 \\ -8 & 1 \end{smallmatrix}\bigr) \succeq 0$ and $H^k = (\frac{5}{17})^{k-1} H$), exact rational arithmetic gives $\det(S^k - 2H^k) < 0$ ($-\frac{7937}{314432}$ at $k = 3$ and $-\frac{172729}{21381376}$ at $k = 4$), so the two eigenvalues have opposite signs and
+  \[
+    \lVert S^k - 2H^k \rVert_{S_1}^2 \;=\; \tr(S^k - 2H^k)^2 - 4\det(S^k - 2H^k) \;>\; \tr(S^k)^2 \;=\; \lVert S^k \rVert_{S_1}^2,
+  \]
+  specifically $\lVert S^3 - 2H^3 \rVert_{S_1} \approx 1.015722 > 1.015625 = \frac{65}{64} = \lVert S^3 \rVert_{S_1}$ and $\lVert S^4 - 2H^4 \rVert_{S_1} \approx 1.005145 > 1.00390625 = \frac{257}{256} = \lVert S^4 \rVert_{S_1}$.
+  \item At $n = 3$ with $S = \diag(4, 2, 1)$ and cyclic shift $U = E_{21} + E_{32} + E_{13}$, we have $U S U^* = \diag(1, 4, 2)$, so $M = S^{1/2}(S - 2 U S U^*)S^{1/2} = \diag(8, -12, -3)$ has $\lVert M \rVert_{S_1} = 8 + 12 + 3 = 23 > 16 + 4 + 1 = 21 = \lVert S^2 \rVert_{S_1}$.
+\end{itemize}
+We also note that entrywise singular-value dominance fails even at $k = 2$: for $S = \diag(3, 1)$ and $H = \sqrt{3}\,\sigma_x$ ($S \pm H \succeq 0$), one has $S^2 - 2H^2 = \diag(3, -5)$, so $s_2(S^2 - 2H^2) = 3 > 1 = s_2(S^2)$ even while Ky Fan weak majorization holds ($5 \le 9$ and $5 + 3 \le 9 + 1$).
 \end{proof}
 
 \section{Exponential Majorization Chain and Zhang's Conjectures}\label{sec:majorization}
 
 \subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{(i) (all-$d$ exponential majorization chain)}{(i) (all-d exponential majorization chain)}}
 
-Our proof of the full all-dimension chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$ combines two self-contained mechanisms:
+Our proof of the full all-dimension chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$ combines a dyadic operator-norm sandwich on exterior compounds with an invariant-subspace projection.
 
-\begin{proposition}[Dyadic Cordes/ALT Sandwich on Compound Matrices]\label{prop:cordes-dyadic}
+\begin{proposition}[Dyadic Cordes / Araki--Lieb--Thirring (ALT) Sandwich on Compound Matrices]\label{prop:cordes-dyadic}
 For every $m \ge 1$, every $U \in \Herm{m}$, every $V \in \PSD{m}$, and every integer $r \ge 0$,
 \[
   \lVert U V U \rVert_{\mathrm{op}}^{2^r} \;\le\; \lVert U^{2^r} V^{2^r} U^{2^r} \rVert_{\mathrm{op}}.
@@ -351,24 +484,24 @@ For every $m \ge 1$, every $U \in \Herm{m}$, every $V \in \PSD{m}$, and every in
 \end{proposition}
 
 \begin{proof}
-At $r = 1$, let $X := U V U \in \PSD{m}$. If $\lVert X \rVert_{\mathrm{op}} = 0$ the bound is trivial; otherwise choose a unit eigenvector $v$ with $X v = \mu v$ ($\mu = \lVert X \rVert_{\mathrm{op}} > 0$). Then $w := U v \neq 0$ satisfies $(U^2 V) w = U(U V U v) = \mu w$, so $\mu \le \lVert U^2 V \rVert_{\mathrm{op}}$ and hence
+The case $r = 0$ is trivial. At $r = 1$, let $X := U V U \in \PSD{m}$. If $\lVert X \rVert_{\mathrm{op}} = 0$ the bound is trivial; otherwise choose a unit eigenvector $v$ with $X v = \mu v$ ($\mu = \lVert X \rVert_{\mathrm{op}} > 0$). Then $w := U v \neq 0$ satisfies $(U^2 V) w = U(U V U v) = \mu w$, so $\mu \le \lVert U^2 V \rVert_{\mathrm{op}}$ and hence
 \[
   \mu^2 \;\le\; \lVert U^2 V \rVert_{\mathrm{op}}^2 \;=\; \lVert (U^2 V)(U^2 V)^* \rVert_{\mathrm{op}} \;=\; \lVert U^2 V^2 U^2 \rVert_{\mathrm{op}}
 \]
-(formalized in \code{CordesDyadic.lean}; cf.~\cite{Cordes1987,Araki1990}). Inducting on $r$ establishes the bound for all $2^r$.
+(cf.~\cite{Cordes1987,Araki1990}). Inducting on $r$ establishes the bound for all $2^r$.
 \end{proof}
 
-Let $C_k(M) \in \Mat{\binom{d}{k}}$ denote the $k$-th exterior compound matrix of $M \in \Mat{d}$ (using the Apache-2.0 exterior-power module \code{FormalMath/LinAlg/Tensor/Exterior.lean}), which satisfies $C_k(MN) = C_k(M) C_k(N)$, $C_k(M^*) = C_k(M)^*$, and $\lVert C_k(M) \rVert_{\mathrm{op}} = \prod_{j=1}^k s_j(M)$~\cite{Horn1950} (which equals $\prod_{j=1}^k \lambda_j(M)$ for $M \succeq 0$).
-For $A, B \in \Herm{d}$ and $r \ge 0$, set $U_r := e^{A/2^{r+1}} \in \Herm{d}$, $V_r := e^{B/2^r} \in \PSD{d}$, and $S_r := (U_r V_r U_r)^{2^r}$.
-Applying Proposition~\ref{prop:cordes-dyadic} to $C_k(U_r) \in \Herm{\binom{d}{k}}$ and $C_k(V_r) \in \PSD{\binom{d}{k}}$ gives
+Let $C_k(M) \in \Mat{\binom{d}{k}}$ denote the $k$-th exterior compound matrix of $M \in \Mat{d}$, which satisfies $C_k(MN) = C_k(M) C_k(N)$, $C_k(M^*) = C_k(M)^*$, and $\lVert C_k(M) \rVert_{\mathrm{op}} = \prod_{j=1}^k s_j(M)$~\cite{Horn1950} (equaling $\prod_{j=1}^k \lambda_j(M)$ for $M \succeq 0$).
+For $A, B \in \Herm{d}$ and $r \ge 0$, set $X_r := e^{A/2^{r+1}} \in \Herm{d}$, $Y_r := e^{B/2^r} \in \PSD{d}$, and $S_r := (X_r Y_r X_r)^{2^r}$.
+Applying Proposition~\ref{prop:cordes-dyadic} to $C_k(X_r) \in \Herm{\binom{d}{k}}$ and $C_k(Y_r) \in \PSD{\binom{d}{k}}$ gives
 \[
-  \lVert C_k(S_r) \rVert_{\mathrm{op}} \;=\; \lVert C_k(U_r) C_k(V_r) C_k(U_r) \rVert_{\mathrm{op}}^{2^r}
-  \;\le\; \lVert C_k(U_r^{2^r} V_r^{2^r} U_r^{2^r}) \rVert_{\mathrm{op}}
+  \lVert C_k(S_r) \rVert_{\mathrm{op}} \;=\; \lVert C_k(X_r) C_k(Y_r) C_k(X_r) \rVert_{\mathrm{op}}^{2^r}
+  \;\le\; \lVert C_k(X_r^{2^r} Y_r^{2^r} X_r^{2^r}) \rVert_{\mathrm{op}}
   \;=\; \lVert C_k(e^{A/2} e^B e^{A/2}) \rVert_{\mathrm{op}}.
 \]
 By the symmetric Lie--Trotter product formula, $S_r \to e^{A+B}$ in operator norm as $r \to \infty$, and by continuity of $M \mapsto \lVert C_k(M) \rVert_{\mathrm{op}}$, we obtain $\prod_{j=1}^k \lambda_j(e^{A+B}) \le \prod_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})$ for every $1 \le k \le d$~\cite{Thompson1971}.
-Crucially, at $k = d$, the index set of $C_d(M)$ is a singleton ($\binom{d}{d} = 1$), so $C_d(U_r)$ and $C_d(V_r)$ \emph{commute} as $1 \times 1$ matrices. Hence $C_d(S_r) = C_d(e^{A/2} e^B e^{A/2})$ is identically constant in $r$, and taking $r \to \infty$ immediately yields the exact determinant equality $\prod_{j=1}^d \lambda_j(e^{A+B}) = \prod_{j=1}^d \lambda_j(e^{A/2} e^B e^{A/2})$ (\code{thompson\_exp\_det\_eq}).
-Weyl's log-to-$L_p$ majorization lemma then implies $\sum_{j=1}^k \lambda_j(e^{A+B})^p \le \sum_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})^p$ for all $p > 0$ (and in particular weak majorization at $p = 1$, giving Golden--Thompson~\cite{Golden1965,Thompson1965} at $k = d$).
+Crucially, at $k = d$, the index set of $C_d(M)$ is a singleton ($\binom{d}{d} = 1$), so $C_d(X_r)$ and $C_d(Y_r)$ \emph{commute} as $1 \times 1$ matrices. Hence $C_d(S_r) = C_d(e^{A/2} e^B e^{A/2})$ is identically constant in $r$, and taking $r \to \infty$ immediately yields the exact determinant equality $\prod_{j=1}^d \lambda_j(e^{A+B}) = \prod_{j=1}^d \lambda_j(e^{A/2} e^B e^{A/2})$.
+Weyl's log-to-$L_p$ majorization lemma then implies $\sum_{j=1}^k \lambda_j(e^{A+B})^p \le \sum_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})^p$ for all $p > 0$ (and in particular weak majorization at $p = 1$, recovering Golden--Thompson~\cite{Golden1965,Thompson1965} at $k = d$).
 
 For the second link $\lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$, set $X := e^A e^B$ and $M := e^{A/2} e^B e^{A/2} = e^{-A/2} X e^{A/2}$.
 For any $1 \le k \le d$, let $v_1, \dots, v_k$ be orthonormal eigenvectors of $M$ corresponding to its top $k$ eigenvalues $\lambda_1(M), \dots, \lambda_k(M)$, and set $w_j := e^{A/2} v_j$.
@@ -382,14 +515,14 @@ by Ky Fan's variational principle, with equality at $k = d$ by cyclicity of trac
 \subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{(ii)--(iv) (Zhang's conjectures and $3 \times 3$ refutation)}{(ii)-(iv) (Zhang's conjectures and 3x3 refutation)}}
 
 \emph{Part~(ii) ($d = 2$ resolution of Zhang Conjecture~5.5).}
-Any pair $A, B \in \Herm{2}$ can be simultaneously unitarily conjugated into the real Bloch plane (\code{exists\_unitary\_bloch\_plane}):
+Any pair $A, B \in \Herm{2}$ can be simultaneously unitarily conjugated into the real Bloch plane:
 \[
   U^* A U = \begin{pmatrix} c_A + \alpha & 0 \\ 0 & c_A - \alpha \end{pmatrix}, \qquad
   U^* B U = \begin{pmatrix} c_B + \beta\cos\theta & \beta\sin\theta \\ \beta\sin\theta & c_B - \beta\cos\theta \end{pmatrix},
 \]
 with $\alpha, \beta \ge 0$ and $\cos^2\theta + \sin^2\theta = 1$.
 Because both $(A+B)^k$ and $R_k(A, B)$ are unitarily equivariant, we may compute their eigenvalues directly in this basis.
-Setting $c := c_A + c_B$, $p := \frac{1+\cos\theta}{2}$, $q := \frac{1-\cos\theta}{2}$, and $r := \sqrt{p(\alpha+\beta)^2 + q(\alpha-\beta)^2}$, the spectral projections of $A$ and $B$ yield exact trace and Bloch-radius formulas for every degree $k \ge 0$:
+Setting $c := c_A + c_B = \frac{1}{2}\tr(A+B)$, $p := \frac{1+\cos\theta}{2} \in [0,1]$, $q := \frac{1-\cos\theta}{2} = 1 - p$, and $r := \sqrt{p(\alpha+\beta)^2 + q(\alpha-\beta)^2}$, expanding via the spectral projections of $A$ and $B$ yields exact trace and Bloch-radius formulas for every degree $k \ge 0$:
 \begin{align*}
   \tfrac{1}{2}\tr\bigl((A+B)^k\bigr) &\;=\; f_{\mathrm{even}}(c, r), \\
   \bigl((A+B)^k - f_{\mathrm{even}}(c, r) I_2\bigr)^2 &\;=\; f_{\mathrm{odd}}(c, r)^2 I_2, \\
@@ -397,47 +530,67 @@ Setting $c := c_A + c_B$, $p := \frac{1+\cos\theta}{2}$, $q := \frac{1-\cos\thet
   \bigl(R_k(A, B) - \tfrac{1}{2}\tr(R_k(A, B)) I_2\bigr)^2 &\;=\; \bigl(p\,f_{\mathrm{odd}}(c, \alpha+\beta)^2 + q\,f_{\mathrm{odd}}(c, \alpha-\beta)^2\bigr) I_2,
 \end{align*}
 where $f_{\mathrm{even}}(c, t) := \frac{(c+t)^k + (c-t)^k}{2}$ and $f_{\mathrm{odd}}(c, t) := \frac{(c+t)^k - (c-t)^k}{2}$.
-In terms of $u := t^2$, the map $u \mapsto f_{\mathrm{odd}}(c, \sqrt{u})^2$ is a polynomial in $u$ with nonnegative coefficients for every degree $k \ge 0$ and all $c \in \R$ (hence always convex in $u$), whereas the map $u \mapsto f_{\mathrm{even}}(c, \sqrt{u})$ has nonnegative $u^m$ ($m \ge 2$) coefficients for all even $k = 2n$, and for odd $k = 2n + 1 \ge 5$ its $u^m$ ($m \ge 2$) coefficients all carry the sign of $c = \frac{1}{2}\tr(A+B)$ (strictly negative whenever $c < 0$).
-Jensen's inequality in $u$ therefore yields $\tr((A+B)^{2n}) \le \tr(R_{2n})$ and $\lambda_1((A+B)^{2n}) \le \lambda_1(R_{2n})$ unconditionally for all even $k = 2n$. For noncommuting $A, B$ ($\alpha, \beta, p, q > 0$) and odd $k = 2n + 1 \ge 5$, when $c \ge 0$ both trace and top eigenvalue obey weak majorization, whereas when $c < 0$ strict concavity of $u \mapsto f_{\mathrm{even}}(c, \sqrt{u})$ forces $\tr(R_{2n+1}) < \tr((A+B)^{2n+1})$, refuting weak majorization.
+For any $M \in \Herm{2}$ with $(M - \frac{1}{2}\tr(M)I_2)^2 = \rho^2 I_2$ ($\rho \ge 0$), the top eigenvalue is $\lambda_1(M) = \frac{1}{2}\tr(M) + \rho$.
+Thus
+\begin{align*}
+  \lambda_1\bigl((A+B)^k\bigr) &\;=\; f_{\mathrm{even}}(c, r) + \sqrt{f_{\mathrm{odd}}(c, r)^2}, \\
+  \lambda_1\bigl(R_k(A, B)\bigr) &\;=\; p\,f_{\mathrm{even}}(c, \alpha+\beta) + q\,f_{\mathrm{even}}(c, \alpha-\beta) + \sqrt{p\,f_{\mathrm{odd}}(c, \alpha+\beta)^2 + q\,f_{\mathrm{odd}}(c, \alpha-\beta)^2}.
+\end{align*}
+Write $u := t^2$, so that $r^2 = p(\alpha+\beta)^2 + q(\alpha-\beta)^2$ is a convex combination of $(\alpha+\beta)^2$ and $(\alpha-\beta)^2$.
+Because $f_{\mathrm{odd}}(c, t) = \sum_{j \ge 0} \binom{k}{2j+1} c^{k-2j-1} t^{2j+1}$ has coefficients of uniform sign (all matching the sign of $c^{k-1}$) for every $k \ge 1$ (and $f_{\mathrm{odd}} \equiv 0$ for $k = 0$), squaring yields a polynomial $u \mapsto f_{\mathrm{odd}}(c, \sqrt{u})^2$ with \emph{nonnegative} coefficients in $u$ for every $k \ge 0$ and all $c \in \R$ (hence always convex on $u \ge 0$).
+Jensen's inequality in $u$ therefore gives $f_{\mathrm{odd}}(c, r)^2 \le p\,f_{\mathrm{odd}}(c, \alpha+\beta)^2 + q\,f_{\mathrm{odd}}(c, \alpha-\beta)^2$, and taking the monotone square root bounds the Bloch radius of $(A+B)^k$ by that of $R_k(A, B)$ unconditionally.
+
+For the half-trace, $u \mapsto f_{\mathrm{even}}(c, \sqrt{u}) = \sum_{j \ge 0} \binom{k}{2j} c^{k-2j} u^j$ has nonnegative $u^m$ ($m \ge 2$) coefficients for all even $k = 2n$ (hence convex for all $c \in \R$), whereas for odd $k = 2n + 1 \ge 5$ its $u^m$ ($m \ge 2$) coefficients all carry the sign of $c = \frac{1}{2}\tr(A+B)$ (strictly negative whenever $c < 0$).
+Consequently, Jensen's inequality in $u$ gives both $\tr((A+B)^{2n}) \le \tr(R_{2n})$ and $\lambda_1((A+B)^{2n}) \le \lambda_1(R_{2n})$ unconditionally for all even $k = 2n$.
+For noncommuting $A, B$ ($\alpha, \beta, p, q > 0$, so $(\alpha+\beta)^2 \neq (\alpha-\beta)^2$) and odd $k = 2n + 1 \ge 5$, when $c \ge 0$ both the trace and top-eigenvalue inequalities hold, establishing weak majorization, whereas when $c < 0$ strict concavity of $u \mapsto f_{\mathrm{even}}(c, \sqrt{u})$ forces $\tr(R_{2n+1}) < \tr((A+B)^{2n+1})$, refuting weak majorization.
 
 \emph{Part~(iii) ($f^{(4)} > 0$ separation).}
-For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, exact computation gives $\tr(f(A+B)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(A, B))$ (consistent with Kumar--Meka's trace theorem~\cite[Thm.~9]{KumarMeka2026}), whereas $\lambda_1(R_f(A, B)) \approx 8.565281 < 11.353708 \approx \lambda_1(f(A+B))$, proving that $f^{(4)} > 0$ trace dominance does not imply weak majorization even at $d = 2$.
+For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, the anticommutation relations $\sigma_z^2 = \sigma_x^2 = I_2$ and $\sigma_z \sigma_x + \sigma_x \sigma_z = 0$ give $(\sigma_z + \sigma_x)^2 = 2 I_2$, $R_1(\sigma_z, \sigma_x) = \sigma_z + \sigma_x$, $R_3(\sigma_z, \sigma_x) = 4(\sigma_z + \sigma_x)$, and $R_4(\sigma_z, \sigma_x) = 8 I_2$. Hence
+\[
+  f(\sigma_z + \sigma_x) \;=\; \frac{1}{25} I_2 - 8(\sigma_z + \sigma_x), \qquad
+  R_f(\sigma_z, \sigma_x) \;=\; \frac{2}{25} I_2 - 6(\sigma_z + \sigma_x).
+\]
+Since $\sigma_z + \sigma_x$ has eigenvalues $\pm\sqrt{2}$, we obtain $\tr(f(\sigma_z + \sigma_x)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(\sigma_z, \sigma_x))$ (consistent with Kumar--Meka's trace theorem~\cite[Thm.~9]{KumarMeka2026}), whereas $\lambda_1(R_f(\sigma_z, \sigma_x)) = \frac{2}{25} + 6\sqrt{2} \approx 8.565281 < 11.353708 \approx \frac{1}{25} + 8\sqrt{2} = \lambda_1(f(\sigma_z + \sigma_x))$, proving that $f^{(4)} > 0$ trace dominance does not imply weak majorization even at $d = 2$.
 
 \emph{Part~(iv) ($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3).}
-We first certify Zhang's Lemma~2.3 in basis-free form (\code{zhang\_lemma23\_top\_proj\_nonneg}):
+We first isolate Zhang's Lemma~2.3 in basis-free form:
 
 \begin{lemma}[Basis-Free Top-Eigenspace Commutator Positivity]\label{lem:zhang23}
-Let $F, X, E \in \Herm{n}$ satisfy $E^2 = E$, $FE = \lambda E$, and $\lambda I - F \succeq 0$. Then
+Let $F, X, E \in \Herm{d}$ and $\lambda \in \R$ satisfy $E^2 = E$, $FE = \lambda E$, and $\lambda I - F \succeq 0$. Then
 \[
   \RePart\tr\!\left(E\,[X, [X, F]]\right) \;\ge\; 0.
 \]
 \end{lemma}
 
 \begin{proof}
-Using $FE = EF = \lambda E$ and cyclicity of trace, $\tr(E(X(XF - FX) - (XF - FX)X)) = 2\tr(E X (\lambda I - F) X E) \ge 0$ because $\lambda I - F \succeq 0$.
+Taking adjoints of $FE = \lambda E$ gives $EF = \lambda E$. By cyclicity of trace and $E^2 = E$,
+\[
+  \tr\bigl(E(X(XF - FX) - (XF - FX)X)\bigr) \;=\; 2\tr\bigl(E X (\lambda I - F) X E\bigr) \;\ge\; 0
+\]
+because $\lambda I - F \succeq 0$.
 \end{proof}
 
-Now let $A, B \in \Mat{3}$ be the strictly positive definite pair in Theorem~\ref{thm:majorization}(iv), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = e_1 e_1^*$.
+Now let $A, B \in \Mat{3}$ be the SPD pair in Theorem~\ref{thm:majorization}(iv), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = E_{11} = e_1 e_1^*$.
 For any monotone nondecreasing function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
 By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone nondecreasing) obeys $\RePart\tr(E_1 D) \ge 0$.
 Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out Zhang's commutator-plus-SOS decomposition~\cite[eq.~(5.1)]{Zhang2026} for both $k = 5$ and $k = 6$ on strictly positive definite matrices with simple-spectrum sum $A + B$.
 
-\section{Nilpotent Barrier, Shifted Quartic Bypass, and Jordan-Split NC-SOS}\label{sec:ncsos}
+\section{Nilpotent Barrier, Shifted Quartic Bound, and Jordan-Split NC-SOS}\label{sec:ncsos}
 
-\subsection{Nilpotent real-part barrier and shifted quartic bypass}
+\subsection{Nilpotent real-part barrier and shifted quartic bound}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ncsos}(i)--(ii)]
-\emph{Part~(i).} Let $H := I + U + U^* \succeq 0$ with $U^r = 0$, and consider the orthogonal flag of subspaces $V_k := \ker(U^k)$ ($0 = V_0 \subseteq V_1 \subseteq \dots \subseteq V_r = \C^n$) with orthogonal increments $W_k := V_k \cap V_{k-1}^\perp$ ($1 \le k \le r$).
-Because $U$ maps $V_k$ into $V_{k-1}$, the matrix $U$ is strictly block upper triangular in the orthogonal decomposition $\C^n = \bigoplus_{k=1}^r W_k$, so its diagonal blocks vanish and $H$ has identity diagonal blocks $P_k H P_k = P_k$.
-For any $v = \sum_{k=1}^r v_k$ ($v_k \in W_k$), the PSD Cauchy--Schwarz inequality for $H \succeq 0$ gives
+\emph{Part~(i).} Let $H := I + U + U^* \succeq 0$ with $U^r = 0$, and consider the orthogonal flag of subspaces $V_k := \ker(U^k)$ ($0 = V_0 \subseteq V_1 \subseteq \dots \subseteq V_r = \C^n$) with orthogonal increments $W_k := V_k \cap V_{k-1}^\perp$ ($1 \le k \le r$) and orthogonal projections $P_k$ onto $W_k$.
+Because $U$ maps $V_k$ into $V_{k-1}$, the matrix $U$ is strictly block upper triangular in the orthogonal decomposition $\C^n = \bigoplus_{k=1}^r W_k$, so its diagonal blocks $P_k U P_k$ vanish and $H$ has identity diagonal blocks $P_k H P_k = P_k$.
+For any $v = \sum_{k=1}^r v_k$ ($v_k \in W_k$), the Cauchy--Schwarz inequality applied to the $r$ vectors $H^{1/2} v_k$ gives
 \[
   \langle v, H v \rangle \;=\; \left\lVert H^{1/2} \sum_{k=1}^r v_k \right\rVert^2 \;\le\; r \sum_{k=1}^r \lVert H^{1/2} v_k \rVert^2 \;=\; r \sum_{k=1}^r \langle v_k, H v_k \rangle \;=\; r \sum_{k=1}^r \lVert v_k \rVert^2 \;=\; r \lVert v \rVert^2,
 \]
 whence $H \preceq r I$. For the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$, induction on $k$ shows $(U_r^k)_{ij} = 0$ for $j < i + k$ (so $U_r^r = 0$), while $I + U_r + U_r^* = \mathbf{1}\mathbf{1}^* \succeq 0$ has eigenvector $\mathbf{1}$ of eigenvalue $r$.
 
-\emph{Part~(ii).} Diagonalize $A \in \Herm{n}$ via $U^* A U = \diag(\lambda_1, \dots, \lambda_n)$ with $\lambda_j \ge -c$, and write $\widetilde{B} = U^* B U = (b_{jk})$. Expanding $(A + iB)^2 = (A^2 - B^2) + i(AB + BA)$ yields the exact identity
+\emph{Part~(ii).} Diagonalize $A \in \Herm{n}$ via $U^* A U = \diag(\lambda_1, \dots, \lambda_n)$ with $\lambda_j \ge -c$, and write $\widetilde{B} := U^* B U = (b_{jk})$. Expanding $(A + iB)^2 = (A^2 - B^2) + i(AB + BA)$ yields the exact identity
 \[
-  \lVert (A + iB)^2 \rVert_F^2 \;=\; \tr(A^4) + \tr(B^4) + 2\tr(ABAB) \;=\; \sum_j \lambda_j^4 + \tr(B^4) + 2\sum_{j,k} \lambda_j \lambda_k |b_{jk}|^2.
+  \lVert (A + iB)^2 \rVert_F^2 \;=\; \tr(A^4) + \tr(B^4) + 2\tr(ABAB) \;=\; \sum_{j=1}^n \lambda_j^4 + \tr(\widetilde{B}^4) + 2\sum_{j,k=1}^n \lambda_j \lambda_k |b_{jk}|^2.
 \]
 Split the index set into $I_+ := \{j : \lambda_j > 0\}$ and $I_- := \{j : \lambda_j \le 0\}$, so $-c \le \lambda_j \le 0$ on $I_-$.
 In the sum $\sum_{j,k} \lambda_j \lambda_k |b_{jk}|^2$, the $(I_+, I_+)$ and $(I_-, I_-)$ blocks are nonnegative, while the cross-block satisfies
@@ -446,11 +599,14 @@ In the sum $\sum_{j,k} \lambda_j \lambda_k |b_{jk}|^2$, the $(I_+, I_+)$ and $(I
 \]
 Partitioning $\widetilde{B}$ into blocks $B_{++}, B_{+-}, B_{-+}, B_{--}$ with respect to $I_+$ and $I_-$ and setting $M := B_{+-} B_{+-}^* \succeq 0$, $N := B_{+-}^* B_{+-} \succeq 0$, dropping the off-diagonal blocks of $\widetilde{B}^2$ and using $\tr(M^2) = \tr(N^2)$ gives
 \[
-  \tr(B^4) \;\ge\; \tr\bigl((B^2)_{++}^2\bigr) + \tr\bigl((B^2)_{--}^2\bigr) \;\ge\; \tr(M^2) + \tr(N^2) \;=\; 2\tr(M^2) \;\ge\; 2\sum_{j \in I_+} \Bigl(\sum_{k \in I_-} |b_{jk}|^2\Bigr)^2.
+  \tr(\widetilde{B}^4) \;\ge\; \tr\bigl((\widetilde{B}^2)_{++}^2\bigr) + \tr\bigl((\widetilde{B}^2)_{--}^2\bigr) \;\ge\; \tr(M^2) + \tr(N^2) \;=\; 2\tr(M^2) \;\ge\; 2\sum_{j \in I_+} \Bigl(\sum_{k \in I_-} |b_{jk}|^2\Bigr)^2,
 \]
-Completing the square $2(\sum_{k \in I_-} |b_{jk}|^2)^2 - 4c\lambda_j \sum_{k \in I_-} |b_{jk}|^2 \ge -2 c^2 \lambda_j^2$ for each $j \in I_+$ yields the stated bound in five lines.
+where the final inequality drops the off-diagonal entries of $M$.
+Setting $s_j := \sum_{k \in I_-} |b_{jk}|^2$ and completing the square $2s_j^2 - 4c\lambda_j s_j = 2(s_j - c\lambda_j)^2 - 2c^2\lambda_j^2 \ge -2c^2\lambda_j^2$ for each $j \in I_+$ yields the stated bound.
 At $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{1}{2}$, both sides equal $\frac{1225}{16}$.
 \end{proof}
+
+Notice the sharp contrast between $r = 2$ and $r \ge 3$: at $r = 2$, Part~(ii) controls $\lVert (A + iB)^2 \rVert_F^2$ from below for any semibounded $A \succeq -c I$, whereas for $r \ge 3$ the nilpotent matrix $U_r = A + iB$ has $A + \frac{1}{2} I = \frac{1}{2}\mathbf{1}\mathbf{1}^* \succeq 0$ yet $(A + iB)^r = 0$, showing that $A \succeq 0$ is indispensable for any positive lower bound on $\lVert (A + iB)^r \rVert_F^2 / \RePart\tr(A^{2r})$.
 
 \subsection{Jordan-split NC-SOS certificates for sextic, octic, and decic powers}
 
@@ -460,36 +616,41 @@ For $n \ge 1$, $A \in \PSD{n}$, $B \in \Herm{n}$, and $r \ge 3$, consider the fi
   \qquad
   c_r^* \;:=\; \inf_{n \ge 1} c_r^*(n).
 \]
-At $r = 3$, writing $A = R^2$ ($R := A^{1/2} \in \Herm{n}$), we first observe the one-line unsplit NC-SOS identity (\code{sextic\_ncsos\_23\_48\_exact\_identity}):
+At $r = 3$, writing $A = R^2$ ($R := A^{1/2} \in \Herm{n}$), direct trace expansion gives the one-line unsplit NC-SOS identity
 \begin{align}\label{eq:23-48}
   48\,\lVert (A + iB)^3 \rVert_F^2
   &\;=\; 23\,\RePart\tr(A^6) + \lVert 5 A^3 - 12 R B^2 R \rVert_F^2
    + 12\,\lVert A^2 B + B A^2 - 2 A B A - 2 B^3 \rVert_F^2 \nonumber\\
   &\quad + 72\,\lVert A B A \rVert_F^2 + 192\,\lVert A R B R \rVert_F^2,
 \end{align}
-giving $c_3^* \ge \frac{23}{48} \approx 0.47916667$.
+yielding $c_3^* \ge \frac{23}{48} \approx 0.47916667$.
 Can any unsplit degree-$6$ NC-SOS in the two symbols $(A, B)$ (with $A = R^2 \succeq 0$ and unconstrained Hermitian $B$) improve $\frac{23}{48}$?
 No. Setting the $8$ cyclic degree-$6$ word pseudo-moments to
 \[
   t_{A^6} = 1,\; t_{A^4 B^2} = \tfrac{5}{12},\; t_{A^3 B A B} = t_{A^2 B A^2 B} = t_{A B^3 A B} = 0,\; t_{A^2 B^4} = t_{B^6} = \tfrac{5}{24},\; t_{A B^2 A B^2} = \tfrac{25}{144}
 \]
-gives objective value $\frac{23}{48}$ while making all four symmetry-adapted moment matrices positive semidefinite (\code{sextic\_unsplit\_23\_48\_dual\_ceiling}).
-By weak duality (formalized directly in \code{sextic\_unsplit\_23\_48\_sos\_impossibility}), any finite unsplit degree-$6$ NC-SOS decomposition over the four complete degree-$3$ / $R$-weighted degree-$2$ bases matching the cyclic trace expansion of $\lVert(A+iB)^3\rVert_F^2 - c\RePart\tr(A^6)$ satisfies $c \le \frac{23}{48}$.
+gives objective value $t_{A^6} - 2t_{A^4 B^2} + 2t_{A^3BAB} + 3t_{A^2BA^2B} + 3t_{AB^2AB^2} - 2t_{A^2B^4} + 2t_{AB^3AB} + t_{B^6} = \frac{23}{48}$, while the four symmetry-adapted moment quadratic forms over the complete unsplit bases $(A^3, AB^2, BAB, B^2A)$, $(A^2B, ABA, BA^2, B^3)$, $(RA^2R, RB^2R)$, and $(RABR, RBAR)$ factor identically as sums of squares:
+\begin{align*}
+  Q_1(v_0, v_1, v_2, v_3) &\;=\; \bigl(v_0 + \tfrac{5}{12}(v_1 + v_3)\bigr)^2 + \tfrac{5}{144}(v_1^2 + v_3^2) + \tfrac{25}{144}\,v_2^2 \;\ge\; 0, \\
+  Q_2(u_0, u_1, u_2, u_3) &\;=\; \tfrac{5}{12}\bigl((u_0 + \tfrac{1}{2}u_3)^2 + (u_2 + \tfrac{1}{2}u_3)^2\bigr) \;\ge\; 0, \\
+  Q_3(w_0, w_1) &\;=\; \bigl(w_0 + \tfrac{5}{12}w_1\bigr)^2 \;\ge\; 0, \qquad
+  Q_4(z_0, z_1) \;=\; 0 \;\ge\; 0.
+\end{align*}
+By weak duality (evaluating the linear pseudo-moment functional on any finite sum of squared norms over these four bases matching the cyclic trace expansion of $\lVert(A+iB)^3\rVert_F^2 - c\RePart\tr(A^6)$), every such unsplit degree-$6$ NC-SOS satisfies $c \le \frac{23}{48}$.
 Thus $\frac{23}{48}$ is the \emph{exact} unsplit degree-$6$ NC-SOS ceiling, leaving a $0.968\%$ gap to the $2 \times 2$ optimum $c_3^* = \frac{73 - 13\sqrt{13}}{54} \approx 0.48384877$.
 
 \begin{remark}[Breaking the Unsplit Wall via Spectral Jordan Splitting]
-Why does unsplit NC-SOS stall at $\frac{23}{48}$? Because $B \in \Herm{n}$ is indefinite, unsplit monomials cannot enforce positivity of trace words like $\tr(A^2 B_+^2 A B_-)$ where $B = B_+ - B_-$ is the orthogonal spectral Jordan decomposition $B = P - M$ ($P, M \succeq 0$, $PM = MP = 0$).
-Passing to the three-symbol PSD algebra $(A, P, M)$ with square roots $(R, S_P, S_M)$ and the orthogonality ideal $PM = MP = 0$ strictly enlarges the positive trace cone~\cite{KlepPovh2010} and closes the sextic gap \emph{exactly} to $c_3^*$, while lifting the octic lower bound from $\frac{5}{64} = 0.078125$ to $\frac{831}{10000} = 0.0831$ (within $0.0985\%$ of the $3 \times 3$ upper witness).
+Why does unsplit NC-SOS stall at $\frac{23}{48}$? Because $B \in \Herm{n}$ is indefinite, unsplit monomials cannot enforce positivity of trace words such as $\tr(A^2 B_+^2 A B_-)$ where $B = B_+ - B_-$ is the orthogonal spectral Jordan decomposition $B = P - M$ ($P, M \succeq 0$, $PM = MP = 0$).
+Passing to the three-symbol PSD algebra $(A, P, M)$ with square roots $(R, S_P, S_M)$ and the orthogonality relations $PM = MP = 0$ strictly enlarges the positive trace cone~\cite{KlepPovh2010} and closes the sextic gap \emph{exactly} to $c_3^*$, while lifting the octic lower bound from $\frac{5}{64} = 0.078125$ to $\frac{831}{10000} = 0.0831$ (within $0.0985\%$ of the $3 \times 3$ upper witness).
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ncsos}(iii)--(iv)]
-For every $B \in \Herm{n}$, diagonalizing $B$ yields $P, M \in \PSD{n}$ with $B = P - M$ and $PM = MP = 0$ (\code{hermitian\_jordan\_split}).
-Working in the canonicalized cyclic/reversal trace algebra on $(A, B)$ or $(A, P, M)$ (\code{NCSOSWordAlgebra.lean}):
+The unsplit $\frac{23}{48}$ identity and dual impossibility were proved above. For the remaining sharp and high-degree bounds in Parts~(iii)--(iv), the underlying Gram matrices involve $17$ to $64$ noncommutative or multivariate squares and are verified via exact computer-assisted algebraic certificates (details of the machine verification appear in Section~\ref{sec:verification}). We summarize the exact algebraic construction for each certificate:
 \begin{itemize}
-  \item \emph{Exact sextic $c_3^* = \frac{73 - 13\sqrt{13}}{54}$:} Let $t := \sqrt{(\sqrt{13}-1)/6}$, which is the unique positive root of $3t^4 + t^2 - 1 = 0$ (so $\sqrt{13} = 6t^2 + 1$ and $c_3^* = \frac{10 - 13t^2}{9}$). Over the exact algebraic number ring $\Z[t]/(3t^4 + t^2 - 1)$ (\code{Q4SchurEngine.lean}), we construct $5$ symmetry-reduced Gram blocks ($17$ squares, expanding to $21$ Frobenius norms) whose exact rational-interval Schur complements are strictly positive, and whose orbit sum identically equals $\lVert(A+iB)^3\rVert_F^2 - c_3^* \RePart\tr(A^6)$ modulo $PM = MP = 0$ (\code{sextic\_jordan\_exact\_c3star\_inequality}). Attainment at $A = \diag(1, 0)$, $B = t\,\sigma_x$ is verified directly.
-  \item \emph{Octic $\frac{5}{64}$ (unsplit), octic $\frac{831}{10000}$ (Jordan-split), and decic $\frac{69}{10000}$ (unsplit):} Each bound is certified by an explicit family of integer Gram matrices ($8$ blocks / $17$ squares for unsplit octic; $5$ blocks / $52$ symmetry-reduced squares / $64$ norms for Jordan-split octic; $4$ blocks / $48$ squares for unsplit decic) proved positive definite by fraction-free integer Bareiss elimination (\code{BareissMatrixPSD.lean}), with exact zero residual on every cyclic word orbit.
-  \item \emph{Unconstrained strict $n = 3 < n = 2$ octic separation:} For any nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$, simultaneous unitary Bloch-plane conjugation (\code{exists\_unitary\_bloch\_plane}) reduces to real $A' = \diag(a, b)$ ($a, b \ge 0$, $a^8 + b^8 > 0$) and real symmetric $B' = \bigl(\begin{smallmatrix} u & r \\ r & v \end{smallmatrix}\bigr)$ ($u, v, r \in \R$). Expanding $800000\bigl(\lVert(A'+iB')^4\rVert_F^2 - \frac{8771}{100000}(a^8 + b^8)\bigr)$ yields a homogeneous degree-$8$ polynomial in $(a, b, u, v, r)$ invariant under $(a, u) \leftrightarrow (b, v)$, $(u, v) \mapsto (-u, -v)$, and $r \mapsto -r$, which we decompose identically as $\sum_{k=0}^7 v_k^\top G_k v_k + ab\sum_{k=8}^{15} w_k^\top G_k w_k \ge 0$ across $16$ swap-symmetrized integer Gram matrices (max size $16 \times 16$), all certified strictly positive definite by integer Bareiss elimination (\code{Octic2x2UnconstrainedSOS.lean}, \code{octic\_2x2\_lower\_bound}). Since $a^8 + b^8 > 0$ and $\frac{8771}{100000} > \frac{877}{10000}$, every unconstrained $2 \times 2$ pair obeys $\lVert(A+iB)^4\rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$ (with rank-$1$ optimum $c_4^*(2) \approx 0.0877426888$ attained at $b = u = v = 0$). At $n = 3$, the explicit tridiagonal witness $A = E_{11}$, $B = \sqrt{416/1000}(E_{12}+E_{21}) + \sqrt{73/1000}(E_{23}+E_{32})$ achieves $\lVert(A+iB)^4\rVert_F^2 / \RePart\tr(A^8) \approx 0.0831818973 < \frac{832}{10000}$.
-  \item \emph{Indefinite counterexamples:} Writing $U_3 = A + iB$ and $U_4 = A + iB$ with $A = \frac{1}{2}(U_r + U_r^*)$ and $B = \frac{1}{2i}(U_r - U_r^*)$ yields $(A+iB)^r = U_r^r = 0$, while exact matrix multiplication gives $\RePart\tr(A^6) = \frac{33}{32}$ for $U_3$ and $\RePart\tr(A^8) = \frac{1641}{64}$ for $U_4$ (both certified directly in \code{NCSOSWitnesses.lean}). \qedhere
+  \item \emph{Exact sextic $c_3^* = \frac{73 - 13\sqrt{13}}{54}$:} Diagonalizing $B \in \Herm{n}$ yields $P, M \in \PSD{n}$ with $B = P - M$ and $PM = MP = 0$. Let $t := \sqrt{(\sqrt{13}-1)/6}$, the unique positive root of $3t^4 + t^2 - 1 = 0$ (so $\sqrt{13} = 6t^2 + 1$ and $c_3^* = \frac{10 - 13t^2}{9}$). Working over the exact algebraic number ring $\Z[t]/(3t^4 + t^2 - 1)$ in the canonicalized cyclic/reversal trace algebra on $(A, P, M)$ modulo $PM = MP = 0$, we construct $5$ symmetry-reduced Gram blocks ($17$ squares, expanding to $21$ Frobenius norms) whose leading rank-revealing Schur pivots are certified strictly positive via rational-interval bounds on $t$ (with identically zero terminal Schur complements) and whose orbit sum identically equals $\lVert(A+iB)^3\rVert_F^2 - c_3^* \RePart\tr(A^6)$ (\code{SexticJordanC3Star.lean}). Attainment at $A = \diag(1, 0)$, $B = t\,\sigma_x$ follows by direct $2 \times 2$ multiplication.
+  \item \emph{Octic $\frac{5}{64}$ (unsplit), octic $\frac{831}{10000}$ (Jordan-split), and decic $\frac{69}{10000}$ (unsplit):} Each bound is certified by an explicit family of symmetric integer Gram matrices ($8$ blocks / $17$ squares for unsplit octic; $5$ blocks / $52$ symmetry-reduced squares / $64$ norms for Jordan-split octic; $4$ blocks / $48$ squares for unsplit decic) proved positive definite by fraction-free integer Bareiss elimination, with exact zero polynomial residual on every cyclic word orbit (\code{OcticUnsplitNCSOS.lean}, \code{OcticJordanNCSOS.lean}, \code{DecicUnsplitNCSOS.lean}).
+  \item \emph{Unconstrained strict $n = 3 < n = 2$ octic separation:} For any nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$, simultaneous unitary Bloch-plane conjugation reduces to real $A' = \diag(a, b)$ ($a, b \ge 0$, $a^8 + b^8 > 0$) and real symmetric $B' = \bigl(\begin{smallmatrix} u & y \\ y & v \end{smallmatrix}\bigr)$ ($u, v, y \in \R$). Expanding $800000\bigl(\lVert(A'+iB')^4\rVert_F^2 - \frac{8771}{100000}(a^8 + b^8)\bigr)$ yields a homogeneous degree-$8$ polynomial in $(a, b, u, v, y)$ invariant under $(a, u) \leftrightarrow (b, v)$, $(u, v) \mapsto (-u, -v)$, and $y \mapsto -y$, which decomposes identically as $\sum_{k=0}^7 v_k^\top G_k v_k + ab\sum_{k=8}^{15} w_k^\top G_k w_k \ge 0$ across $16$ swap-symmetrized integer Gram matrices (max size $16 \times 16$), all certified strictly positive definite by integer Bareiss elimination (\code{Octic2x2UnconstrainedSOS.lean}). Since $a^8 + b^8 > 0$ and $\frac{8771}{100000} > \frac{877}{10000}$, every unconstrained $2 \times 2$ pair obeys $\lVert(A+iB)^4\rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$ (while the rank-$1$ slice $b = u = v = 0$ gives the upper bound $c_4^*(2) \le 0.0877426888\dots$). At $n = 3$, direct matrix multiplication on the rank-$1$ tridiagonal witness $A = E_{11}$, $B = \sqrt{416/1000}(E_{12}+E_{21}) + \sqrt{73/1000}(E_{23}+E_{32})$ gives $\lVert(A+iB)^4\rVert_F^2 / \RePart\tr(A^8) \approx 0.0831818973 < \frac{832}{10000}$.
+  \item \emph{Indefinite counterexamples:} Writing $U_r = A + iB$ with $A = \frac{1}{2}(U_r + U_r^*)$ and $B = \frac{1}{2i}(U_r - U_r^*)$ yields $(A+iB)^r = U_r^r = 0$, while direct matrix multiplication gives $\RePart\tr(A^6) = \frac{33}{32}$ for $U_3$ and $\RePart\tr(A^8) = \frac{1641}{64}$ for $U_4$. \qedhere
 \end{itemize}
 \end{proof}
 
@@ -497,8 +658,9 @@ Working in the canonicalized cyclic/reversal trace algebra on $(A, B)$ or $(A, P
 
 Every numbered theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:ncsos} is formally verified in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, and standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} only.
 To keep verification fast, transparent, and well within runner memory budgets, the $50$ specification theorems are organized into four disjoint parallel comparator shards (Table~\ref{tab:shards}), plus a five-minute raw-Mathlib showcase \code{lean/Headline.lean} whose five flagship corollaries use zero custom definitions.
+The exterior-power compound matrix and von Neumann trace support modules in Pillar~3 (\code{FormalMath/LinAlg/}) are ported under the Apache-2.0 license from \code{anthropics/formal-math}; all other operator-theoretic modules (McCarthy--Clarkson interpolation, Ky Fan dominance, Douglas factorization, Lie--Trotter product formula) and all NC-SOS/Bareiss engines (\code{BareissMatrixPSD.lean}, \code{Q4SchurEngine.lean}, \code{NCSOSWordAlgebra.lean}) are self-contained inside the repository.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Summary of the four sharded 5-kernel Lean~4 verification packages ($50$ comparator-checked theorems).}
 \label{tab:shards}
@@ -514,7 +676,7 @@ Pillar 3 & \code{comparator-majorization.json} & $12$ & Theorem~\ref{thm:majoriz
 Pillar 4 & \code{comparator-ncsos.json} & $17$ & Theorem~\ref{thm:ncsos} (zero \code{LibOp}/\code{LibF} imports) \\
 \bottomrule
 \end{tabular}
-\vspace{-0.6em}
+\vspace{-0.4em}
 \end{table}
 
 Each shard is checked in clean, unmodified upstream CI across \textbf{five independent Lean kernels in three languages}:
