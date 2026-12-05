@@ -11,9 +11,8 @@ import MatrixInequalities.Octic2x2UnconstrainedSOS
 /-!
 # Matrix Witnesses for Nilpotent Barrier, Shifted Quartic & NC-SOS
 
-Closes all matrix-level sharpness and separation witnesses for (Theorems 1.1–1.3) and
-(Theorems 1.1–2.4) directly on raw `Matrix (Fin r) (Fin r) ℂ` / `Matrix (Fin 2) (Fin 2) ℂ` /
-`Matrix (Fin 3) (Fin 3) ℂ`:
+Closes all matrix-level sharpness and separation witnesses for Theorem 4 directly on raw
+`Matrix (Fin r) (Fin r) ℂ` / `Matrix (Fin 2) (Fin 2) ℂ` / `Matrix (Fin 3) (Fin 3) ℂ`:
 
 1. **All-`r` Nilpotent Barrier Sharpness (`nilpotent_upper_ones_sharp_all_r`):**
    For EVERY `r ≥ 1`, the strictly upper-ones nilpotent block `U_r` (`U_r i j = if i < j then 1 else 0`)

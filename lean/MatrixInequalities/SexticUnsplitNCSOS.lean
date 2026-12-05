@@ -475,7 +475,7 @@ theorem sextic_ncsos_2x2_optimum_bounds :
   rw [div_lt_iff₀ (by linarith)]
   linarith
 
-/-- Indefinite counterexample proving `A ≥ 0` is load-bearing in Theorem 3:
+/-- Indefinite counterexample proving `A ≥ 0` is load-bearing in Theorem 4(iii):
 the `3 × 3` nilpotent upper-ones matrix `U₃` has `U₃³ = 0` (`‖U₃³‖_F² = 0`) while its
 indefinite real part `A = (U₃ + U₃ᴴ)/2` (eigenvalues `1, -1/2, -1/2`) has `Re tr(A⁶) = 33/32 > 0`. -/
 theorem sextic_indefinite_nilpotent_counterexample :

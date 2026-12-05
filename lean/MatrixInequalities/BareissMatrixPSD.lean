@@ -9,7 +9,7 @@ import MatrixInequalities.SexticUnsplitNCSOS
 /-!
 # Spectral Jordan Decomposition & Fraction-Free Integer Bareiss Matrix-Gram PSD Engine 
 
-Shared zero-`sorry`, zero-warning Lean 4 foundation for (`Matrix Analysis`, `matrix-inequalities`):
+Shared zero-`sorry`, zero-warning Lean 4 foundation for the matrix-inequality NC-SOS certificates:
 
 1. `hermitian_jordan_split`: Exact spectral Jordan decomposition `B = P - M` with `P, M ≥ 0`
    and `P * M = M * P = 0` for every finite-dimensional Hermitian matrix `B : Matrix n n ℂ`.

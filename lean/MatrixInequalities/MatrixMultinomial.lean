@@ -268,7 +268,7 @@ lemma m4Multinomial_eq_multinomial4QuarticSum (A B C D : Matrix n n ℂ) :
   unfold m4Multinomial multinomial4QuarticSum m4Tr4
   ring
 
-/-- **Theorem 1.1 :**
+/-- **Sharp Ordered Quartic 4-Term Matrix Multinomial Bound (`13/16`):**
 For EVERY finite `n` and EVERY four PSD matrices `A0, A1, A2, A3 : Matrix n n ℂ`:
 `(13 / 16) Re tr((A0 + A1 + A2 + A3)⁴) ≤ multinomial4QuarticSum A0 A1 A2 A3`. -/
 theorem multinomial4_13_16_bound_psd {n : Type u} [Fintype n] [DecidableEq n]
@@ -316,7 +316,7 @@ theorem multinomial4_planar_4gon_sharpness_psd :
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [A3, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_ofNat] <;> norm_num
   have hS2 : S = (2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-    ext i j; fin_cases i <;> fin_cases j <;> (simp [S, A0, A1, A2, A3]; norm_num)
+    ext i j; fin_cases i <;> fin_cases j <;> simp [S, A0, A1, A2, A3] <;> norm_num
   rw [hA0, hA1, hA2, hA3, m4Multinomial_eq_multinomial4QuarticSum] at hsh
   refine ⟨?_, ?_, ?_, ?_, hS2, hsh.1, hsh.2.1, hsh.2.2⟩
   · rw [← hA0]; simpa using Matrix.posSemidef_conjTranspose_mul_self A0ᴴ

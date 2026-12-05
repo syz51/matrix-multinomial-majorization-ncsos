@@ -132,7 +132,7 @@ private lemma y4_2_herm {A B : Matrix n n ℂ} (hA : Aᴴ = A) (hB : Bᴴ = B) :
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   norm_num; ring
 
-/-- **Theorem 2.1 :**
+/-- **Unsplit Octic NC-SOS Bound (`5/64`):**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(5/64) * Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²`. -/
 theorem octic_ncsos_5_64_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}

@@ -810,7 +810,7 @@ theorem noncommutative_trinomial_eight_ninths [DecidableEq n]
   rw [hS4] at hgram ⊢
   linarith
 
-/-- Sharpness of Theorem 2: the `2×2` qubit Mercedes-Benz POVM
+/-- Sharpness of Theorem 1(i): the `2×2` qubit Mercedes-Benz POVM
 `A_r = (1/3)(I₂ + u_r · σ)` achieves exact equality `trinomialQuarticSum = 16/9 = (8/9) * 2`. -/
 theorem mercedes_benz_povm_sharpness :
     let A0 : Matrix (Fin 2) (Fin 2) ℂ := (1 / 3 : ℂ) • !![1, 1; 1, 1]

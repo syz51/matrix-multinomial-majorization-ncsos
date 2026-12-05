@@ -31,12 +31,18 @@ private abbrev M5 := ℕ × ℕ × ℕ × ℕ × ℕ
 private def m5Add (x y : M5) : M5 :=
   (x.1 + y.1, x.2.1 + y.2.1, x.2.2.1 + y.2.2.1, x.2.2.2.1 + y.2.2.2.1, x.2.2.2.2 + y.2.2.2.2)
 
-private def m5Lt (x y : M5) : Bool :=
-  if x.1 != y.1 then x.1 < y.1
-  else if x.2.1 != y.2.1 then x.2.1 < y.2.1
-  else if x.2.2.1 != y.2.2.1 then x.2.2.1 < y.2.2.1
-  else if x.2.2.2.1 != y.2.2.2.1 then x.2.2.2.1 < y.2.2.2.1
-  else x.2.2.2.2 < y.2.2.2.2
+private def m5Code (e : M5) : ℕ :=
+  (((e.1 * 16 + e.2.1) * 16 + e.2.2.1) * 16 + e.2.2.2.1) * 16 + e.2.2.2.2
+
+private def m5Eq (x y : M5) : Bool :=
+  x.1 == y.1 && x.2.1 == y.2.1 && x.2.2.1 == y.2.2.1 && x.2.2.2.1 == y.2.2.2.1 && x.2.2.2.2 == y.2.2.2.2
+
+private lemma m5Eq_iff (x y : M5) : m5Eq x y = true ↔ x = y := by
+  rcases x with ⟨a1, b1, u1, v1, r1⟩
+  rcases y with ⟨a2, b2, u2, v2, r2⟩
+  simp [m5Eq, and_assoc]
+
+private abbrev Term := ℕ × ℤ × M5
 
 private def m5Eval (a b u v r : ℝ) (e : M5) : ℝ :=
   a ^ e.1 * b ^ e.2.1 * u ^ e.2.2.1 * v ^ e.2.2.2.1 * r ^ e.2.2.2.2
@@ -49,6 +55,18 @@ private def lin5Eval (a b u v r : ℝ) : List (ℤ × M5) → ℝ
   | [] => 0
   | (c, e) :: rest => (c : ℝ) * m5Eval a b u v r e + lin5Eval a b u v r rest
 
+private def termEval (a b u v r : ℝ) : List Term → ℝ
+  | [] => 0
+  | (_, c, e) :: rest => (c : ℝ) * m5Eval a b u v r e + termEval a b u v r rest
+
+private lemma termEval_eq_lin5Eval_map (a b u v r : ℝ) (ts : List Term) :
+    termEval a b u v r ts = lin5Eval a b u v r (ts.map fun (_, c, e) => (c, e)) := by
+  induction ts with
+  | nil => simp [termEval, lin5Eval]
+  | cons hd tl ih =>
+    rcases hd with ⟨k, c, e⟩
+    simp only [termEval, List.map_cons, lin5Eval, ih]
+
 private lemma lin5Eval_append (a b u v r : ℝ) (l₁ l₂ : List (ℤ × M5)) :
     lin5Eval a b u v r (l₁ ++ l₂) = lin5Eval a b u v r l₁ + lin5Eval a b u v r l₂ := by
   induction l₁ with
@@ -57,58 +75,137 @@ private lemma lin5Eval_append (a b u v r : ℝ) (l₁ l₂ : List (ℤ × M5)) :
     rcases hd with ⟨c, e⟩
     simp only [List.cons_append, lin5Eval, ih]; ring
 
-private def polyInsert (c : ℤ) (e : M5) : List (ℤ × M5) → List (ℤ × M5)
-  | [] => if c = 0 then [] else [(c, e)]
-  | (c', e') :: rest =>
-    if e = e' then
-      let s := c + c'
-      if s = 0 then rest else (s, e') :: rest
-    else if m5Lt e e' then
-      if c = 0 then (c', e') :: rest else (c, e) :: (c', e') :: rest
+private def polyInsert (k : ℕ) (c : ℤ) (e : M5) : List Term → List Term
+  | [] => if c == 0 then [] else [(k, c, e)]
+  | (k', c', e') :: rest =>
+    if k == k' then
+      if m5Eq e e' then
+        let s := c + c'
+        if s == 0 then rest else (k', s, e') :: rest
+      else (k, c, e) :: (k', c', e') :: rest
+    else if k < k' then
+      if c == 0 then (k', c', e') :: rest else (k, c, e) :: (k', c', e') :: rest
     else
-      (c', e') :: polyInsert c e rest
+      (k', c', e') :: polyInsert k c e rest
 
-private lemma lin5Eval_polyInsert (a b u v r : ℝ) (c : ℤ) (e : M5) (acc : List (ℤ × M5)) :
-    lin5Eval a b u v r (polyInsert c e acc) =
-      (c : ℝ) * m5Eval a b u v r e + lin5Eval a b u v r acc := by
+private lemma termEval_polyInsert (a b u v r : ℝ) (k : ℕ) (c : ℤ) (e : M5) (acc : List Term) :
+    termEval a b u v r (polyInsert k c e acc) =
+      (c : ℝ) * m5Eval a b u v r e + termEval a b u v r acc := by
   induction acc with
   | nil =>
     simp only [polyInsert]
-    split_ifs with h
-    · subst h; simp [lin5Eval]
-    · simp [lin5Eval]
+    by_cases h : (c == 0) = true
+    · rw [ite_eq_left h]; rw [beq_iff_eq] at h; subst h; simp [termEval]
+    · rw [ite_eq_right h]; simp [termEval]
   | cons hd tl ih =>
-    rcases hd with ⟨c', e'⟩
+    rcases hd with ⟨k', c', e'⟩
     simp only [polyInsert]
-    split_ifs with he hs hlt hc
-    · subst he
-      have hcast : (c : ℝ) + (c' : ℝ) = 0 := by exact_mod_cast hs
-      simp only [lin5Eval]
-      linear_combination hcast * m5Eval a b u v r e
-    · subst he
-      simp only [lin5Eval, Int.cast_add]; ring
-    · subst hc; simp [lin5Eval]
-    · simp [lin5Eval]
-    · simp only [lin5Eval, ih]; ring
+    by_cases hk : (k == k') = true
+    · rw [ite_eq_left hk]
+      by_cases he : m5Eq e e' = true
+      · rw [ite_eq_left he]
+        rw [m5Eq_iff] at he; subst he
+        by_cases hs : (c + c' == 0) = true
+        · rw [ite_eq_left hs]
+          rw [beq_iff_eq] at hs
+          have hcast : (c : ℝ) + (c' : ℝ) = 0 := by exact_mod_cast hs
+          simp only [termEval]
+          linear_combination -hcast * m5Eval a b u v r e
+        · rw [ite_eq_right hs]
+          simp only [termEval, Int.cast_add]; ring
+      · rw [ite_eq_right he]; simp only [termEval]
+    · rw [ite_eq_right hk]
+      by_cases hlt : k < k'
+      · rw [ite_eq_left hlt]
+        by_cases hc : (c == 0) = true
+        · rw [ite_eq_left hc]; rw [beq_iff_eq] at hc; subst hc; simp [termEval]
+        · rw [ite_eq_right hc]; simp only [termEval]
+      · rw [ite_eq_right hlt]; simp only [termEval, ih]; ring
 
-private def polyNormAcc (acc : List (ℤ × M5)) : List (ℤ × M5) → List (ℤ × M5)
+private def polyNormAcc (acc : List Term) : List (ℤ × M5) → List Term
   | [] => acc
-  | (c, e) :: rest => polyNormAcc (polyInsert c e acc) rest
+  | (c, e) :: rest => polyNormAcc (polyInsert (m5Code e) c e acc) rest
 
-private lemma lin5Eval_polyNormAcc (a b u v r : ℝ) (acc l : List (ℤ × M5)) :
-    lin5Eval a b u v r (polyNormAcc acc l) =
-      lin5Eval a b u v r acc + lin5Eval a b u v r l := by
+private lemma termEval_polyNormAcc (a b u v r : ℝ) (acc : List Term) (l : List (ℤ × M5)) :
+    termEval a b u v r (polyNormAcc acc l) =
+      termEval a b u v r acc + lin5Eval a b u v r l := by
   induction l generalizing acc with
   | nil => simp [polyNormAcc, lin5Eval]
   | cons hd tl ih =>
     rcases hd with ⟨c, e⟩
-    simp only [polyNormAcc, lin5Eval, ih, lin5Eval_polyInsert]; ring
+    simp only [polyNormAcc, lin5Eval, ih, termEval_polyInsert]; ring
 
-private def polyNorm (l : List (ℤ × M5)) : List (ℤ × M5) := polyNormAcc [] l
+private def polyNorm (l : List (ℤ × M5)) : List Term := polyNormAcc [] l
 
-private lemma lin5Eval_polyNorm (a b u v r : ℝ) (l : List (ℤ × M5)) :
-    lin5Eval a b u v r (polyNorm l) = lin5Eval a b u v r l := by
-  simp [polyNorm, lin5Eval_polyNormAcc, lin5Eval]
+private lemma termEval_polyNorm (a b u v r : ℝ) (l : List (ℤ × M5)) :
+    termEval a b u v r (polyNorm l) = lin5Eval a b u v r l := by
+  simp [polyNorm, termEval_polyNormAcc, termEval]
+
+private def polyMergeCons (mergeT1 : List Term → List Term)
+    (k₁ : ℕ) (c₁ : ℤ) (e₁ : M5) : List Term → List Term
+  | [] => (k₁, c₁, e₁) :: mergeT1 []
+  | (k₂, c₂, e₂) :: t₂ =>
+    if k₁ == k₂ then
+      if m5Eq e₁ e₂ then
+        let s := c₁ + c₂
+        if s == 0 then mergeT1 t₂ else (k₁, s, e₁) :: mergeT1 t₂
+      else (k₁, c₁, e₁) :: mergeT1 ((k₂, c₂, e₂) :: t₂)
+    else if k₁ < k₂ then
+      (k₁, c₁, e₁) :: mergeT1 ((k₂, c₂, e₂) :: t₂)
+    else
+      (k₂, c₂, e₂) :: polyMergeCons mergeT1 k₁ c₁ e₁ t₂
+
+private lemma termEval_polyMergeCons (a b u v r t1Val : ℝ)
+    (mergeT1 : List Term → List Term)
+    (hmerge : ∀ l₂, termEval a b u v r (mergeT1 l₂) = t1Val + termEval a b u v r l₂)
+    (k₁ : ℕ) (c₁ : ℤ) (e₁ : M5) (l₂ : List Term) :
+    termEval a b u v r (polyMergeCons mergeT1 k₁ c₁ e₁ l₂) =
+      (c₁ : ℝ) * m5Eval a b u v r e₁ + t1Val + termEval a b u v r l₂ := by
+  induction l₂ with
+  | nil =>
+    simp only [polyMergeCons, termEval, hmerge]; ring
+  | cons hd tl ih =>
+    rcases hd with ⟨k₂, c₂, e₂⟩
+    simp only [polyMergeCons]
+    by_cases hk : (k₁ == k₂) = true
+    · rw [ite_eq_left hk]
+      by_cases he : m5Eq e₁ e₂ = true
+      · rw [ite_eq_left he]
+        rw [m5Eq_iff] at he; subst he
+        by_cases hs : (c₁ + c₂ == 0) = true
+        · rw [ite_eq_left hs]
+          rw [beq_iff_eq] at hs
+          have hcast : (c₁ : ℝ) + (c₂ : ℝ) = 0 := by exact_mod_cast hs
+          rw [hmerge]
+          simp only [termEval]
+          linear_combination -hcast * m5Eval a b u v r e₁
+        · rw [ite_eq_right hs]
+          simp only [termEval, Int.cast_add, hmerge]; ring
+      · rw [ite_eq_right he]; simp only [termEval, hmerge]; ring
+    · rw [ite_eq_right hk]
+      by_cases hlt : k₁ < k₂
+      · rw [ite_eq_left hlt]; simp only [termEval, hmerge]; ring
+      · rw [ite_eq_right hlt]; simp only [termEval, ih]; ring
+
+private def polyMerge : List Term → List Term → List Term
+  | [], l₂ => l₂
+  | (k₁, c₁, e₁) :: t₁, l₂ => polyMergeCons (polyMerge t₁) k₁ c₁ e₁ l₂
+
+private lemma termEval_polyMerge (a b u v r : ℝ) (l₁ l₂ : List Term) :
+    termEval a b u v r (polyMerge l₁ l₂) =
+      termEval a b u v r l₁ + termEval a b u v r l₂ := by
+  induction l₁ generalizing l₂ with
+  | nil => simp [polyMerge, termEval]
+  | cons hd tl ih =>
+    rcases hd with ⟨k₁, c₁, e₁⟩
+    simp only [polyMerge, termEval]
+    rw [termEval_polyMergeCons a b u v r (termEval a b u v r tl) (polyMerge tl) ih k₁ c₁ e₁ l₂]
+    ring
+
+private def dotRow : List ℤ → List ℝ → ℝ
+  | [], _ => 0
+  | _, [] => 0
+  | c :: cs, x :: xs => (c : ℝ) * x + dotRow cs xs
 
 private def scalar1 (x : ℝ) : Matrix (Fin 1) (Fin 1) ℂ :=
   Matrix.of fun _ _ => (x : ℂ)
@@ -117,42 +214,62 @@ private lemma reTrMul_scalar1 (x y : ℝ) : reTrMul (scalar1 x) (scalar1 y) = x 
   simp [reTrMul, scalar1, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply]
 
 private lemma matLinCombInt_scalar1 (row : List ℤ) (xs : List ℝ) :
-    matLinCombInt row (xs.map scalar1) =
-      scalar1 ((List.zipWith (fun c x => (c : ℝ) * x) row xs).sum) := by
+    matLinCombInt row (xs.map scalar1) = scalar1 (dotRow row xs) := by
   induction row generalizing xs with
   | nil =>
-    ext i j; simp [matLinCombInt, scalar1]
+    ext i j; simp [matLinCombInt, dotRow, scalar1]
   | cons c cs ih =>
     cases xs with
     | nil =>
-      ext i j; simp [matLinCombInt, scalar1]
+      ext i j; simp [matLinCombInt, dotRow, scalar1]
     | cons x xs =>
-      simp only [List.map_cons, matLinCombInt, List.zipWith_cons_cons, List.sum_cons, ih]
+      simp only [List.map_cons, matLinCombInt, dotRow, ih]
       ext i j
       simp [scalar1, smul_eq_mul]
 
-private def rowTerms (sh : M5) (ti : List (ℤ × M5)) :
-    List ℤ → List (List (ℤ × M5)) → List (ℤ × M5)
+private def linCombBasis : List ℤ → List (List (ℤ × M5)) → List (ℤ × M5)
   | [], _ => []
   | _, [] => []
   | c :: cs, tj :: tjs =>
-    (if c = 0 then [] else
-      ti.flatMap fun (c1, e1) => tj.map fun (c2, e2) => (c * c1 * c2, m5Add sh (m5Add e1 e2))) ++
-      rowTerms sh ti cs tjs
+    (if c == 0 then [] else tj.map fun (c2, e2) => (c * c2, e2)) ++ linCombBasis cs tjs
 
-private lemma lin5Eval_mul_terms (a b u v r : ℝ) (sh : M5) (c : ℤ)
-    (ti tj : List (ℤ × M5)) :
-    lin5Eval a b u v r
-      (ti.flatMap fun (c1, e1) => tj.map fun (c2, e2) => (c * c1 * c2, m5Add sh (m5Add e1 e2))) =
-      (c : ℝ) * m5Eval a b u v r sh * lin5Eval a b u v r ti * lin5Eval a b u v r tj := by
+private lemma lin5Eval_linCombBasis (a b u v r : ℝ) (row : List ℤ) (ts : List (List (ℤ × M5))) :
+    lin5Eval a b u v r (linCombBasis row ts) = dotRow row (ts.map (lin5Eval a b u v r)) := by
+  induction row generalizing ts with
+  | nil => simp [linCombBasis, dotRow, lin5Eval]
+  | cons c cs ih =>
+    cases ts with
+    | nil => simp [linCombBasis, dotRow, lin5Eval]
+    | cons tj tjs =>
+      simp only [linCombBasis, lin5Eval_append, ih, List.map_cons, dotRow]
+      split_ifs with hc
+      · rw [beq_iff_eq] at hc; subst hc; simp [lin5Eval]
+      · have hscale : ∀ l : List (ℤ × M5),
+            lin5Eval a b u v r (l.map fun (c2, e2) => (c * c2, e2)) =
+              (c : ℝ) * lin5Eval a b u v r l := by
+          intro l
+          induction l with
+          | nil => simp [lin5Eval]
+          | cons q qs ihq =>
+            rcases q with ⟨c2, e2⟩
+            simp only [List.map_cons, lin5Eval, ihq, Int.cast_mul]; ring
+        rw [hscale]
+
+private def mulShift (sh : M5) (ti v : List (ℤ × M5)) : List (ℤ × M5) :=
+  ti.flatMap fun (c1, e1) => v.map fun (c2, e2) => (c1 * c2, m5Add sh (m5Add e1 e2))
+
+private lemma lin5Eval_mulShift (a b u v r : ℝ) (sh : M5) (ti vs : List (ℤ × M5)) :
+    lin5Eval a b u v r (mulShift sh ti vs) =
+      m5Eval a b u v r sh * lin5Eval a b u v r ti * lin5Eval a b u v r vs := by
   induction ti with
-  | nil => simp [lin5Eval]
+  | nil => simp [mulShift, lin5Eval]
   | cons p ps ih =>
     rcases p with ⟨c1, e1⟩
-    simp only [List.flatMap_cons, lin5Eval_append, ih, lin5Eval]
+    simp only [mulShift, List.flatMap_cons, lin5Eval_append, lin5Eval] at ih ⊢
+    rw [ih]
     have hinner : ∀ l : List (ℤ × M5),
-        lin5Eval a b u v r (l.map fun (c2, e2) => (c * c1 * c2, m5Add sh (m5Add e1 e2))) =
-          (c : ℝ) * m5Eval a b u v r sh * ((c1 : ℝ) * m5Eval a b u v r e1) * lin5Eval a b u v r l := by
+        lin5Eval a b u v r (l.map fun (c2, e2) => (c1 * c2, m5Add sh (m5Add e1 e2))) =
+          m5Eval a b u v r sh * ((c1 : ℝ) * m5Eval a b u v r e1) * lin5Eval a b u v r l := by
       intro l
       induction l with
       | nil => simp [lin5Eval]
@@ -161,66 +278,41 @@ private lemma lin5Eval_mul_terms (a b u v r : ℝ) (sh : M5) (c : ℤ)
         simp only [List.map_cons, lin5Eval, ihq, m5Eval_add, Int.cast_mul]; ring
     rw [hinner]; ring
 
-private lemma lin5Eval_rowTerms (a b u v r : ℝ) (sh : M5) (ti : List (ℤ × M5))
-    (row : List ℤ) (ts : List (List (ℤ × M5))) :
-    lin5Eval a b u v r (rowTerms sh ti row ts) =
-      m5Eval a b u v r sh * lin5Eval a b u v r ti *
-        (List.zipWith (fun c t => (c : ℝ) * lin5Eval a b u v r t) row ts).sum := by
-  induction row generalizing ts with
-  | nil => simp [rowTerms, lin5Eval]
-  | cons c cs ih =>
-    cases ts with
-    | nil => simp [rowTerms, lin5Eval]
-    | cons tj tjs =>
-      simp only [rowTerms, lin5Eval_append, ih, List.zipWith_cons_cons, List.sum_cons]
-      split_ifs with hc
-      · subst hc; simp [lin5Eval]; ring
-      · rw [lin5Eval_mul_terms]; ring
-
-private def gramTermsAux (sh : M5) (allTs : List (List (ℤ × M5))) :
-    List (List ℤ) → List (List (ℤ × M5)) → List (ℤ × M5)
+private def gramPolyAux (sh : M5) (allTs : List (List (ℤ × M5))) :
+    List (List ℤ) → List (List (ℤ × M5)) → List Term
   | [], _ => []
   | _, [] => []
   | row :: rows, ti :: tis =>
-    rowTerms sh ti row allTs ++ gramTermsAux sh allTs rows tis
+    polyMerge (polyNorm (mulShift sh ti (linCombBasis row allTs))) (gramPolyAux sh allTs rows tis)
 
-private lemma lin5Eval_gramTermsAux (a b u v r : ℝ) (sh : M5)
+private lemma termEval_gramPolyAux (a b u v r : ℝ) (sh : M5)
     (allTs : List (List (ℤ × M5))) (rows : List (List ℤ)) (tis : List (List (ℤ × M5))) :
-    lin5Eval a b u v r (gramTermsAux sh allTs rows tis) =
+    termEval a b u v r (gramPolyAux sh allTs rows tis) =
       m5Eval a b u v r sh *
         gramFormAux (allTs.map fun t => scalar1 (lin5Eval a b u v r t)) rows
           (tis.map fun t => scalar1 (lin5Eval a b u v r t)) := by
   induction rows generalizing tis with
-  | nil => simp [gramTermsAux, gramFormAux, lin5Eval]
+  | nil => simp [gramPolyAux, gramFormAux, termEval]
   | cons row rows ih =>
     cases tis with
-    | nil => simp [gramTermsAux, gramFormAux, lin5Eval]
+    | nil => simp [gramPolyAux, gramFormAux, termEval]
     | cons ti tis =>
-      simp only [gramTermsAux, lin5Eval_append, ih, List.map_cons, gramFormAux,
-        lin5Eval_rowTerms]
+      simp only [gramPolyAux, termEval_polyMerge, termEval_polyNorm, ih, List.map_cons,
+        gramFormAux, lin5Eval_mulShift, lin5Eval_linCombBasis]
       have hmap : (allTs.map fun t => scalar1 (lin5Eval a b u v r t)) =
           (allTs.map (lin5Eval a b u v r)).map scalar1 := by
         rw [List.map_map]; rfl
-      rw [hmap, matLinCombInt_scalar1, reTrMul_scalar1]
-      have hzip : List.zipWith (fun c x => (c : ℝ) * x) row (allTs.map (lin5Eval a b u v r)) =
-          List.zipWith (fun c t => (c : ℝ) * lin5Eval a b u v r t) row allTs := by
-        induction row generalizing allTs with
-        | nil => simp
-        | cons c cs ihr =>
-          cases allTs with
-          | nil => simp
-          | cons t ts' => simp [ihr]
-      rw [hzip]; ring
+      rw [hmap, matLinCombInt_scalar1, reTrMul_scalar1]; ring
 
-private def gramTerms (sh : M5) (X : List (List ℤ)) (ts : List (List (ℤ × M5))) :
-    List (ℤ × M5) :=
-  gramTermsAux sh ts X ts
+private def gramPoly (sh : M5) (X : List (List ℤ)) (ts : List (List (ℤ × M5))) :
+    List Term :=
+  gramPolyAux sh ts X ts
 
-private lemma lin5Eval_gramTerms (a b u v r : ℝ) (sh : M5)
+private lemma termEval_gramPoly (a b u v r : ℝ) (sh : M5)
     (X : List (List ℤ)) (ts : List (List (ℤ × M5))) :
-    lin5Eval a b u v r (gramTerms sh X ts) =
+    termEval a b u v r (gramPoly sh X ts) =
       m5Eval a b u v r sh * gramForm X (ts.map fun t => scalar1 (lin5Eval a b u v r t)) :=
-  lin5Eval_gramTermsAux a b u v r sh ts X ts
+  termEval_gramPolyAux a b u v r sh ts X ts
 
 private def basis0 : List (List (ℤ × M5)) := [
   [(1, (0, 0, 0, 0, 4))],
@@ -531,23 +623,22 @@ private def gram15 : List (List ℤ) := [
 private def shPure : M5 := (0, 0, 0, 0, 0)
 private def shAB : M5 := (1, 1, 0, 0, 0)
 
-private def sosAllTerms : List (ℤ × M5) :=
-  gramTerms shPure gram0 basis0 ++
-  gramTerms shPure gram1 basis1 ++
-  gramTerms shPure gram2 basis2 ++
-  gramTerms shPure gram3 basis3 ++
-  gramTerms shPure gram4 basis4 ++
-  gramTerms shPure gram5 basis5 ++
-  gramTerms shPure gram6 basis6 ++
-  gramTerms shPure gram7 basis7 ++
-  gramTerms shAB gram8 basis8 ++
-  gramTerms shAB gram9 basis9 ++
-  gramTerms shAB gram10 basis10 ++
-  gramTerms shAB gram11 basis11 ++
-  gramTerms shAB gram12 basis12 ++
-  gramTerms shAB gram13 basis13 ++
-  gramTerms shAB gram14 basis14 ++
-  gramTerms shAB gram15 basis15
+private def sosPoly : List Term :=
+  polyMerge
+    (polyMerge
+      (polyMerge (gramPoly shPure gram0 basis0) (gramPoly shPure gram1 basis1))
+      (polyMerge (gramPoly shPure gram2 basis2) (gramPoly shPure gram3 basis3)))
+    (polyMerge
+      (polyMerge
+        (polyMerge (gramPoly shPure gram4 basis4) (gramPoly shPure gram5 basis5))
+        (polyMerge (gramPoly shPure gram6 basis6) (gramPoly shPure gram7 basis7)))
+      (polyMerge
+        (polyMerge
+          (polyMerge (gramPoly shAB gram8 basis8) (gramPoly shAB gram9 basis9))
+          (polyMerge (gramPoly shAB gram10 basis10) (gramPoly shAB gram11 basis11)))
+        (polyMerge
+          (polyMerge (gramPoly shAB gram12 basis12) (gramPoly shAB gram13 basis13))
+          (polyMerge (gramPoly shAB gram14 basis14) (gramPoly shAB gram15 basis15)))))
 
 private def targetTerms : List (ℤ × M5) := [
   (1600000, (0, 0, 0, 0, 8)),
@@ -633,12 +724,12 @@ private lemma gram13_pd : bareissPosDef 1 6 gram13 = true := by decide
 private lemma gram14_pd : bareissPosDef 1 2 gram14 = true := by decide
 private lemma gram15_pd : bareissPosDef 1 2 gram15 = true := by decide
 
-private lemma sos_poly_eq : polyNorm sosAllTerms = polyNorm targetTerms := by decide
+private lemma sos_poly_eq : (sosPoly.map fun (_, c, e) => (c, e)) = targetTerms := by decide
 
 private lemma unconstrained_2x2_poly_nonneg {a b u v r : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     0 ≤ lin5Eval a b u v r targetTerms := by
-  have heq : lin5Eval a b u v r sosAllTerms = lin5Eval a b u v r targetTerms := by
-    rw [← lin5Eval_polyNorm, sos_poly_eq, lin5Eval_polyNorm]
+  have heq : termEval a b u v r sosPoly = lin5Eval a b u v r targetTerms := by
+    rw [termEval_eq_lin5Eval_map, sos_poly_eq]
   rw [← heq]
   have hshPure : m5Eval a b u v r shPure = 1 := by simp [m5Eval, shPure]
   have hshAB : m5Eval a b u v r shAB = a * b := by simp [m5Eval, shAB]
@@ -647,8 +738,8 @@ private lemma unconstrained_2x2_poly_nonneg {a b u v r : ℝ} (ha : 0 ≤ a) (hb
       bareissPosDef 1 k X = true →
       0 ≤ gramForm X (ts.map fun t => scalar1 (lin5Eval a b u v r t)) := fun k X ts hpd =>
     bareissPosDef_gram_nonneg k 1 X _ (by norm_num) hpd
-  dsimp only [sosAllTerms]
-  simp only [lin5Eval_append, lin5Eval_gramTerms, hshPure, hshAB, one_mul]
+  dsimp only [sosPoly]
+  simp only [termEval_polyMerge, termEval_gramPoly, hshPure, hshAB, one_mul]
 
   have h0 : 0 ≤ gramForm gram0 (basis0.map fun t => scalar1 (lin5Eval a b u v r t)) := hnn 16 gram0 basis0 gram0_pd
   have h1 : 0 ≤ gramForm gram1 (basis1.map fun t => scalar1 (lin5Eval a b u v r t)) := hnn 10 gram1 basis1 gram1_pd
@@ -692,7 +783,7 @@ theorem octic_2x2_diag_unconstrained_bound {a b u v r : ℝ} (ha : 0 ≤ a) (hb 
   have hV4 : (V * V) * (V * V) = !![y00, y01; y01, y11] := by
     rw [hV2]
     ext i j; fin_cases i <;> fin_cases j <;>
-      (simp [y00, y01, y11, Matrix.mul_apply, Fin.sum_univ_two]; ring)
+      simp [y00, y01, y11, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
   have hfrob : frobSq ((V * V) * (V * V)) =
       (y00.re ^ 2 + y00.im ^ 2) + 2 * (y01.re ^ 2 + y01.im ^ 2) + (y11.re ^ 2 + y11.im ^ 2) := by
     rw [hV4]

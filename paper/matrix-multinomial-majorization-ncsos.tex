@@ -172,7 +172,7 @@ Next we turn to exponential and binomial majorization for pairs of Hermitian mat
     \RePart\tr\!\left(E_1(R_5(A,B) - H^5)\right) = -\frac{145562}{15625} < 0, \qquad
     \RePart\tr\!\left(E_1(R_6(A,B) - H^6)\right) = -\frac{649928561}{1250000} < 0.
   \]
-  Consequently, neither $R_5(A, B) - H^5$ nor $R_6(A, B) - H^6$ admits a decomposition of the form $\sum_{j=1}^m c_j [X, [X, f_j(H)]] + \sum_{q=1}^\ell W_q^* W_q$ with $c_j \ge 0$ and monotone $f_j : \R \to \R$ (Zhang~\cite[eq.~(5.1)]{Zhang2026}).
+  Consequently, neither $R_5(A, B) - H^5$ nor $R_6(A, B) - H^6$ admits a decomposition of the form $\sum_{j=1}^m c_j [X, [X, f_j(H)]] + \sum_{q=1}^\ell W_q^* W_q$ with $c_j \ge 0$ and monotone nondecreasing $f_j : \R \to \R$ (Zhang~\cite[eq.~(5.1)]{Zhang2026}).
 \end{enumerate}
 \end{theorem}
 
@@ -271,8 +271,13 @@ Let $S \in \PSD{n}$ and $H \in \Herm{n}$ satisfy $S \pm H \succeq 0$, and set $X
 \end{lemma}
 
 \begin{proof}
-Set $P_\perp := I - E_+$, $S_{\mathrm{sub}} := P_\perp S P_\perp \in \PSD{n}$, and $H_{\mathrm{sub}} := P_\perp H P_\perp \in \Herm{n}$.
-Expanding $E_+ S^2 E_+ = E_+ S E_+ S E_+ + E_+ S P_\perp S E_+$ and $E_+ H^2 E_+ = E_+ H E_+ H E_+ + E_+ H P_\perp H E_+$ alongside the $2 \times 2$ block forms of $S \pm H \succeq 0$ cancels the off-diagonal cross terms identically (\code{block\_trace\_cancel\_step2} in \code{LibF/DouglasFactorization.lean}, applied in \code{LibF/HermitianSandwich.lean}), yielding
+Set $P_\perp := I - E_+$, $Q := P_\perp - E_-$, $S_{\mathrm{sub}} := P_\perp S P_\perp \in \PSD{n}$, and $H_{\mathrm{sub}} := P_\perp H P_\perp \in \Herm{n}$.
+Because $I = E_+ + E_- + Q$ is an orthogonal partition of the identity (with $E_+ + E_- + Q = I$ and pairwise orthogonal projections), for \emph{any} Hermitian matrix $A \in \Herm{n}$ the off-diagonal cross-block $\lVert E_+ A E_- \rVert_F^2$ cancels identically between $\tr(E_+ A^2) = \lVert E_+ A E_+ \rVert_F^2 + \lVert E_+ A E_- \rVert_F^2 + \lVert E_+ A Q \rVert_F^2$ and $\tr(E_- A^2) = \lVert E_- A E_+ \rVert_F^2 + \tr(E_- (P_\perp A P_\perp)^2)$, yielding the exact algebraic identity (\code{block\_trace\_cancel\_step2} in \code{LibF/DouglasFactorization.lean})
+\[
+  \tr(E_+ A^2) - \tr(E_- A^2)
+  \;=\; \lVert E_+ A E_+ \rVert_F^2 + \lVert E_+ A Q \rVert_F^2 - \tr\!\left(E_- (P_\perp A P_\perp)^2\right).
+\]
+Applying this identity to $A = S$ (noting $\lVert E_+ S E_+ \rVert_F^2 + \lVert E_+ S Q \rVert_F^2 \le \tr(E_+ S^2)$) and to $A = H$ (dropping $-2(\lVert E_+ H E_+ \rVert_F^2 + \lVert E_+ H Q \rVert_F^2) \le 0$) gives
 \[
   \tr(E_+ X) - \tr(E_- X) \;\le\; \tr(E_+ S^2) + \tr\!\left(E_-(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2)\right).
 \]
@@ -281,11 +286,12 @@ Applying the spectral mirror bound $\lambda_j(2 H_{\mathrm{sub}}^2 - S_{\mathrm{
 \[
   \tr\!\left(E_-(2 H_{\mathrm{sub}}^2 - S_{\mathrm{sub}}^2)\right)
   \;\le\; \sum_{j=1}^{\operatorname{rank}(E_-)} \lambda_j(S_{\mathrm{sub}}^2)
-  \;=\; \tr(P_E S_{\mathrm{sub}}^2)
+  \;=\; \tr(P_E S_{\mathrm{sub}}^2),
 \]
-for a rank-$\operatorname{rank}(E_-)$ spectral projection $P_E$ of $S_{\mathrm{sub}}^2$ satisfying $P_E \preceq P_\perp$ (hence $E_+ P_E = 0$).
+where $P_E$ is the spectral projection of $S_{\mathrm{sub}}^2$ onto the strictly positive eigenvalues among its top $\operatorname{rank}(E_-)$ eigenvalues.
+Since every eigenvector of $S_{\mathrm{sub}}^2$ with strictly positive eigenvalue lies in $\operatorname{ran}(S_{\mathrm{sub}}) \subseteq \operatorname{ran}(P_\perp)$, we have $P_E \preceq P_\perp$ (hence $E_+ P_E = 0$) and $\operatorname{rank}(P_E) \le \operatorname{rank}(E_-)$ (even if $\operatorname{rank}(S_{\mathrm{sub}}^2) < \operatorname{rank}(E_-)$).
 Finally, compression dominance $P_\perp \preceq I$ gives $\tr(P_E S_{\mathrm{sub}}^2) = \tr(P_E S P_\perp S P_E) \le \tr(P_E S^2 P_E) = \tr(P_E S^2)$.
-Because $E_+ + P_E$ is an orthogonal projection of rank $\operatorname{rank}(E_+) + \operatorname{rank}(E_-) = \operatorname{rank}(E)$, Ky Fan's variational principle concludes
+Because $E_+ + P_E$ is an orthogonal projection of rank $\operatorname{rank}(E_+) + \operatorname{rank}(P_E) \le \operatorname{rank}(E)$, Ky Fan's variational principle concludes
 \[
   \tr(E_+ X) - \tr(E_- X) \;\le\; \tr\!\left((E_+ + P_E) S^2\right) \;\le\; \lVert S^2 \rVert_{(\operatorname{rank}(E))}. \qedhere
 \]
@@ -302,15 +308,21 @@ Because $E_+ + P_E$ is an orthogonal projection of rank $\operatorname{rank}(E_+
 Because $I - T T^* \succeq 0$, a block congruence by $\diag(R, R)$ gives $\widetilde{S} \pm \widetilde{H} \succeq 0$.
 Furthermore, $\widetilde{S}^2 - 2\widetilde{H}^2 = \diag(S^2 - 2P,\, S^2 - 2Q)$.
 Applying Part~(i) to $(\widetilde{S}, \widetilde{H})$ yields, for every $1 \le p < \infty$,
-\[
+\begin{equation}\label{eq:schatten-block-p}
   \lVert S^2 - 2P \rVert_{S_p}^p + \lVert S^2 - 2Q \rVert_{S_p}^p \;=\; \lVert \widetilde{S}^2 - 2\widetilde{H}^2 \rVert_{S_p}^p \;\le\; \lVert \widetilde{S}^2 \rVert_{S_p}^p \;=\; 2\,\lVert S^2 \rVert_{S_p}^p.
-\]
+\end{equation}
 Setting $X := S^2 - 2P$ and $Y := S^2 - 2Q$, observe that $\frac{X+Y}{2} = S^2 - P - Q$ and $\frac{Y-X}{2} = P - Q$.
 Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967} (formalized end-to-end via complex Riesz--Thorin interpolation and noncommutative Hölder in \code{LibOp} and \code{LibF/McCarthyClarkson.lean}):
 \begin{itemize}
   \item For $2 \le p < \infty$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^p + \lVert \frac{X-Y}{2} \rVert_{S_p}^p \le \frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p) \le \lVert S^2 \rVert_{S_p}^p$.
   \item For $1 < p \le 2$ with $p^{-1} + q^{-1} = 1$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^q + \lVert \frac{X-Y}{2} \rVert_{S_p}^q \le (\frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p))^{q/p} \le \lVert S^2 \rVert_{S_p}^q$.
-  \item For $p \in \{1, \infty\}$: the triangle inequality immediately gives $\max(\lVert \frac{X+Y}{2} \rVert_{S_p}, \lVert \frac{X-Y}{2} \rVert_{S_p}) \le \frac{1}{2}(\lVert X \rVert_{S_p} + \lVert Y \rVert_{S_p}) \le \lVert S^2 \rVert_{S_p}$.
+  \item For $p = 1$: the triangle inequality and~\eqref{eq:schatten-block-p} at $p = 1$ give $\max(\lVert \frac{X+Y}{2} \rVert_{S_1}, \lVert \frac{X-Y}{2} \rVert_{S_1}) \le \frac{1}{2}(\lVert X \rVert_{S_1} + \lVert Y \rVert_{S_1}) \le \lVert S^2 \rVert_{S_1}$.
+  \item For $p = \infty$: applying Part~(i) at $k = 1$ to $(\widetilde{S}, \widetilde{H})$ gives $\max(\lVert X \rVert_{S_\infty}, \lVert Y \rVert_{S_\infty}) = \lVert \widetilde{S}^2 - 2\widetilde{H}^2 \rVert_{(1)} \le \lVert \widetilde{S}^2 \rVert_{(1)} = \lVert S^2 \rVert_{S_\infty}$, whence the triangle inequality yields
+  \[
+    \max\!\left(\left\lVert \tfrac{X+Y}{2} \right\rVert_{S_\infty},\; \left\lVert \tfrac{X-Y}{2} \right\rVert_{S_\infty}\right)
+    \;\le\; \tfrac{1}{2}\!\left(\lVert X \rVert_{S_\infty} + \lVert Y \rVert_{S_\infty}\right)
+    \;\le\; \lVert S^2 \rVert_{S_\infty}.
+  \]
 \end{itemize}
 At $p = 2$, an elementary $3$-line trace identity verifies $\lVert P - Q \rVert_F^2 + \lVert S^2 - P - Q \rVert_F^2 \le \tr(S^4)$ directly without interpolation.
 The spectral mirror inequalities $\lambda_j(S^2 - 2P), \lambda_j(2P - S^2) \le \lambda_j(S^2)$ follow directly without circularity: $S^2 - 2P \preceq S^2$ gives the first bound, while for $2P - S^2$, letting $u_1, \dots, u_n$ be an orthonormal eigenbasis of $S$ with $\lambda_1(S) \ge \dots \ge \lambda_n(S)$ and setting $V_j := \{x \in \C^n : T R x \perp u_1, \dots, u_{j-1}\}$ ($\dim V_j \ge n - j + 1$), every $x \in V_j$ satisfies $\langle T R x, S(T R x) \rangle \le \lambda_j(S)\lVert T R x \rVert^2 \le \lambda_j(S)\lVert R x \rVert^2$ (as $I - T^* T \succeq 0$), whence
@@ -406,8 +418,8 @@ Using $FE = EF = \lambda E$ and cyclicity of trace, $\tr(E(X(XF - FX) - (XF - FX
 \end{proof}
 
 Now let $A, B \in \Mat{3}$ be the strictly positive definite pair in Theorem~\ref{thm:majorization}(iv), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = e_1 e_1^*$.
-For any monotone function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
-By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone) obeys $\RePart\tr(E_1 D) \ge 0$.
+For any monotone nondecreasing function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
+By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone nondecreasing) obeys $\RePart\tr(E_1 D) \ge 0$.
 Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out Zhang's commutator-plus-SOS decomposition~\cite[eq.~(5.1)]{Zhang2026} for both $k = 5$ and $k = 6$ on strictly positive definite matrices with simple-spectrum sum $A + B$.
 
 \section{Nilpotent Barrier, Shifted Quartic Bypass, and Jordan-Split NC-SOS}\label{sec:ncsos}
@@ -442,9 +454,11 @@ At $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{
 
 \subsection{Jordan-split NC-SOS certificates for sextic, octic, and decic powers}
 
-For $A \in \PSD{n}$, $B \in \Herm{n}$, and $r \ge 3$, consider the optimal dimension-free constant
+For $n \ge 1$, $A \in \PSD{n}$, $B \in \Herm{n}$, and $r \ge 3$, consider the fixed-dimension optimal constant $c_r^*(n)$ and its dimension-free infimum $c_r^*$:
 \[
-  c_r^* \;:=\; \inf_{n \ge 1} \inf_{\substack{A \in \PSD{n} \setminus \{0\} \\ B \in \Herm{n}}} \frac{\lVert (A + iB)^r \rVert_F^2}{\RePart\tr(A^{2r})}.
+  c_r^*(n) \;:=\; \inf_{\substack{A \in \PSD{n} \setminus \{0\} \\ B \in \Herm{n}}} \frac{\lVert (A + iB)^r \rVert_F^2}{\RePart\tr(A^{2r})},
+  \qquad
+  c_r^* \;:=\; \inf_{n \ge 1} c_r^*(n).
 \]
 At $r = 3$, writing $A = R^2$ ($R := A^{1/2} \in \Herm{n}$), we first observe the one-line unsplit NC-SOS identity (\code{sextic\_ncsos\_23\_48\_exact\_identity}):
 \begin{align}\label{eq:23-48}

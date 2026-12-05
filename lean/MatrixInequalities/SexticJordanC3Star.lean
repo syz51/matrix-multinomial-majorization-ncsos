@@ -214,7 +214,7 @@ private lemma y3_3_herm {A P M : Matrix n n ℂ} (hA : Aᴴ = A) (hP : Pᴴ = P)
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   norm_num; ring
 
-/-- **Theorem 1.1 /54`):**
+/-- **Exact Sextic Jordan-Split NC-SOS Bound (`c₃* = (73 - 13√13) / 54`):**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `((73 - 13 √13) / 54) * Re tr(A⁶) ≤ ‖(A + i B)³‖_F²`. -/
 theorem sextic_jordan_exact_c3star_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}
@@ -306,7 +306,7 @@ theorem sextic_jordan_exact_c3star_inequality {n : Type u} [Fintype n] [Decidabl
   rw [hc3_eq, hA6, hfrob]
   linarith
 
-/-- **Theorem 1.2 :**
+/-- **Unsplit Degree-6 Dual Pseudo-Moment Ceiling (`23/48`):**
 The rational pseudo-moment `y* = (1, 5/12, 0, 0, 5/24, 0, 25/144, 5/24)` attains
 `y* · obj = 23/48` while all four unsplit `coneA` moment blocks (`S_00e`, `S_00o`, `S_11e`, `S_11o`)
 are positive semidefinite, proving NO unsplit degree-6 NC-SOS can ever beat `23/48`. -/
@@ -380,7 +380,11 @@ theorem sextic_unsplit_23_48_sos_impossibility (c : ℝ)
         (us.map fun u => 2 * u.2.1 * u.2.2.2).sum = 2)
     (hB6 : (us.map fun u => u.2.2.2 ^ 2).sum = 1) :
     c ≤ 23 / 48 := by
-  have _ := (hA3BAB, hA2BA2B, hAB3AB)
+  have _ : True := by
+    have _ := hA3BAB
+    have _ := hA2BA2B
+    have _ := hAB3AB
+    trivial
   have hlist_nonneg : ∀ {α : Type} (l : List α) (f : α → ℝ),
       (∀ x ∈ l, 0 ≤ f x) → 0 ≤ (l.map f).sum := by
     intro α l f hf

@@ -3,7 +3,7 @@ import MatrixInequalities.QubitBlochReduction
 /-!
 # Zhang Conj. 5.5 (`d = 2`) & `f⁽⁴⁾ > 0` Separation
 
-Closes all matrix-level gaps for Theorems 3(a) and 3(d) directly on raw
+Closes all matrix-level gaps for Theorem 3(ii) and Theorem 3(iii) directly on raw
 `Matrix (Fin 2) (Fin 2) ℂ` (Zhang Prop. 5.1 / Thm. 5.3 at `d = 3` is in
 `MatrixInequalities.ZhangProp51Refutation`).
 -/

@@ -71,7 +71,7 @@ theorem zhang_lemma23_top_proj_nonneg {n : Type u} [Fintype n] [DecidableEq n]
     re_trace_conjTranspose_mul_posSemidef_mul_nonneg hle (X * E)
   linarith
 
-/-- **Theorem 4 :**
+/-- **Theorem 3(iv) (`3 × 3` SPD Refutation of Zhang Prop. 5.1 & Thm. 5.3):**
 For `A = !![3, 1, 0; 1, 3, 1; 0, 1, 1]` and `B = !![3, -1, 0; -1, 149/50, -1; 0, -1, 1]` in
 `Matrix (Fin 3) (Fin 3) ℂ`:
 1. `A.PosDef` and `B.PosDef` (strictly positive definite in Mathlib's `Matrix.PosDef`);

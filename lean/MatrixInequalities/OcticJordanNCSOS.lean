@@ -428,7 +428,7 @@ private lemma y4_3_herm {A P M : Matrix n n ℂ} (hA : Aᴴ = A) (hP : Pᴴ = P)
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   norm_num; ring
 
-/-- **Theorem 2.2 :**
+/-- **Jordan-Split Octic NC-SOS Bound (`831/10000`):**
 For EVERY finite `n`, EVERY PSD `A ≥ 0`, and EVERY Hermitian `B`,
 `(831/10000) * Re tr(A⁸) ≤ ‖(A + i B)⁴‖_F²` (`0.0984%` from the exact `3 × 3` optimum `c₄*(3)`). -/
 theorem octic_jordan_831_10000_inequality {n : Type u} [Fintype n] [DecidableEq n] {A B : Matrix n n ℂ}

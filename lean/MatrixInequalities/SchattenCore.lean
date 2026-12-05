@@ -613,7 +613,7 @@ theorem hermitian_sandwich_d2_weak_majorization
   rcases abs_cases μ1 with ⟨h1a, _⟩ | ⟨h1a, _⟩ <;>
     rcases abs_cases μ2 with ⟨h2a, _⟩ | ⟨h2a, _⟩ <;> linarith
 
-/-- Boundary witness for Theorem 2: at `S = diag(3, 1)` and `H = [[0, √3], [√3, 0]]`,
+/-- Boundary witness for Theorem 2(i): at `S = diag(3, 1)` and `H = [[0, √3], [√3, 0]]`,
 `S ± H ≥ 0` holds, `S² - 2H² = diag(3, -5)`, so entrywise `s₂(S² - 2H²) = 3 > 1 = s₂(S²)` fails
 while weak majorization `5 + 3 = 8 ≤ 10` holds. -/
 theorem thm2_entrywise_s2_counterexample :
