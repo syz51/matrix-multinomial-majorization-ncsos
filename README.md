@@ -2,9 +2,10 @@
 
 [![Verification](https://github.com/syz51/matrix-multinomial-majorization-ncsos/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/matrix-multinomial-majorization-ncsos/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24864983.svg)](https://doi.org/10.5281/zenodo.24864983)
+[![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--06--000007-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007&version=1)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/matrix-multinomial-majorization-ncsos.pdf)** · [Zenodo Preprint (`v1.0.0`)](https://doi.org/10.5281/zenodo.24864984) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/matrix-multinomial-majorization-ncsos.pdf)** · [Zenodo Preprint (`v1.0.0`)](https://doi.org/10.5281/zenodo.24864984) · [Palomar Registry (`PALOMAR-2026-12-06-000007`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 50 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/INDEX.md`](lean/INDEX.md)), and 60-digit FLINT / SymPy verification suite.
 
