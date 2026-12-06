@@ -30,13 +30,9 @@ $$\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}, \qquad \lVert S^2 
 
 Applied to a $`2n \times 2n`$ block sandwich with McCarthy–Clarkson interpolation, this yields the full Schatten $`S_p`$ ($`1 \le p \le \infty`$) contraction parallelogram for $`W = S^{1/2} T S^{1/2}`$ ($`I - T T^{\ast} \succeq 0`$), $`P = W^{\ast} W`$, $`Q = W W^{\ast}`$, together with entrywise spectral mirror bounds and sharp boundary counterexamples for unsymmetrized terms ($`p \in \{1, 2, 3, 4\}`$), odd/higher powers ($`k \in \{1, 3, 4\}`$), and $`d = 3`$ Cayley-unitary conjugations.
 
-### 3. All-dimension exponential majorization chain and resolution of Zhang's conjectures (Theorem 3)
+### 3. Resolution of Zhang's conjectures and trace-majorization separation (Theorem 3)
 
-For every dimension $`d \ge 1`$ and all Hermitian $`A, B \in M_d(\mathbb{C})`$, we prove the full exponential majorization chain
-
-$$\lambda\!\left(e^{A+B}\right) \prec_{\log} \lambda\!\left(e^{A/2} e^B e^{A/2}\right) \prec \lambda\!\left(\frac{e^A e^B + e^B e^A}{2}\right),$$
-
-including exact $`k = d`$ determinant equality and trace equality. At $`d = 2`$, we completely resolve Zhang Conjecture 5.5 for the symmetric binomial operator $`R_k(A, B)`$: $`(A+B)^{2n} \prec_w R_{2n}(A, B)`$ holds unconditionally for all $`n \ge 0`$, while for noncommuting $`A, B`$ and odd $`2n + 1 \ge 5`$, $`(A+B)^{2n+1} \prec_w R_{2n+1}(A, B)`$ holds if and only if $`\mathrm{tr}(A+B) \ge 0`$. We separate $`f^{(4)} > 0`$ trace dominance from weak majorization on Pauli matrices, and exhibit an explicit $`3 \times 3`$ strictly positive definite pair with simple-spectrum $`A + B = \mathrm{diag}(6, 299/50, 2)`$ refuting the commutator-plus-SOS decomposition of Zhang Proposition 5.1 and Theorem 5.3 (eq. 5.1) for $`k = 5, 6`$.
+At $`d = 2`$, we completely resolve Zhang Conjecture 5.5 for the symmetric binomial operator $`R_k(A, B)`$: $`(A+B)^{2n} \prec_w R_{2n}(A, B)`$ holds unconditionally for all $`n \ge 0`$, while for noncommuting $`A, B`$ and odd $`2n + 1 \ge 5`$, $`(A+B)^{2n+1} \prec_w R_{2n+1}(A, B)`$ holds if and only if $`\mathrm{tr}(A+B) \ge 0`$. We separate $`f^{(4)} > 0`$ trace dominance from weak majorization on Pauli matrices, and exhibit an explicit $`3 \times 3`$ strictly positive definite pair with simple-spectrum $`A + B = \mathrm{diag}(6, 299/50, 2)`$ refuting the commutator-plus-SOS decomposition of Zhang Proposition 5.1 and Theorem 5.3 (eq. 5.1) for $`k = 5, 6`$. For completeness, Section 4 (Propositions 8–9) also formalizes from Mathlib the classical Araki–Lieb–Thirring / Ky Fan exponential majorization chain $`\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2} e^B e^{A/2}) \prec \lambda((e^A e^B + e^B e^A)/2)`$.
 
 ### 4. Nilpotent barrier, shifted quartic bypass, and exact Jordan-split NC-SOS hierarchy (Theorem 4)
 

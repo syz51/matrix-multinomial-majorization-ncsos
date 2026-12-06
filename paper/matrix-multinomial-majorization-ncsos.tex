@@ -65,7 +65,7 @@
 We establish four interconnected families of sharp finite-dimensional matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}.
 First, for positive semidefinite (PSD) matrices we prove sharp ordered quartic matrix multinomial lower bounds with exact constants $\frac{8}{9}$ for $m = 3$ and $\frac{13}{16}$ for $m = 4$ (via an explicit $11$-orbit integer NC-SOS identity), together with the exact planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for all $m \ge 3$.
 Second, we prove the universal Ky Fan Hermitian sandwich majorization $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ ($-S \preceq H \preceq S$) and deduce the full Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelogram inequality, together with sharp boundary counterexamples.
-Third, we give a self-contained proof of the all-dimension exponential majorization chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2}e^B e^{A/2}) \prec \lambda(\frac{1}{2}(e^A e^B + e^B e^A))$, resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair refuting the commutator-plus-SOS mechanism of Zhang's Proposition~5.1 and Theorem~5.3 at $k = 5, 6$.
+Third, we resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair refuting the commutator-plus-SOS mechanism of Zhang's Proposition~5.1 and Theorem~5.3 at $k = 5, 6$ (accompanied by a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain).
 Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove the sharp all-order nilpotent real-part barrier, a five-line shifted quartic bound for semibounded $A \succeq -cI$, and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, and an unconditional $n = 3 < n = 2$ octic dimension drop.
 Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
 \end{abstract}
@@ -83,7 +83,7 @@ In this paper we answer these questions across four closely connected problems:
 \begin{enumerate}
   \item \emph{Ordered quartic matrix multinomial inequalities (Section~\ref{sec:multinomial}):} Passing from two PSD matrices to $m \ge 3$ reverses the Kumar--Meka direction strictly below $1$. We determine the exact sharp dimension-free constants $\frac{8}{9}$ ($m = 3$) and $\frac{13}{16}$ ($m = 4$), and derive the exact closed-form deficit of the planar $m$-gon positive operator-valued measure (POVM) for every $m \ge 3$.
   \item \emph{Schatten-$S_p$ contraction parallelograms and Hermitian sandwiches (Section~\ref{sec:schatten}):} The proof of the $\frac{8}{9}$ trinomial bound hinges on an exact Frobenius ($p = 2$) self-commutator parallelogram inequality for contractions. Extending it to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches $-S \preceq H \preceq S$, together with sharp boundary counterexamples.
-  \item \emph{Exponential majorization and Zhang's conjectures (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees and the exponential series, we give a self-contained proof of the all-dimension exponential majorization chain, completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair refuting Zhang's commutator-plus-SOS decomposition at $k = 5, 6$.
+  \item \emph{Zhang's conjectures and trace-majorization separation (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees, we completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair refuting Zhang's commutator-plus-SOS decomposition at $k = 5, 6$ (alongside a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain in Proposition~\ref{prop:exp-chain}).
   \item \emph{Powers of $A + iB$, nilpotent barriers, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here nilpotent matrices $U^r = 0$ explain why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and tight all-dimension octic/decic bounds.
 \end{enumerate}
 
@@ -167,22 +167,17 @@ and extend this linearly to any real polynomial $f(x) = \sum_{k=0}^m c_k x^k$ by
   R_f(A, B) \;:=\; \sum_{k=0}^m c_k\, R_k(A, B) \;\in\; \Herm{d}.
 \]
 
-\begin{theorem}[Exponential Majorization Chain and Zhang's Conjectures]\label{thm:majorization}
+\begin{theorem}[Resolution of Zhang's Conjectures and Trace-Majorization Separation]\label{thm:majorization}
 \leavevmode
 \begin{enumerate}
-  \item[\textup{(i)}] \textup{(All-dimension exponential majorization chain.)} For every $d \ge 1$ and all $A, B \in \Herm{d}$,
-  \[
-    \lambda\!\left(e^{A+B}\right) \;\prec_{\log}\; \lambda\!\left(e^{A/2} e^B e^{A/2}\right) \;\prec\; \lambda\!\left(\frac{e^A e^B + e^B e^A}{2}\right),
-  \]
-  including exact determinant equality $\prod_{j=1}^d \lambda_j(e^{A+B}) = \prod_{j=1}^d \lambda_j(e^{A/2}e^B e^{A/2})$, Weyl $L_p$ weak majorization $\sum_{j=1}^k \lambda_j(e^{A+B})^p \le \sum_{j=1}^k \lambda_j(e^{A/2}e^B e^{A/2})^p$ for all $p > 0$ and $1 \le k \le d$, and exact trace equality on the second link.
-  \item[\textup{(ii)}] \textup{(Complete $d = 2$ resolution of Zhang Conjecture~5.5~\cite{Zhang2026}.)} For all $A, B \in \Herm{2}$ and every integer $n \ge 0$, $\lambda((A+B)^{2n}) \prec_w \lambda(R_{2n}(A, B))$. If $AB \neq BA$ and $n \ge 2$ (odd degree $2n+1 \ge 5$), then
+  \item[\textup{(i)}] \textup{(Complete $d = 2$ resolution of Zhang Conjecture~5.5~\cite{Zhang2026}.)} For all $A, B \in \Herm{2}$ and every integer $n \ge 0$, $\lambda((A+B)^{2n}) \prec_w \lambda(R_{2n}(A, B))$. If $AB \neq BA$ and $n \ge 2$ (odd degree $2n+1 \ge 5$), then
   \[
     \lambda\!\left((A+B)^{2n+1}\right) \;\prec_w\; \lambda\!\left(R_{2n+1}(A, B)\right)
     \quad\Longleftrightarrow\quad
     \tr(A + B) \;\ge\; 0.
   \]
-  \item[\textup{(iii)}] \textup{(Separation of $f^{(4)} > 0$ trace dominance from weak majorization.)} For the Pauli matrices $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$ (which satisfies $f^{(4)} > 0$ everywhere), $\tr(f(A+B)) < \tr(R_f(A, B))$ while $\lambda_1(R_f(A, B)) < \lambda_1(f(A+B))$.
-  \item[\textup{(iv)}] \textup{($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3~\cite{Zhang2026}.)} Let
+  \item[\textup{(ii)}] \textup{(Separation of $f^{(4)} > 0$ trace dominance from weak majorization.)} For the Pauli matrices $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$ (which satisfies $f^{(4)} > 0$ everywhere), $\tr(f(A+B)) < \tr(R_f(A, B))$ while $\lambda_1(R_f(A, B)) < \lambda_1(f(A+B))$.
+  \item[\textup{(iii)}] \textup{($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3~\cite{Zhang2026}.)} Let
   \[
     A \;=\; \begin{pmatrix} 3 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad
     B \;=\; \begin{pmatrix} 3 & -1 & 0 \\ -1 & \tfrac{149}{50} & -1 \\ 0 & -1 & 1 \end{pmatrix},
@@ -470,51 +465,11 @@ Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967}:
 We also note that entrywise singular-value dominance fails even at $k = 2$: for $S = \diag(3, 1)$ and $H = \sqrt{3}\,\sigma_x$ ($S \pm H \succeq 0$), one has $S^2 - 2H^2 = \diag(3, -5)$, so $s_2(S^2 - 2H^2) = 3 > 1 = s_2(S^2)$ even while Ky Fan weak majorization holds ($5 \le 9$ and $5 + 3 \le 9 + 1$).
 \end{proof}
 
-\section{Exponential Majorization Chain and Zhang's Conjectures}\label{sec:majorization}
+\section{Zhang's Conjectures, Trace-Majorization Separation, and Formalized Exponential Chain}\label{sec:majorization}
 
-\subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{(i) (all-$d$ exponential majorization chain)}{(i) (all-d exponential majorization chain)}}
+\subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{ (Zhang's conjectures and $3 \times 3$ refutation)}{ (Zhang's conjectures and 3x3 refutation)}}
 
-Our proof of the full all-dimension chain $\lambda(e^{A+B}) \prec_{\log} \lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$ combines a dyadic operator-norm sandwich on exterior compounds with an invariant-subspace projection.
-
-\begin{proposition}[Dyadic Cordes / Araki--Lieb--Thirring (ALT) Sandwich on Compound Matrices]\label{prop:cordes-dyadic}
-For every $m \ge 1$, every $U \in \Herm{m}$, every $V \in \PSD{m}$, and every integer $r \ge 0$,
-\[
-  \lVert U V U \rVert_{\mathrm{op}}^{2^r} \;\le\; \lVert U^{2^r} V^{2^r} U^{2^r} \rVert_{\mathrm{op}}.
-\]
-\end{proposition}
-
-\begin{proof}
-The case $r = 0$ is trivial. At $r = 1$, let $X := U V U \in \PSD{m}$. If $\lVert X \rVert_{\mathrm{op}} = 0$ the bound is trivial; otherwise choose a unit eigenvector $v$ with $X v = \mu v$ ($\mu = \lVert X \rVert_{\mathrm{op}} > 0$). Then $w := U v \neq 0$ satisfies $(U^2 V) w = U(U V U v) = \mu w$, so $\mu \le \lVert U^2 V \rVert_{\mathrm{op}}$ and hence
-\[
-  \mu^2 \;\le\; \lVert U^2 V \rVert_{\mathrm{op}}^2 \;=\; \lVert (U^2 V)(U^2 V)^* \rVert_{\mathrm{op}} \;=\; \lVert U^2 V^2 U^2 \rVert_{\mathrm{op}}
-\]
-(cf.~\cite{Cordes1987,Araki1990}). Inducting on $r$ establishes the bound for all $2^r$.
-\end{proof}
-
-Let $C_k(M) \in \Mat{\binom{d}{k}}$ denote the $k$-th exterior compound matrix of $M \in \Mat{d}$, which satisfies $C_k(MN) = C_k(M) C_k(N)$, $C_k(M^*) = C_k(M)^*$, and $\lVert C_k(M) \rVert_{\mathrm{op}} = \prod_{j=1}^k s_j(M)$~\cite{Horn1950} (equaling $\prod_{j=1}^k \lambda_j(M)$ for $M \succeq 0$).
-For $A, B \in \Herm{d}$ and $r \ge 0$, set $X_r := e^{A/2^{r+1}} \in \Herm{d}$, $Y_r := e^{B/2^r} \in \PSD{d}$, and $S_r := (X_r Y_r X_r)^{2^r}$.
-Applying Proposition~\ref{prop:cordes-dyadic} to $C_k(X_r) \in \Herm{\binom{d}{k}}$ and $C_k(Y_r) \in \PSD{\binom{d}{k}}$ gives
-\[
-  \lVert C_k(S_r) \rVert_{\mathrm{op}} \;=\; \lVert C_k(X_r) C_k(Y_r) C_k(X_r) \rVert_{\mathrm{op}}^{2^r}
-  \;\le\; \lVert C_k(X_r^{2^r} Y_r^{2^r} X_r^{2^r}) \rVert_{\mathrm{op}}
-  \;=\; \lVert C_k(e^{A/2} e^B e^{A/2}) \rVert_{\mathrm{op}}.
-\]
-By the symmetric Lie--Trotter product formula, $S_r \to e^{A+B}$ in operator norm as $r \to \infty$, and by continuity of $M \mapsto \lVert C_k(M) \rVert_{\mathrm{op}}$, we obtain $\prod_{j=1}^k \lambda_j(e^{A+B}) \le \prod_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})$ for every $1 \le k \le d$~\cite{Thompson1971}.
-Crucially, at $k = d$, the index set of $C_d(M)$ is a singleton ($\binom{d}{d} = 1$), so $C_d(X_r)$ and $C_d(Y_r)$ \emph{commute} as $1 \times 1$ matrices. Hence $C_d(S_r) = C_d(e^{A/2} e^B e^{A/2})$ is identically constant in $r$, and taking $r \to \infty$ immediately yields the exact determinant equality $\prod_{j=1}^d \lambda_j(e^{A+B}) = \prod_{j=1}^d \lambda_j(e^{A/2} e^B e^{A/2})$.
-Weyl's log-to-$L_p$ majorization lemma then implies $\sum_{j=1}^k \lambda_j(e^{A+B})^p \le \sum_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})^p$ for all $p > 0$ (and in particular weak majorization at $p = 1$, recovering Golden--Thompson~\cite{Golden1965,Thompson1965} at $k = d$).
-
-For the second link $\lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$, set $X := e^A e^B$ and $M := e^{A/2} e^B e^{A/2} = e^{-A/2} X e^{A/2}$.
-For any $1 \le k \le d$, let $v_1, \dots, v_k$ be orthonormal eigenvectors of $M$ corresponding to its top $k$ eigenvalues $\lambda_1(M), \dots, \lambda_k(M)$, and set $w_j := e^{A/2} v_j$.
-Because $e^{A/2}$ is invertible, $\{w_1, \dots, w_k\}$ is linearly independent and spans an $X$-invariant $k$-dimensional subspace $V \subset \C^d$ on which $X|_V$ has eigenvalues $\lambda_1(M), \dots, \lambda_k(M)$.
-Let $P$ be the orthogonal projection onto $V$ (constructed via Gram--Schmidt orthonormalization of $\{w_j\}$). Then
-\[
-  \sum_{j=1}^k \lambda_j(M) \;=\; \RePart\tr(P X) \;=\; \RePart\tr\!\left(P\,\frac{X + X^*}{2}\right) \;\le\; \sum_{j=1}^k \lambda_j\!\left(\frac{e^A e^B + e^B e^A}{2}\right)
-\]
-by Ky Fan's variational principle, with equality at $k = d$ by cyclicity of trace.
-
-\subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{(ii)--(iv) (Zhang's conjectures and $3 \times 3$ refutation)}{(ii)-(iv) (Zhang's conjectures and 3x3 refutation)}}
-
-\emph{Part~(ii) ($d = 2$ resolution of Zhang Conjecture~5.5).}
+\emph{Part~(i) ($d = 2$ resolution of Zhang Conjecture~5.5).}
 Any pair $A, B \in \Herm{2}$ can be simultaneously unitarily conjugated into the real Bloch plane:
 \[
   U^* A U = \begin{pmatrix} c_A + \alpha & 0 \\ 0 & c_A - \alpha \end{pmatrix}, \qquad
@@ -544,7 +499,7 @@ For the half-trace, $u \mapsto f_{\mathrm{even}}(c, \sqrt{u}) = \sum_{j \ge 0} \
 Consequently, Jensen's inequality in $u$ gives both $\tr((A+B)^{2n}) \le \tr(R_{2n})$ and $\lambda_1((A+B)^{2n}) \le \lambda_1(R_{2n})$ unconditionally for all even $k = 2n$.
 For noncommuting $A, B$ ($\alpha, \beta, p, q > 0$, so $(\alpha+\beta)^2 \neq (\alpha-\beta)^2$) and odd $k = 2n + 1 \ge 5$, when $c \ge 0$ both the trace and top-eigenvalue inequalities hold, establishing weak majorization, whereas when $c < 0$ strict concavity of $u \mapsto f_{\mathrm{even}}(c, \sqrt{u})$ forces $\tr(R_{2n+1}) < \tr((A+B)^{2n+1})$, refuting weak majorization.
 
-\emph{Part~(iii) ($f^{(4)} > 0$ separation).}
+\emph{Part~(ii) ($f^{(4)} > 0$ separation).}
 For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, the anticommutation relations $\sigma_z^2 = \sigma_x^2 = I_2$ and $\sigma_z \sigma_x + \sigma_x \sigma_z = 0$ give $(\sigma_z + \sigma_x)^2 = 2 I_2$, $R_1(\sigma_z, \sigma_x) = \sigma_z + \sigma_x$, $R_3(\sigma_z, \sigma_x) = 4(\sigma_z + \sigma_x)$, and $R_4(\sigma_z, \sigma_x) = 8 I_2$. Hence
 \[
   f(\sigma_z + \sigma_x) \;=\; \frac{1}{25} I_2 - 8(\sigma_z + \sigma_x), \qquad
@@ -552,7 +507,7 @@ For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, th
 \]
 Since $\sigma_z + \sigma_x$ has eigenvalues $\pm\sqrt{2}$, we obtain $\tr(f(\sigma_z + \sigma_x)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(\sigma_z, \sigma_x))$ (consistent with Kumar--Meka's trace theorem~\cite[Thm.~9]{KumarMeka2026}), whereas $\lambda_1(R_f(\sigma_z, \sigma_x)) = \frac{2}{25} + 6\sqrt{2} \approx 8.565281 < 11.353708 \approx \frac{1}{25} + 8\sqrt{2} = \lambda_1(f(\sigma_z + \sigma_x))$, proving that $f^{(4)} > 0$ trace dominance does not imply weak majorization even at $d = 2$.
 
-\emph{Part~(iv) ($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3).}
+\emph{Part~(iii) ($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3).}
 We first isolate Zhang's Lemma~2.3 in basis-free form:
 
 \begin{lemma}[Basis-Free Top-Eigenspace Commutator Positivity]\label{lem:zhang23}
@@ -570,10 +525,60 @@ Taking adjoints of $FE = \lambda E$ gives $EF = \lambda E$. By cyclicity of trac
 because $\lambda I - F \succeq 0$.
 \end{proof}
 
-Now let $A, B \in \Mat{3}$ be the SPD pair in Theorem~\ref{thm:majorization}(iv), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = E_{11} = e_1 e_1^*$.
+Now let $A, B \in \Mat{3}$ be the SPD pair in Theorem~\ref{thm:majorization}(iii), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = E_{11} = e_1 e_1^*$.
 For any monotone nondecreasing function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
 By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone nondecreasing) obeys $\RePart\tr(E_1 D) \ge 0$.
 Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out Zhang's commutator-plus-SOS decomposition~\cite[eq.~(5.1)]{Zhang2026} for both $k = 5$ and $k = 6$ on strictly positive definite matrices with simple-spectrum sum $A + B$.
+
+\subsection{Formalized classical exponential majorization chain}
+
+For completeness alongside Theorem~\ref{thm:majorization}, our Lean~4 development also formalizes from Mathlib the classical exponential majorization chain combining Araki--Lieb--Thirring / Thompson log-majorization~\cite{Golden1965,Thompson1965,Thompson1971,Araki1990} with Ky Fan's real-part inequality~\cite{Fan1951}.
+
+\begin{proposition}[Dyadic Cordes / ALT Sandwich; known]\label{prop:cordes-dyadic}
+For every $m \ge 1$, every $U \in \Herm{m}$, every $V \in \PSD{m}$, and every integer $r \ge 0$,
+\[
+  \lVert U V U \rVert_{\mathrm{op}}^{2^r} \;\le\; \lVert U^{2^r} V^{2^r} U^{2^r} \rVert_{\mathrm{op}}.
+\]
+\end{proposition}
+
+\begin{proof}
+The case $r = 0$ is trivial. At $r = 1$, let $X := U V U \in \PSD{m}$. If $\lVert X \rVert_{\mathrm{op}} = 0$ the bound is trivial; otherwise choose a unit eigenvector $v$ with $X v = \mu v$ ($\mu = \lVert X \rVert_{\mathrm{op}} > 0$). Then $w := U v \neq 0$ satisfies $(U^2 V) w = U(U V U v) = \mu w$, so $\mu \le \lVert U^2 V \rVert_{\mathrm{op}}$ and hence
+\[
+  \mu^2 \;\le\; \lVert U^2 V \rVert_{\mathrm{op}}^2 \;=\; \lVert (U^2 V)(U^2 V)^* \rVert_{\mathrm{op}} \;=\; \lVert U^2 V^2 U^2 \rVert_{\mathrm{op}}
+\]
+(cf.~\cite{Cordes1987,Araki1990}). Inducting on $r$ establishes the bound for all $2^r$.
+\end{proof}
+
+\begin{proposition}[Classical Exponential Majorization Chain; known]\label{prop:exp-chain}
+For every $d \ge 1$ and all $A, B \in \Herm{d}$,
+\[
+  \lambda\!\left(e^{A+B}\right) \;\prec_{\log}\; \lambda\!\left(e^{A/2} e^B e^{A/2}\right) \;\prec\; \lambda\!\left(\frac{e^A e^B + e^B e^A}{2}\right),
+\]
+including exact determinant equality, Weyl $L_p$ weak majorization ($p > 0$), and trace equality on the second link.
+\end{proposition}
+
+\begin{proof}
+Let $C_k(M) \in \Mat{\binom{d}{k}}$ denote the $k$-th exterior compound matrix of $M \in \Mat{d}$, which satisfies $C_k(MN) = C_k(M) C_k(N)$, $C_k(M^*) = C_k(M)^*$, and $\lVert C_k(M) \rVert_{\mathrm{op}} = \prod_{j=1}^k s_j(M)$~\cite{Horn1950} (equaling $\prod_{j=1}^k \lambda_j(M)$ for $M \succeq 0$).
+For $A, B \in \Herm{d}$ and $r \ge 0$, set $X_r := e^{A/2^{r+1}} \in \Herm{d}$, $Y_r := e^{B/2^r} \in \PSD{d}$, and $S_r := (X_r Y_r X_r)^{2^r}$.
+Applying Proposition~\ref{prop:cordes-dyadic} to $C_k(X_r) \in \Herm{\binom{d}{k}}$ and $C_k(Y_r) \in \PSD{\binom{d}{k}}$ gives
+\[
+  \lVert C_k(S_r) \rVert_{\mathrm{op}} \;=\; \lVert C_k(X_r) C_k(Y_r) C_k(X_r) \rVert_{\mathrm{op}}^{2^r}
+  \;\le\; \lVert C_k(X_r^{2^r} Y_r^{2^r} X_r^{2^r}) \rVert_{\mathrm{op}}
+  \;=\; \lVert C_k(e^{A/2} e^B e^{A/2}) \rVert_{\mathrm{op}}.
+\]
+By the symmetric Lie--Trotter product formula, $S_r \to e^{A+B}$ in operator norm as $r \to \infty$, and by continuity of $M \mapsto \lVert C_k(M) \rVert_{\mathrm{op}}$, we obtain $\prod_{j=1}^k \lambda_j(e^{A+B}) \le \prod_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})$ for every $1 \le k \le d$~\cite{Thompson1971}.
+At $k = d$, the index set of $C_d(M)$ is a singleton ($\binom{d}{d} = 1$), so $C_d(X_r)$ and $C_d(Y_r)$ commute as $1 \times 1$ matrices; hence $C_d(S_r) = C_d(e^{A/2} e^B e^{A/2})$ is identically constant in $r$, giving exact determinant equality $\prod_{j=1}^d \lambda_j(e^{A+B}) = \prod_{j=1}^d \lambda_j(e^{A/2} e^B e^{A/2})$.
+Weyl's log-to-$L_p$ majorization lemma then implies $\sum_{j=1}^k \lambda_j(e^{A+B})^p \le \sum_{j=1}^k \lambda_j(e^{A/2} e^B e^{A/2})^p$ for all $p > 0$ (recovering Golden--Thompson~\cite{Golden1965,Thompson1965} at $p = 1$, $k = d$).
+
+For the second link $\lambda(e^{A/2} e^B e^{A/2}) \prec \lambda(\RePart(e^A e^B))$, set $X := e^A e^B$ and $M := e^{A/2} e^B e^{A/2} = e^{-A/2} X e^{A/2}$.
+For any $1 \le k \le d$, let $v_1, \dots, v_k$ be orthonormal eigenvectors of $M$ corresponding to its top $k$ eigenvalues $\lambda_1(M), \dots, \lambda_k(M)$, and set $w_j := e^{A/2} v_j$.
+Because $e^{A/2}$ is invertible, $\{w_1, \dots, w_k\}$ spans an $X$-invariant $k$-dimensional subspace $V \subset \C^d$ on which $X|_V$ has eigenvalues $\lambda_1(M), \dots, \lambda_k(M)$.
+Let $P$ be the orthogonal projection onto $V$ (via Gram--Schmidt orthonormalization of $\{w_j\}$). Then
+\[
+  \sum_{j=1}^k \lambda_j(M) \;=\; \RePart\tr(P X) \;=\; \RePart\tr\!\left(P\,\frac{X + X^*}{2}\right) \;\le\; \sum_{j=1}^k \lambda_j\!\left(\frac{e^A e^B + e^B e^A}{2}\right)
+\]
+by Ky Fan's variational principle~\cite{Fan1951}, with equality at $k = d$ by cyclicity of trace.
+\end{proof}
 
 \section{Nilpotent Barrier, Shifted Quartic Bound, and Jordan-Split NC-SOS}\label{sec:ncsos}
 
@@ -672,7 +677,7 @@ Shard & Config & Theorems & Scope Covered \\
 \midrule
 Pillar 1 & \code{comparator-multinomial.json} & $8$ & Theorem~\ref{thm:multinomial}, Proposition~\ref{prop:douglas} \\
 Pillar 2 & \code{comparator-schatten.json} & $13$ & Theorem~\ref{thm:schatten}, Lemma~\ref{lem:sandwich-core} \\
-Pillar 3 & \code{comparator-majorization.json} & $12$ & Theorem~\ref{thm:majorization}, Proposition~\ref{prop:cordes-dyadic}, Lemma~\ref{lem:zhang23} \\
+Pillar 3 & \code{comparator-majorization.json} & $12$ & Theorem~\ref{thm:majorization}, Lemma~\ref{lem:zhang23}, Propositions~\ref{prop:cordes-dyadic} and~\ref{prop:exp-chain} \\
 Pillar 4 & \code{comparator-ncsos.json} & $17$ & Theorem~\ref{thm:ncsos} (zero \code{LibOp}/\code{LibF} imports) \\
 \bottomrule
 \end{tabular}
