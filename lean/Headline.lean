@@ -92,7 +92,7 @@ theorem elementary_octic_jordan_and_decic_unsplit :
   dsimp only at hw
   exact ⟨_, _, hw.1, hw.2.1, hw.2.2.2.2⟩
 
-/-- **Headline Theorem 4 (All-Order Nilpotent Real-Part Barrier & Sharpness):**
+/-- **Supporting Lemma Showcase (All-Order Nilpotent Real-Part Barrier & Sharpness — Lemma 10):**
 For every `r ≥ 1` and every `n × n` nilpotent matrix `U^r = 0` with `1 + U + Uᴴ ≥ 0`,
 we have `1 + U + Uᴴ ≤ r · I`, and the constant `r` is attained for every `r ≥ 1`. -/
 theorem elementary_nilpotent_barrier_all_r :
@@ -107,12 +107,13 @@ theorem elementary_nilpotent_barrier_all_r :
    fun r hr => ⟨MatrixInequalities.upperOnesMatrix r,
      MatrixInequalities.nilpotent_upper_ones_sharp_all_r hr⟩⟩
 
-/-- **Headline Theorem 5 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` SPD Refutation of Zhang Prop. 5.1 / Thm. 5.3):**
+/-- **Headline Theorem 5 (Full `d = 2` Resolution of Zhang Conj. 5.5 & `3 × 3` SPD Higher-Degree Obstruction to Zhang Eq. (5.1)):**
 (i) On `2 × 2` Hermitian matrices, `(A + B)^{2n} ≺_w R_{2n}(A, B)` unconditionally for all `n`,
-and for non-commuting `A, B` and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`.
+and for noncommuting `A, B` (`A * B ≠ B * A`) and all odd `2n + 1 ≥ 5`, `(A + B)^{2n+1} ≺_w R_{2n+1}(A, B) ↔ Re tr(A + B) ≥ 0`
+(commuting pairs give equality at every degree).
 (ii) On `3 × 3` strictly positive definite matrices, there exist explicit `A, B > 0` with simple-spectrum
-`A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO commutator-plus-SOS
-decomposition of Zhang eq. (5.1). -/
+`A + B = diag(6, 299/50, 2)` for which `R_k(A, B) - (A + B)^k` (`k = 5, 6`) admits NO double-commutator-plus-SOS
+decomposition of the higher-degree Zhang eq. (5.1) template (Prop. 5.1 / Thm. 5.3), without contradicting the `k = 3, 4` results. -/
 theorem elementary_zhang_conj55_d2_and_refutation :
     (∀ {A B : Matrix (Fin 2) (Fin 2) ℂ}, A.IsHermitian → B.IsHermitian → ∀ (n : ℕ),
       let R2n : Matrix (Fin 2) (Fin 2) ℂ :=

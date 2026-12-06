@@ -17,6 +17,7 @@
 ]{hyperref}
 \emergencystretch=2em
 \allowdisplaybreaks
+\raggedbottom
 \newcommand{\code}[1]{{\small\texttt{#1}}}
 
 \theoremstyle{plain}
@@ -66,8 +67,8 @@
 We establish four interconnected families of sharp finite-dimensional matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}.
 First, for positive semidefinite (PSD) matrices we prove sharp ordered quartic matrix multinomial lower bounds with exact constants $\frac{8}{9}$ for $m = 3$ and $\frac{13}{16}$ for $m = 4$ (via an explicit $11$-orbit integer NC-SOS identity), together with the exact planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for all $m \ge 3$.
 Second, we prove the universal Ky Fan Hermitian sandwich majorization $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ ($-S \preceq H \preceq S$) and deduce the full Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelogram inequality, together with sharp boundary counterexamples.
-Third, we resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair refuting the commutator-plus-SOS mechanism of Zhang's Proposition~5.1 and Theorem~5.3 at $k = 5, 6$ (accompanied by a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain).
-Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove the sharp all-order nilpotent real-part barrier, a five-line shifted quartic bound for semibounded $A \succeq -cI$, and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, and an unconditional $n = 3 < n = 2$ octic dimension drop.
+Third, we resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; for noncommuting pairs $AB \neq BA$, all odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$, with equality for commuting pairs), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template (Proposition~5.1 and Theorem~5.3, eq.~(5.1)), accompanied by a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain.
+Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove a five-line shifted quartic bound for semibounded $A \succeq -cI$ and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, an unconditional $n = 3 < n = 2$ octic dimension drop, and indefinite nilpotent counterexamples (analyzed via a supporting nilpotent real-part barrier lemma).
 Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
 \end{abstract}
 
@@ -84,8 +85,8 @@ In this paper we answer these questions across four closely connected problems:
 \begin{enumerate}
   \item \emph{Ordered quartic matrix multinomial inequalities (Section~\ref{sec:multinomial}):} Passing from two PSD matrices to $m \ge 3$ reverses the Kumar--Meka direction strictly below $1$. We determine the exact sharp dimension-free constants $\frac{8}{9}$ ($m = 3$) and $\frac{13}{16}$ ($m = 4$), and derive the exact closed-form deficit of the planar $m$-gon positive operator-valued measure (POVM) for every $m \ge 3$.
   \item \emph{Schatten-$S_p$ contraction parallelograms and Hermitian sandwiches (Section~\ref{sec:schatten}):} The proof of the $\frac{8}{9}$ trinomial bound hinges on an exact Frobenius ($p = 2$) self-commutator parallelogram inequality for contractions. Extending it to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches $-S \preceq H \preceq S$, together with sharp boundary counterexamples.
-  \item \emph{Zhang's conjectures and trace-majorization separation (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees, we completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair refuting Zhang's commutator-plus-SOS decomposition at $k = 5, 6$ (alongside a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain in Proposition~\ref{prop:exp-chain}).
-  \item \emph{Powers of $A + iB$, nilpotent barriers, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here nilpotent matrices $U^r = 0$ explain why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and tight all-dimension octic/decic bounds.
+  \item \emph{Zhang's conjectures and trace-majorization separation (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees, we completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template (without contradicting his cubic or quartic results), alongside a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain in Proposition~\ref{prop:exp-chain}.
+  \item \emph{Powers of $A + iB$, shifted quartic bypass, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here a supporting nilpotent real-part barrier lemma ($U^r = 0$) explains why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and tight all-dimension octic/decic bounds.
 \end{enumerate}
 
 \subsection{Notation}
@@ -178,7 +179,7 @@ and extend this linearly to any real polynomial $f(x) = \sum_{k=0}^m c_k x^k$ by
     \tr(A + B) \;\ge\; 0.
   \]
   \item[\textup{(ii)}] \textup{(Separation of $f^{(4)} > 0$ trace dominance from weak majorization.)} For the Pauli matrices $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$ (which satisfies $f^{(4)} > 0$ everywhere), $\tr(f(A+B)) < \tr(R_f(A, B))$ while $\lambda_1(R_f(A, B)) < \lambda_1(f(A+B))$.
-  \item[\textup{(iii)}] \textup{($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3~\cite{Zhang2026}.)} Let
+  \item[\textup{(iii)}] \textup{($3 \times 3$ SPD obstruction to extending Zhang Prop.~5.1 / Thm.~5.3 eq.~(5.1) to $k = 5, 6$~\cite{Zhang2026}.)} Let
   \[
     A \;=\; \begin{pmatrix} 3 & 1 & 0 \\ 1 & 3 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \qquad
     B \;=\; \begin{pmatrix} 3 & -1 & 0 \\ -1 & \tfrac{149}{50} & -1 \\ 0 & -1 & 1 \end{pmatrix},
@@ -193,31 +194,30 @@ and extend this linearly to any real polynomial $f(x) = \sum_{k=0}^m c_k x^k$ by
 \end{theorem}
 
 Finally, we pass from sums of two Hermitian matrices to the complex combination $V = A + iB$ ($A, B \in \Herm{n}$) and ask how small $\lVert (A + iB)^r \rVert_F^2$ can be relative to $\RePart\tr(A^{2r})$.
-If $A$ is allowed to be indefinite, then choosing $U = A + iB$ to be any $r$-nilpotent matrix ($U^r = 0$) makes $\lVert (A + iB)^r \rVert_F^2 = 0$ even when $A \neq 0$.
-Part~(i) below quantifies the exact spectral obstruction governing nilpotent matrices with semibounded real part, Part~(ii) establishes a sharp shifted lower bound at $r = 2$ for arbitrary semibounded $A \succeq -c I$, and Parts~(iii)--(iv) determine sharp and near-sharp dimension-free NC-SOS bounds for $A \succeq 0$ at $r = 3, 4, 5$.
+If $A$ is allowed to be indefinite, then choosing $U = A + iB$ to be any $r$-nilpotent matrix ($U^r = 0$) makes $\lVert (A + iB)^r \rVert_F^2 = 0$ even when $A \neq 0$ (quantified in the supporting nilpotent real-part barrier Lemma~\ref{lem:nilpotent-barrier} of Section~\ref{sec:ncsos}).
+Part~(i) below establishes a sharp shifted lower bound at $r = 2$ for arbitrary semibounded $A \succeq -c I$, and Parts~(ii)--(iii) determine sharp and near-sharp dimension-free NC-SOS bounds for $A \succeq 0$ at $r = 3, 4, 5$.
 
-\begin{theorem}[Nilpotent Barrier, Shifted Quartic Bound, and Jordan-Split NC-SOS Hierarchy]\label{thm:ncsos}
+\begin{theorem}[Shifted Quartic Bound and Jordan-Split NC-SOS Hierarchy]\label{thm:ncsos}
 Let $n \ge 1$.
 \begin{enumerate}
-  \item[\textup{(i)}] \textup{(All-order nilpotent real-part barrier.)} For every integer $r \ge 1$ and every $U \in \Mat{n}$ with $U^r = 0$ and $I + U + U^* \succeq 0$, one has $I + U + U^* \preceq r I$. For every $r \ge 1$, equality in top eigenvalue $r$ is attained by the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$ (with $(U_r)_{ij} = 1$ for $i < j$ and $0$ otherwise).
-  \item[\textup{(ii)}] \textup{(Shifted quartic lower bound for semibounded $A$.)} For all $A, B \in \Herm{n}$ and $c \in \R$ with $A + c I \succeq 0$,
+  \item[\textup{(i)}] \textup{(Shifted quartic lower bound for semibounded $A$.)} For all $A, B \in \Herm{n}$ and $c \in \R$ with $A + c I \succeq 0$,
   \[
     \sum_{j=1}^n \lambda_j(A)^4 - 2c^2 \sum_{j=1}^n \max(\lambda_j(A), 0)^2 \;\le\; \lVert (A + iB)^2 \rVert_F^2,
   \]
   with exact zero-slack attainment at $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{1}{2}$ (both sides equal $\frac{1225}{16}$).
-  \item[\textup{(iii)}] \textup{(Sharp sextic Jordan-split NC-SOS and unsplit $\frac{23}{48}$ dual ceiling.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
+  \item[\textup{(ii)}] \textup{(Sharp sextic Jordan-split NC-SOS and unsplit $\frac{23}{48}$ dual ceiling.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
   \[
     \frac{23}{48}\,\RePart\tr(A^6) \;<\; c_3^*\,\RePart\tr(A^6) \;\le\; \lVert (A + iB)^3 \rVert_F^2,
     \qquad c_3^* \;=\; \frac{73 - 13\sqrt{13}}{54} \approx 0.4838487670.
   \]
   The constant $c_3^*$ is attained at $n = 2$ by $A = \diag(1, 0)$, $B = \sqrt{(\sqrt{13}-1)/6}\,\sigma_x$. By contrast, the $1$-line unsplit identity yields $\frac{23}{48} \approx 0.4791666667$, and an explicit rational dual pseudo-moment certifies that $\frac{23}{48}$ is the exact ceiling of the unsplit degree-$6$ NC-SOS relaxation.
-  \item[\textup{(iv)}] \textup{(All-$n$ octic and decic NC-SOS hierarchy, $n = 3 < 2$ separation, and $A \succeq 0$ necessity.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
+  \item[\textup{(iii)}] \textup{(All-$n$ octic and decic NC-SOS hierarchy, $n = 3 < 2$ separation, and $A \succeq 0$ necessity.)} For all $A \in \PSD{n}$ and $B \in \Herm{n}$,
   \[
     \frac{5}{64}\,\RePart\tr(A^8) \;<\; \frac{831}{10000}\,\RePart\tr(A^8) \;\le\; \lVert (A + iB)^4 \rVert_F^2,
     \qquad
     \frac{69}{10000}\,\RePart\tr(A^{10}) \;\le\; \lVert (A + iB)^5 \rVert_F^2.
   \]
-  At $r = 4$, the optimal dimension-dependent constant drops strictly from $n = 2$ to $n = 3$ unconditionally: every nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$ satisfy $\lVert (A+iB)^4 \rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$, whereas the $3 \times 3$ rank-$1$ tridiagonal pair $A = E_{11}$, $B = \sqrt{\frac{416}{1000}}(E_{12}+E_{21}) + \sqrt{\frac{73}{1000}}(E_{23}+E_{32})$ satisfies $\lVert (A+iB)^4 \rVert_F^2 < \frac{832}{10000}\RePart\tr(A^8)$. Finally, dropping $A \succeq 0$ destroys all positive lower bounds: decomposing $U_3$ ($r = 3$) and $U_4$ ($r = 4$) as $U_r = A + iB$ gives $\lVert(A+iB)^r\rVert_F^2 = 0$ with $\RePart\tr(A^6) = \frac{33}{32} > 0$ and $\RePart\tr(A^8) = \frac{1641}{64} > 0$.
+  At $r = 4$, the optimal dimension-dependent constant drops strictly from $n = 2$ to $n = 3$ unconditionally: every nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$ satisfy $\lVert (A+iB)^4 \rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$, whereas the $3 \times 3$ rank-$1$ tridiagonal pair $A = E_{11}$, $B = \sqrt{\frac{416}{1000}}(E_{12}+E_{21}) + \sqrt{\frac{73}{1000}}(E_{23}+E_{32})$ satisfies $\lVert (A+iB)^4 \rVert_F^2 < \frac{832}{10000}\RePart\tr(A^8)$. Finally, dropping $A \succeq 0$ destroys all positive lower bounds: decomposing the $r$-nilpotent upper-triangular all-ones matrix $U_r$ ($r = 3, 4$) as $U_r = A + iB$ gives $\lVert(A+iB)^r\rVert_F^2 = 0$ with $\RePart\tr(A^6) = \frac{33}{32} > 0$ and $\RePart\tr(A^8) = \frac{1641}{64} > 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -469,7 +469,7 @@ We also note that entrywise singular-value dominance fails even at $k = 2$: for 
 
 \section{Zhang's Conjectures, Trace-Majorization Separation, and Formalized Exponential Chain}\label{sec:majorization}
 
-\subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{ (Zhang's conjectures and $3 \times 3$ refutation)}{ (Zhang's conjectures and 3x3 refutation)}}
+\subsection{Proof of Theorem~\ref{thm:majorization}\texorpdfstring{ (Zhang's conjectures and higher-degree obstruction)}{ (Zhang's conjectures and higher-degree obstruction)}}
 
 \emph{Part~(i) ($d = 2$ resolution of Zhang Conjecture~5.5).}
 Any pair $A, B \in \Herm{2}$ can be simultaneously unitarily conjugated into the real Bloch plane:
@@ -509,7 +509,7 @@ For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, th
 \]
 Since $\sigma_z + \sigma_x$ has eigenvalues $\pm\sqrt{2}$, we obtain $\tr(f(\sigma_z + \sigma_x)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(\sigma_z, \sigma_x))$ (consistent with Kumar--Meka's trace theorem~\cite[Thm.~9]{KumarMeka2026}), whereas $\lambda_1(R_f(\sigma_z, \sigma_x)) = \frac{2}{25} + 6\sqrt{2} \approx 8.565281 < 11.353708 \approx \frac{1}{25} + 8\sqrt{2} = \lambda_1(f(\sigma_z + \sigma_x))$, proving that $f^{(4)} > 0$ trace dominance does not imply weak majorization even at $d = 2$.
 
-\emph{Part~(iii) ($3 \times 3$ SPD refutation of Zhang Prop.~5.1 and Thm.~5.3).}
+\emph{Part~(iii) ($3 \times 3$ SPD obstruction to extending Zhang Prop.~5.1 / Thm.~5.3 eq.~(5.1) to $k = 5, 6$).}
 We first isolate Zhang's Lemma~2.3 in basis-free form:
 
 \begin{lemma}[Basis-Free Top-Eigenspace Commutator Positivity]\label{lem:zhang23}
@@ -530,7 +530,7 @@ because $\lambda I - F \succeq 0$.
 Now let $A, B \in \Mat{3}$ be the SPD pair in Theorem~\ref{thm:majorization}(iii), with $H = A + B = \diag(6, \frac{299}{50}, 2)$ and $E_1 = E_{11} = e_1 e_1^*$.
 For any monotone nondecreasing function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
 By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone nondecreasing) obeys $\RePart\tr(E_1 D) \ge 0$.
-Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out Zhang's commutator-plus-SOS decomposition~\cite[eq.~(5.1)]{Zhang2026} for both $k = 5$ and $k = 6$ on strictly positive definite matrices with simple-spectrum sum $A + B$.
+Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template~\cite[eq.~(5.1)]{Zhang2026} (without contradicting the cubic or quartic results) on strictly positive definite matrices with simple-spectrum sum $A + B$.
 
 \subsection{Formalized classical exponential majorization chain}
 
@@ -582,20 +582,28 @@ Let $P$ be the orthogonal projection onto $V$ (via Gram--Schmidt orthonormalizat
 by Ky Fan's variational principle~\cite{Fan1951}, with equality at $k = d$ by cyclicity of trace.
 \end{proof}
 
-\section{Nilpotent Barrier, Shifted Quartic Bound, and Jordan-Split NC-SOS}\label{sec:ncsos}
+\section{Shifted Quartic Bound and Jordan-Split NC-SOS Hierarchy}\label{sec:ncsos}
 
-\subsection{Nilpotent real-part barrier and shifted quartic bound}
+\subsection{Supporting nilpotent real-part barrier and shifted quartic bound}
 
-\begin{proof}[Proof of Theorem~\ref{thm:ncsos}(i)--(ii)]
-\emph{Part~(i).} Let $H := I + U + U^* \succeq 0$ with $U^r = 0$, and consider the orthogonal flag of subspaces $V_k := \ker(U^k)$ ($0 = V_0 \subseteq V_1 \subseteq \dots \subseteq V_r = \C^n$) with orthogonal increments $W_k := V_k \cap V_{k-1}^\perp$ ($1 \le k \le r$) and orthogonal projections $P_k$ onto $W_k$.
-Because $U$ maps $V_k$ into $V_{k-1}$, the matrix $U$ is strictly block upper triangular in the orthogonal decomposition $\C^n = \bigoplus_{k=1}^r W_k$, so its diagonal blocks $P_k U P_k$ vanish and $H$ has identity diagonal blocks $P_k H P_k = P_k$.
-For any $v = \sum_{k=1}^r v_k$ ($v_k \in W_k$), the Cauchy--Schwarz inequality applied to the $r$ vectors $H^{1/2} v_k$ gives
+We first record a short supporting block-positivity lemma quantifying the spectral obstruction for $r$-nilpotent matrices with semibounded real part, which feeds the indefinite counterexamples of Theorem~\ref{thm:ncsos}(iii).
+
+\begin{lemma}[Nilpotent Real-Part Barrier]\label{lem:nilpotent-barrier}
+For every $n, r \ge 1$ and every $U \in \Mat{n}$ with $U^r = 0$ and $I + U + U^* \succeq 0$, one has $I + U + U^* \preceq r I$. For every $r \ge 1$, equality in top eigenvalue $r$ is attained by the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$ ($(U_r)_{ij} = 1$ for $i < j$ and $0$ otherwise).
+\end{lemma}
+
+\begin{proof}
+Let $H := I + U + U^* \succeq 0$, and form the orthogonal flag $V_k := \ker(U^k)$ ($0 = V_0 \subseteq V_1 \subseteq \dots \subseteq V_r = \C^n$) with orthogonal increments $W_k := V_k \cap V_{k-1}^\perp$ ($1 \le k \le r$) and orthogonal projections $P_k$ onto $W_k$.
+Because $U$ maps $V_k$ into $V_{k-1}$, the matrix $U$ is strictly block upper triangular in $\C^n = \bigoplus_{k=1}^r W_k$, so $P_k U P_k = 0$ and $P_k H P_k = P_k$.
+For any $v = \sum_{k=1}^r v_k$ ($v_k \in W_k$), Cauchy--Schwarz applied to $H^{1/2} v_k$ gives
 \[
   \langle v, H v \rangle \;=\; \left\lVert H^{1/2} \sum_{k=1}^r v_k \right\rVert^2 \;\le\; r \sum_{k=1}^r \lVert H^{1/2} v_k \rVert^2 \;=\; r \sum_{k=1}^r \langle v_k, H v_k \rangle \;=\; r \sum_{k=1}^r \lVert v_k \rVert^2 \;=\; r \lVert v \rVert^2,
 \]
-whence $H \preceq r I$. For the strictly upper-triangular all-ones matrix $U_r \in \Mat{r}$, induction on $k$ shows $(U_r^k)_{ij} = 0$ for $j < i + k$ (so $U_r^r = 0$), while $I + U_r + U_r^* = \mathbf{1}\mathbf{1}^* \succeq 0$ has eigenvector $\mathbf{1}$ of eigenvalue $r$.
+whence $H \preceq r I$. For $U_r \in \Mat{r}$, induction on $k$ gives $(U_r^k)_{ij} = 0$ for $j < i + k$ (so $U_r^r = 0$), while $I + U_r + U_r^* = \mathbf{1}\mathbf{1}^* \succeq 0$ has eigenvector $\mathbf{1}$ of eigenvalue $r$.
+\end{proof}
 
-\emph{Part~(ii).} Diagonalize $A \in \Herm{n}$ via $U^* A U = \diag(\lambda_1, \dots, \lambda_n)$ with $\lambda_j \ge -c$, and write $\widetilde{B} := U^* B U = (b_{jk})$. Expanding $(A + iB)^2 = (A^2 - B^2) + i(AB + BA)$ yields the exact identity
+\begin{proof}[Proof of Theorem~\ref{thm:ncsos}(i)]
+Diagonalize $A \in \Herm{n}$ via $U^* A U = \diag(\lambda_1, \dots, \lambda_n)$ with $\lambda_j \ge -c$, and write $\widetilde{B} := U^* B U = (b_{jk})$. Expanding $(A + iB)^2 = (A^2 - B^2) + i(AB + BA)$ yields the exact identity
 \[
   \lVert (A + iB)^2 \rVert_F^2 \;=\; \tr(A^4) + \tr(B^4) + 2\tr(ABAB) \;=\; \sum_{j=1}^n \lambda_j^4 + \tr(\widetilde{B}^4) + 2\sum_{j,k=1}^n \lambda_j \lambda_k |b_{jk}|^2.
 \]
@@ -613,7 +621,7 @@ Setting $s_j := \sum_{k \in I_-} |b_{jk}|^2$ and completing the square $2s_j^2 -
 At $A = \diag(3, -\frac{1}{2})$, $B = \sqrt{\frac{3}{2}}\,\sigma_x$, $c = \frac{1}{2}$, both sides equal $\frac{1225}{16}$.
 \end{proof}
 
-Notice the sharp contrast between $r = 2$ and $r \ge 3$: at $r = 2$, Part~(ii) controls $\lVert (A + iB)^2 \rVert_F^2$ from below for any semibounded $A \succeq -c I$, whereas for $r \ge 3$ the nilpotent matrix $U_r = A + iB$ has $A + \frac{1}{2} I = \frac{1}{2}\mathbf{1}\mathbf{1}^* \succeq 0$ yet $(A + iB)^r = 0$, showing that $A \succeq 0$ is indispensable for any positive lower bound on $\lVert (A + iB)^r \rVert_F^2 / \RePart\tr(A^{2r})$.
+Notice the sharp contrast between $r = 2$ and $r \ge 3$: at $r = 2$, Theorem~\ref{thm:ncsos}(i) controls $\lVert (A + iB)^2 \rVert_F^2$ from below for any semibounded $A \succeq -c I$, whereas for $r \ge 3$ the nilpotent matrix $U_r = A + iB$ of Lemma~\ref{lem:nilpotent-barrier} has $A + \frac{1}{2} I = \frac{1}{2}\mathbf{1}\mathbf{1}^* \succeq 0$ yet $(A + iB)^r = 0$, showing that $A \succeq 0$ is indispensable for any positive lower bound on $\lVert (A + iB)^r \rVert_F^2 / \RePart\tr(A^{2r})$.
 
 \subsection{Jordan-split NC-SOS certificates for sextic, octic, and decic powers}
 
@@ -651,8 +659,8 @@ Why does unsplit NC-SOS stall at $\frac{23}{48}$? Because $B \in \Herm{n}$ is in
 Passing to the three-symbol PSD algebra $(A, P, M)$ with square roots $(R, S_P, S_M)$ and the orthogonality relations $PM = MP = 0$ strictly enlarges the positive trace cone~\cite{KlepPovh2010} and closes the sextic gap \emph{exactly} to $c_3^*$, while lifting the octic lower bound from $\frac{5}{64} = 0.078125$ to $\frac{831}{10000} = 0.0831$ (within $0.0985\%$ of the $3 \times 3$ upper witness).
 \end{remark}
 
-\begin{proof}[Proof of Theorem~\ref{thm:ncsos}(iii)--(iv)]
-The unsplit $\frac{23}{48}$ identity and dual impossibility were proved above. For the remaining sharp and high-degree bounds in Parts~(iii)--(iv), the underlying Gram matrices involve $17$ to $64$ noncommutative or multivariate squares and are verified via exact computer-assisted algebraic certificates (details of the machine verification appear in Section~\ref{sec:verification}). We summarize the exact algebraic construction for each certificate:
+\begin{proof}[Proof of Theorem~\ref{thm:ncsos}(ii)--(iii)]
+The unsplit $\frac{23}{48}$ identity and dual impossibility were proved above. For the remaining sharp and high-degree bounds in Parts~(ii)--(iii), the underlying Gram matrices involve $17$ to $64$ noncommutative or multivariate squares and are verified via exact computer-assisted algebraic certificates (details of the machine verification appear in Section~\ref{sec:verification}). We summarize the exact algebraic construction for each certificate:
 \begin{itemize}
   \item \emph{Exact sextic $c_3^* = \frac{73 - 13\sqrt{13}}{54}$:} Diagonalizing $B \in \Herm{n}$ yields $P, M \in \PSD{n}$ with $B = P - M$ and $PM = MP = 0$. Let $t := \sqrt{(\sqrt{13}-1)/6}$, the unique positive root of $3t^4 + t^2 - 1 = 0$ (so $\sqrt{13} = 6t^2 + 1$ and $c_3^* = \frac{10 - 13t^2}{9}$). Working over the exact algebraic number ring $\Z[t]/(3t^4 + t^2 - 1)$ in the canonicalized cyclic/reversal trace algebra on $(A, P, M)$ modulo $PM = MP = 0$, we construct $5$ symmetry-reduced Gram blocks ($17$ squares, expanding to $21$ Frobenius norms) whose leading rank-revealing Schur pivots are certified strictly positive via rational-interval bounds on $t$ (with identically zero terminal Schur complements) and whose orbit sum identically equals $\lVert(A+iB)^3\rVert_F^2 - c_3^* \RePart\tr(A^6)$ (\code{SexticJordanC3Star.lean}). Attainment at $A = \diag(1, 0)$, $B = t\,\sigma_x$ follows by direct $2 \times 2$ multiplication.
   \item \emph{Octic $\frac{5}{64}$ (unsplit), octic $\frac{831}{10000}$ (Jordan-split), and decic $\frac{69}{10000}$ (unsplit):} Each bound is certified by an explicit family of symmetric integer Gram matrices ($8$ blocks / $17$ squares for unsplit octic; $5$ blocks / $52$ symmetry-reduced squares / $64$ norms for Jordan-split octic; $4$ blocks / $48$ squares for unsplit decic) proved positive definite by fraction-free integer Bareiss elimination, with exact zero polynomial residual on every cyclic word orbit (\code{OcticUnsplitNCSOS.lean}, \code{OcticJordanNCSOS.lean}, \code{DecicUnsplitNCSOS.lean}).
@@ -679,8 +687,8 @@ Shard & Config & Theorems & Scope Covered \\
 \midrule
 Pillar 1 & \code{comparator-multinomial.json} & $8$ & Theorem~\ref{thm:multinomial}, Proposition~\ref{prop:douglas} \\
 Pillar 2 & \code{comparator-schatten.json} & $13$ & Theorem~\ref{thm:schatten}, Lemma~\ref{lem:sandwich-core} \\
-Pillar 3 & \code{comparator-majorization.json} & $12$ & Theorem~\ref{thm:majorization}, Lemma~\ref{lem:zhang23}, Propositions~\ref{prop:cordes-dyadic} and~\ref{prop:exp-chain} \\
-Pillar 4 & \code{comparator-ncsos.json} & $17$ & Theorem~\ref{thm:ncsos} (zero \code{LibOp}/\code{LibF} imports) \\
+Pillar 3 & \code{comparator-majorization.json} & $12$ & Theorem~\ref{thm:majorization}, Lemma~\ref{lem:zhang23}, Props.~\ref{prop:cordes-dyadic}, \ref{prop:exp-chain} \\
+Pillar 4 & \code{comparator-ncsos.json} & $17$ & Theorem~\ref{thm:ncsos}, Lemma~\ref{lem:nilpotent-barrier} (no \code{LibOp}/\code{LibF}) \\
 \bottomrule
 \end{tabular}
 \vspace{-0.4em}
