@@ -14,18 +14,15 @@ import sympy as sp
 flint.ctx.dps = 60
 
 
-def arb_mat_mul(A: flint.arb_mat, B: flint.arb_mat) -> flint.arb_mat:
-    return A * B
-
-
 def acb_mat_herm_eigs(M: flint.acb_mat) -> list[flint.arb]:
     """Compute real eigenvalues of a Hermitian matrix via FLINT acb_mat.eig()."""
     vals = M.eig()
+    tol = flint.arb("1e-45")
     reals = []
     for v in vals:
-        assert abs(float(v.imag)) < 1e-45, f"Non-real eigenvalue: {v}"
+        assert abs(v.imag) < tol, f"Non-real eigenvalue: {v}"
         reals.append(v.real)
-    reals.sort(key=lambda x: float(x), reverse=True)
+    reals.sort(key=lambda x: float(x.mid()), reverse=True)
     return reals
 
 
@@ -95,11 +92,12 @@ def check_1_multinomial() -> None:
         S = flint.acb_mat(2, 2)
         for A in mats:
             S = S + A
+        tol_sum = flint.arb("1e-50")
         for i in range(2):
             for j in range(2):
-                target = 1 if i == j else 0
-                assert abs(float((S[i, j] - target).real)) < 1e-50
-                assert abs(float((S[i, j] - target).imag)) < 1e-50
+                target = flint.arb(1 if i == j else 0)
+                assert abs(S[i, j].real - target) < tol_sum
+                assert abs(S[i, j].imag) < tol_sum
 
         def fl_tr4(P, Q, R, T):
             return (P * Q * R * T).trace().real
@@ -220,10 +218,13 @@ def check_3_majorization() -> None:
     assert abs(sum_Mid - sum_Re) < flint.arb("1e-45"), "Trace equality failed"
     print("  [PASS] 3x3 non-commuting exp majorization chain verified to < 1e-45 (incl. det & trace equalities)")
 
-    # 3b. f^(4) > 0 separation of Kumar-Meka Thm. 9 from weak majorization
+    # 3b. Zhang Conjecture 5.5 d=2 odd-degree counterexample when tr(A + B) < 0 (Theorem 3(i))
     Az = sp.Matrix([[1, 0], [0, -1]])
     Bx = sp.Matrix([[0, 1], [1, 0]])
-    H = Az + Bx
+    A_neg = -sp.eye(2) + Az
+    B_neg = Bx
+    H_neg = A_neg + B_neg
+    assert sp.simplify(H_neg.trace()) == -2
 
     def Rk(A, B, k):
         tot = sp.zeros(A.rows)
@@ -231,16 +232,23 @@ def check_3_majorization() -> None:
             tot += sp.binomial(k, p) * (A**p * B**(k - p) + B**(k - p) * A**p)
         return sp.Rational(1, 2) * tot
 
+    tr_H5 = sp.simplify((H_neg**5).trace())
+    tr_R5 = sp.simplify(Rk(A_neg, B_neg, 5).trace())
+    assert tr_R5 < tr_H5, f"Expected tr(R_5) < tr(H^5), got {tr_R5} vs {tr_H5}"
+    print(f"  [PASS] Zhang Conj. 5.5 d=2 odd counterexample (tr(H) = -2 < 0): tr(R_5) = {tr_R5} < {tr_H5} = tr(H^5)")
+
+    # 3c. f^(4) > 0 separation of Kumar-Meka Thm. 9 from weak majorization (Theorem 3(ii))
+    H = Az + Bx
     fH = H**3 - 10 * H + sp.Rational(1, 100) * H**4
     Rf = Rk(Az, Bx, 3) - 10 * Rk(Az, Bx, 1) + sp.Rational(1, 100) * Rk(Az, Bx, 4)
     tr_fH = sp.simplify(fH.trace())
     tr_Rf = sp.simplify(Rf.trace())
-    ev_fH = sorted([float(sp.N(e, 30)) for e in fH.eigenvals(multiple=True)], reverse=True)
-    ev_Rf = sorted([float(sp.N(e, 30)) for e in Rf.eigenvals(multiple=True)], reverse=True)
+    ev_fH = sorted([sp.N(e, 50) for e in fH.eigenvals(multiple=True)], reverse=True)
+    ev_Rf = sorted([sp.N(e, 50) for e in Rf.eigenvals(multiple=True)], reverse=True)
     assert tr_fH < tr_Rf and ev_Rf[0] < ev_fH[0]
-    print(f"  [PASS] f^(4)>0 Pauli separation: Tr(f(H))={tr_fH} < Tr(R_f)={tr_Rf}, yet lambda_max(R_f)={ev_Rf[0]:.6f} < lambda_max(f(H))={ev_fH[0]:.6f}")
+    print(f"  [PASS] f^(4)>0 Pauli separation: Tr(f(H))={tr_fH} < Tr(R_f)={tr_Rf}, yet lambda_max(R_f)={sp.N(ev_Rf[0], 8)} < lambda_max(f(H))={sp.N(ev_fH[0], 8)}")
 
-    # 3c. 3x3 SPD simple-spectrum refutation of Zhang Prop. 5.1 / Thm. 5.3 eq. (5.1)
+    # 3d. 3x3 SPD simple-spectrum refutation of Zhang Prop. 5.1 / Thm. 5.3 eq. (5.1) (Theorem 3(iii))
     A3 = sp.Matrix([[3, 1, 0], [1, 3, 1], [0, 1, 1]])
     B3 = sp.Matrix([[3, -1, 0], [-1, sp.Rational(149, 50), -1], [0, -1, 1]])
     H3 = A3 + B3
@@ -320,7 +328,7 @@ def check_4_ncsos_and_nilpotent() -> None:
     roots = sp.nroots(sp.diff(p2, x), n=60)
     real_root = [r for r in roots if abs(sp.im(r)) < 1e-40][0]
     c4_2 = sp.re(p2.subs(x, real_root))
-    assert float(c4_2) > 877 / 10000
+    assert c4_2 > sp.Rational(877, 10000)
     # 3x3 rank-1 tridiagonal witness at x = 416/1000, y = 73/1000
     xw, yw = sp.Rational(416, 1000), sp.Rational(73, 1000)
     f3_w = 2 * (xw + yw)**4 - 4 * xw * yw * (xw + yw) + 4 * xw**2 - 4 * xw + 1
@@ -341,12 +349,13 @@ def check_4_ncsos_and_nilpotent() -> None:
     # Expanding around b1 = b2 = 0 at lam = 0 shows all quadratic terms in (b1, b2) are strictly positive!
     num_lam0 = sp.expand(num_g.subs(lam, 0))
     H_b = sp.hessian(num_lam0, (b1, b2)).subs({b1: 0, b2: 0, r: sp.sqrt(real_root)})
-    h00 = float(sp.re(H_b[0, 0]))
-    hdet = float(sp.re(H_b.det()))
+    h00 = sp.re(sp.N(H_b[0, 0], 50))
+    hdet = sp.re(sp.N(H_b.det(), 50))
     assert h00 > 0 and hdet > 0, f"Hessian in (b1, b2) not PD: h00={h00}, det={hdet}"
-    octic_gap_pct = (float(f3_w) - 831 / 10000) / float(f3_w) * 100
-    assert abs(octic_gap_pct - 0.098456) < 1e-4
-    print(f"  [PASS] Octic 2x2 opt c_4^*(2) = {sp.N(c4_2, 16)} > 877/10000 > 832/10000 > f_3(0.416,0.073) = {float(f3_w):.10f} > 831/10000 (gap = {octic_gap_pct:.4f}%)")
+    f3_w_arb = flint.arb(int(f3_w.p)) / flint.arb(int(f3_w.q))
+    octic_gap_pct = (f3_w_arb - flint.arb(831) / 10000) / f3_w_arb * 100
+    assert abs(octic_gap_pct - flint.arb("0.098456")) < flint.arb("1e-4")
+    print(f"  [PASS] Octic 2x2 opt c_4^*(2) = {sp.N(c4_2, 16)} > 877/10000 > 832/10000 > f_3(0.416,0.073) = {f3_w_arb.str(12)} > 831/10000 (gap = {octic_gap_pct.str(6)}%)")
 
     # 4e. Indefinite nilpotent U_3 and U_4 counterexamples
     U3 = sp.Matrix([[0, 1, 1], [0, 0, 1], [0, 0, 0]])

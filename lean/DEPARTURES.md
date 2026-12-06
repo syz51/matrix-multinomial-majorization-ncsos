@@ -15,6 +15,10 @@ This log records only the standard Lean 4 / Mathlib representational conventions
 3. **Matrix exponential via Mathlib `NormedSpace.exp` (`matrixExp`).**
    - *Lean 4 (`LibF/MatrixExpLieTrotter.lean`):* Defines `matrixExp A := clmToMat (NormedSpace.exp (matToCLM A))` using Mathlib's Banach-algebra exponential series on `EuclideanSpace ℂ (Fin d) →L[ℂ] EuclideanSpace ℂ (Fin d)`, proved Hermitian (`matrixExp_isHermitian`), PSD (`matrixExp_posSemidef`), and satisfying the Lie–Trotter product limit (`tendsto_lie_trotter`).
 
-4. **Contextual decimal approximations in prose.**
-   - All 50 comparator-checked theorems (Theorems 1–4, Propositions 5 and 7, Lemmas 6 and 8) and 5 raw-Mathlib headline corollaries (`Headline.lean`) are 100% formally verified in Lean 4 with exact rational/algebraic bounds.
-   - Contextual floating-point illustrations in prose (`1 - 3/π^2 ≈ 0.696036449`, `c_3^* ≈ 0.4838487670`, `0.968%` unsplit gap, `c_4^*(2) ≈ 0.0877426888`, `0.0985%` octic gap vs. the explicit `3 × 3` witness, and decimal eigenvalues `8.565281 < 11.353708` in Theorem 3(iii)) are independently cross-checked to 60 digits in [`scripts/verify_flint.py`](../scripts/verify_flint.py).
+4. **Symmetry-adapted real basis in `sextic_unsplit_23_48_sos_impossibility`.**
+   - *Manuscript:* States that no unsplit degree-6 NC-SOS in `(A, B)` (with $`A = R^2 \succeq 0`$ and unconstrained Hermitian $`B`$) over the four symmetry-adapted monomial bases `(A^3, AB^2, BAB, B^2A)`, `(A^2B, ABA, BA^2, B^3)`, `(RA^2R, RB^2R)`, `(RABR, RBAR)` can certify $`c > 23/48`$.
+   - *Lean 4 (`StatementNCSOS.lean`):* Formalizes weak duality directly over arbitrary finite lists `(vs, us, ws, zs)` of real coefficient tuples matching the 8 cyclic degree-6 word equations in those four symmetry-adapted real bases. The standard reduction of an arbitrary complex-coefficient tracial degree-6 NC-SOS in `(R, B)` to these four real symmetry-adapted blocks (via real-part projection and $`B \mapsto -B`$/reversal parity) is explained in prose rather than formalized inside the free $*$-algebra.
+
+5. **Contextual decimal approximations in prose.**
+   - All 50 comparator-checked theorems (Theorems 1–4, Propositions 5, 8, and 9, Lemmas 6, 7, and 10) and 5 raw-Mathlib headline corollaries (`Headline.lean`) are 100% formally verified in Lean 4 with exact rational/algebraic bounds.
+   - Contextual floating-point illustrations in prose (`1 - 3/π^2 ≈ 0.696036449`, `c_3^* ≈ 0.4838487670`, `0.968%` unsplit gap, `c_4^*(2) ≈ 0.0877426888`, `0.0985%` octic gap vs. the explicit `3 × 3` witness, and decimal eigenvalues `8.565281 < 11.353708` in Theorem 3(ii)) are independently cross-checked to 60 digits in [`scripts/verify_flint.py`](../scripts/verify_flint.py).
