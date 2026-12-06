@@ -16,6 +16,7 @@
   pdfsubject={Matrix analysis, noncommutative multinomial inequalities, Schatten norms, Ky Fan majorization, Golden-Thompson, Zhang majorization, noncommutative sum-of-squares, Lean 4 formal verification},
 ]{hyperref}
 \emergencystretch=2em
+\allowdisplaybreaks
 \newcommand{\code}[1]{{\small\texttt{#1}}}
 
 \theoremstyle{plain}
@@ -281,6 +282,7 @@ Direct $2 \times 2$ evaluation on the Mercedes-Benz POVM gives $A_0 + A_1 + A_2 
 
 For $m = 4$, averaging the $m = 3$ root-of-unity contraction argument over sub-triples yields only $\frac{25}{32} = 0.78125$, leaving a $\frac{1}{32}$ gap to the planar $4$-gon value $\frac{13}{16} = 0.8125$.
 To close this gap sharply for all $n \ge 1$, write $A_k = R_k^2$ with $R_k := A_k^{1/2} \in \Herm{n}$ ($k = 0, 1, 2, 3$) and let $S := A_0 + A_1 + A_2 + A_3$.
+The certificate below was located numerically by solving a symmetry-reduced semidefinite program (SDP) over cyclic degree-$4$ words and rounding the resulting Gram matrix to small integers; however, the proof itself is purely algebraic and depends in no way on the search procedure.
 Indexing $j$ cyclically modulo $4$ and using $\lVert R_p X R_q \rVert_F^2 = \RePart\tr(A_p X A_q X)$ for Hermitian $X$, direct cyclic-trace expansion verifies the exact $11$-orbit ($33$-square) integer NC-SOS identity
 \begin{align}\label{eq:13-16-sos}
   &16\,M_4^{\mathrm{ord}}(A_0, A_1, A_2, A_3) - 13\,\RePart\tr(S^4) \nonumber\\
@@ -320,7 +322,7 @@ For any $a, b, c, d \in \{0, \dots, m-1\}$, direct evaluation of $\langle v_a, v
   &\;=\; \frac{1}{m^4}\Bigl(2 + 2\bigl(C(a,b) + C(b,c) + C(c,d) + C(d,a) + C(a,c) + C(b,d)\bigr) \\
   &\qquad\quad + 2\RePart(\zeta_m^{b-a+d-c})\Bigr).
 \end{align*}
-Splitting $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})$ into its five index-multiplicity classes and substituting $\sum_{a<b} C(a,b) = -\frac{m}{2}$ (noting that each pair $a < b$ appears in $m - 2$ ordered triples and in $\binom{m-2}{2}$ ordered quadruples) evaluates the first four classes immediately:
+Splitting $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})$ into its five index-multiplicity classes and using $\sum_{a<b} C(a,b) = -\frac{m}{2}$ (each pair $a < b$ appears in $m - 2$ ordered triples and $\binom{m-2}{2}$ ordered quadruples) evaluates the first four classes immediately:
 \begin{align*}
   \text{Class } (4): &\quad \frac{16m}{m^4}, &
   \text{Class } (3,1): &\quad \frac{64\binom{m}{2} - 32m}{m^4}, \\
