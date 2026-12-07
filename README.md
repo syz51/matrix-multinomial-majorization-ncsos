@@ -9,6 +9,11 @@
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 50 comparator-checked theorems verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/INDEX.md`](lean/INDEX.md)), and 60-digit FLINT / SymPy verification suite.
 
+> **Companion Journal-Ready Split (Dec 2026):** For focused journal submission with complete self-contained proofs (and dropping unused textbook Section 4.2), this archival multi-part compendium (`v1.0.0`/`v1.1.0`, [`PALOMAR-2026-12-06-000007`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007&version=1)) has been split into three standalone companion papers:
+> - **Paper 1 (Matrix Multinomial & Schatten-Sₚ Majorization):** [`syz51/matrix-multinomial-schatten-majorization`](https://github.com/syz51/matrix-multinomial-schatten-majorization) · Zenodo Concept DOI [`10.5281/zenodo.24947251`](https://doi.org/10.5281/zenodo.24947251)
+> - **Paper 2 (Zhang Higher-Order Binomial Majorization Obstruction):** [`syz51/zhang-binomial-majorization-obstruction`](https://github.com/syz51/zhang-binomial-majorization-obstruction) · Zenodo Concept DOI [`10.5281/zenodo.24947323`](https://doi.org/10.5281/zenodo.24947323)
+> - **Paper 3 (Accretive Matrix Powers & Jordan-Split NC-SOS):** [`syz51/accretive-matrix-powers-jordan-ncsos`](https://github.com/syz51/accretive-matrix-powers-jordan-ncsos) · Zenodo Concept DOI [`10.5281/zenodo.24947344`](https://doi.org/10.5281/zenodo.24947344)
+
 ## Main Results
 
 Motivated by recent noncommutative binomial and majorization results of Kumar–Meka (`arXiv:2611.33774v1`) and Zhang (*Linear Algebra Appl.* **755**, 2027, `doi:10.1016/j.laa.2026.10.036`), we establish four interconnected families of sharp matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex matrices:
