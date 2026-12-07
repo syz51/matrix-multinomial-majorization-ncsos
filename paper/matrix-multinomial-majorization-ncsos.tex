@@ -48,7 +48,8 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 5, 2026}
+\date{December 7, 2026}
+\thanks{Code, Lean~4 formalization, and scripts: \href{https://github.com/syz51/matrix-multinomial-majorization-ncsos}{\texttt{github.com/syz51/matrix-multinomial-majorization-ncsos}}. Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24864983}{\texttt{10.5281/zenodo.24864983}}; Palomar Registry: \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007\&version=1}{\texttt{PALOMAR-2026-12-06-000007}} (independently reviewed raw-Mathlib statement surface \texttt{lean/Headline.lean}).}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -64,12 +65,12 @@
 \begin{document}
 
 \begin{abstract}
-We establish four interconnected families of sharp finite-dimensional matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates, resolving open questions raised by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}.
+Motivated by recent noncommutative binomial and majorization theorems of Kumar--Meka~\cite{KumarMeka2026} and Zhang~\cite{Zhang2026}, we establish four interconnected families of sharp finite-dimensional matrix inequalities, structural counterexamples, and exact noncommutative sum-of-squares (NC-SOS) certificates.
 First, for positive semidefinite (PSD) matrices we prove sharp ordered quartic matrix multinomial lower bounds with exact constants $\frac{8}{9}$ for $m = 3$ and $\frac{13}{16}$ for $m = 4$ (via an explicit $11$-orbit integer NC-SOS identity), together with the exact planar $m$-gon law $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1}) = 2 - \frac{6}{m^2}\cot^2(\frac{\pi}{m})$ for all $m \ge 3$.
 Second, we prove the universal Ky Fan Hermitian sandwich majorization $\lVert S^2 - 2H^2 \rVert_{(k)} \le \lVert S^2 \rVert_{(k)}$ ($-S \preceq H \preceq S$) and deduce the full Schatten-$S_p$ ($1 \le p \le \infty$) contraction parallelogram inequality, together with sharp boundary counterexamples.
-Third, we resolve Zhang's Conjecture~5.5~\cite{Zhang2026} at $d = 2$ (all even degrees unconditionally; for noncommuting pairs $AB \neq BA$, all odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$, with equality for commuting pairs), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template (Proposition~5.1 and Theorem~5.3, eq.~(5.1)), accompanied by a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain.
-Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove a five-line shifted quartic bound for semibounded $A \succeq -cI$ and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, an unconditional $n = 3 < n = 2$ octic dimension drop, and indefinite nilpotent counterexamples (analyzed via a supporting nilpotent real-part barrier lemma).
-Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations) is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
+Third, we settle Zhang's Conjecture~5.5~\cite{Zhang2026} for $d = 2$ (all even degrees unconditionally; for noncommuting pairs $AB \neq BA$, all odd degrees $2n + 1 \ge 5$ iff $\tr(A + B) \ge 0$, with equality for commuting pairs), separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct a $3 \times 3$ strictly positive definite pair ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template (Proposition~5.1 and Theorem~5.3, eq.~(5.1)).
+Fourth, for powers of $A + iB$ ($A \succeq 0$, $B = B^*$) we prove a five-line shifted quartic bound for semibounded $A \succeq -cI$ and a Jordan-split NC-SOS hierarchy yielding the exact sharp sextic constant $c_3^* = \frac{73 - 13\sqrt{13}}{54}$ (strictly beating the certified $\frac{23}{48}$ unsplit degree-$6$ NC-SOS ceiling), near-sharp all-dimension octic ($\frac{831}{10000}$) and decic ($\frac{69}{10000}$) bounds, an unconditional $n = 3 < n = 2$ octic dimension drop, and indefinite nilpotent counterexamples (analyzed via a supporting nilpotent real-part barrier lemma).
+Every numbered theorem, proposition, and lemma ($50$ comparator-checked declarations) is formally verified in Lean~4 directly from standard Mathlib definitions; for the $\frac{23}{48}$ unsplit sextic ceiling, Lean formalizes weak duality over the four real symmetry-adapted word bases while the complex-to-real symmetry reduction is given in prose.
 \end{abstract}
 
 \maketitle
@@ -86,8 +87,10 @@ In this paper we answer these questions across four closely connected problems:
   \item \emph{Ordered quartic matrix multinomial inequalities (Section~\ref{sec:multinomial}):} Passing from two PSD matrices to $m \ge 3$ reverses the Kumar--Meka direction strictly below $1$. We determine the exact sharp dimension-free constants $\frac{8}{9}$ ($m = 3$) and $\frac{13}{16}$ ($m = 4$), and derive the exact closed-form deficit of the planar $m$-gon positive operator-valued measure (POVM) for every $m \ge 3$.
   \item \emph{Schatten-$S_p$ contraction parallelograms and Hermitian sandwiches (Section~\ref{sec:schatten}):} The proof of the $\frac{8}{9}$ trinomial bound hinges on an exact Frobenius ($p = 2$) self-commutator parallelogram inequality for contractions. Extending it to all Schatten norms $1 \le p \le \infty$ uncovers a universal Ky Fan weak-majorization theorem for Hermitian sandwiches $-S \preceq H \preceq S$, together with sharp boundary counterexamples.
   \item \emph{Zhang's conjectures and trace-majorization separation (Section~\ref{sec:majorization}):} Moving from quartic powers to all degrees, we completely settle Zhang's Conjecture~5.5 for $2 \times 2$ Hermitian matrices, separate $f^{(4)} > 0$ trace dominance from weak majorization, and construct an explicit $3 \times 3$ strictly positive definite pair ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template (without contradicting his cubic or quartic results), alongside a self-contained Lean~4 formalization of the classical Araki--Lieb--Thirring / Ky Fan exponential majorization chain in Proposition~\ref{prop:exp-chain}.
-  \item \emph{Powers of $A + iB$, shifted quartic bypass, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here a supporting nilpotent real-part barrier lemma ($U^r = 0$) explains why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and tight all-dimension octic/decic bounds.
+  \item \emph{Powers of $A + iB$, shifted quartic bypass, and Jordan-split NC-SOS (Section~\ref{sec:ncsos}):} Finally, replacing the sum of two Hermitian matrices by a complex combination $A + iB$ ($A \succeq 0$, $B \in \Herm{n}$) leads to the dimension-free lower-bound problem $\lVert (A + iB)^r \rVert_F^2 \ge c_r \RePart\tr(A^{2r})$. Here a supporting nilpotent real-part barrier lemma ($U^r = 0$) explains why $A \succeq 0$ is essential for $r \ge 3$ (whereas $r = 2$ still admits a sharp shifted bound for semibounded $A \succeq -cI$), and spectral Jordan splitting $B = B_+ - B_-$ breaks the exact unsplit degree-$6$ NC-SOS barrier $\frac{23}{48}$ to recover the sharp sextic constant $c_3^*$ and near-sharp all-dimension octic and decic bounds (within $0.1\%$ of the $3 \times 3$ octic upper witness $0.083182$ and within $8.5\%$ of the $3 \times 3$ decic upper witness $0.007538$).
 \end{enumerate}
+
+The LaTeX source, Lean~4 formalization, and $60$-digit FLINT/SymPy verification scripts are publicly archived at \url{https://github.com/syz51/matrix-multinomial-majorization-ncsos} and under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24864983}{\nolinkurl{10.5281/zenodo.24864983}}, with an independently reviewed Palomar Registry certificate \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007\&version=1}{\nolinkurl{PALOMAR-2026-12-06-000007}} covering the raw-Mathlib statement surface \code{lean/Headline.lean}.
 
 \subsection{Notation}
 Throughout, $\Mat{n}$ denotes the algebra of $n \times n$ complex matrices with identity $I = I_n$, conjugate transpose $M^*$, Hermitian part $\RePart(M) := \frac{1}{2}(M + M^*)$, trace $\tr(M)$, Frobenius inner product $\langle X, Y \rangle_F := \RePart\tr(X^* Y)$, and squared Frobenius norm $\lVert M \rVert_F^2 := \RePart\tr(M^* M)$.
@@ -192,6 +195,11 @@ and extend this linearly to any real polynomial $f(x) = \sum_{k=0}^m c_k x^k$ by
   Consequently, neither $R_5(A, B) - H^5$ nor $R_6(A, B) - H^6$ admits a decomposition of the form $\sum_{j=1}^m c_j [X, [X, f_j(H)]] + \sum_{q=1}^\ell W_q^* W_q$ with $c_j \ge 0$ and monotone nondecreasing $f_j : \R \to \R$ (Zhang~\cite[eq.~(5.1)]{Zhang2026}).
 \end{enumerate}
 \end{theorem}
+
+Three scope clarifications accompany Theorem~\ref{thm:majorization}.
+In Part~\textup{(i)}, Kumar and Meka~\cite[p.~1 and Footnote~2]{KumarMeka2026} already noted that odd $k \ge 5$ fails at $d = 2$ via $A = -\diag(1,0)$ and $B = -\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$; Part~\textup{(i)} sharpens this to the exact necessary and sufficient criterion $\tr(A+B) \ge 0$ for noncommuting $2 \times 2$ pairs, while we caution in Section~\ref{sec:majorization} that $\tr(A+B) \ge 0$ is $d = 2$-specific and fails on roughly $18$--$19\%$ of random $3 \times 3$ Hermitian pairs with $\tr(A+B) \ge 0$ at $k = 5$.
+Part~\textup{(ii)} demonstrates that Kumar--Meka's fourth-order trace inequality~\cite[Theorem~9]{KumarMeka2026} ($f^{(4)} > 0$) does not lift to weak majorization even for $2 \times 2$ anticommuting Pauli matrices, despite holding for every even monomial $x^{2n}$.
+In Part~\textup{(iii)}, on that exact $3 \times 3$ SPD pair $(A, B)$ weak majorization $\lambda(H^k) \prec_w \lambda(R_k)$ still holds strictly for $k = 5, 6, 7$ (see Section~\ref{sec:majorization}), underscoring that Part~\textup{(iii)} rules out Zhang's decomposition proof method rather than refuting Conjecture~5.5 on $\mathcal{H}_3^{++}$.
 
 Finally, we pass from sums of two Hermitian matrices to the complex combination $V = A + iB$ ($A, B \in \Herm{n}$) and ask how small $\lVert (A + iB)^r \rVert_F^2$ can be relative to $\RePart\tr(A^{2r})$.
 If $A$ is allowed to be indefinite, then choosing $U = A + iB$ to be any $r$-nilpotent matrix ($U^r = 0$) makes $\lVert (A + iB)^r \rVert_F^2 = 0$ even when $A \neq 0$ (quantified in the supporting nilpotent real-part barrier Lemma~\ref{lem:nilpotent-barrier} of Section~\ref{sec:ncsos}).
@@ -329,7 +337,27 @@ Splitting $M_m^{\mathrm{ord}}(A_0, \dots, A_{m-1})$ into its five index-multipli
   \text{Class } (2,2): &\quad \frac{48\binom{m}{2} - 24m}{m^4}, &
   \text{Class } (2,1,1): &\quad \frac{144\binom{m}{3} - 72m(m-2)}{m^4}.
 \end{align*}
-For the strictly ordered quadruple class $(1,1,1,1)$ (weight $24$), the constant and pairwise $C(\cdot,\cdot)$ terms contribute $\frac{1}{m^4}\bigl(48\binom{m}{4} - 24m\binom{m-2}{2}\bigr)$. For the alternating phase sum, fixing $b < c$ and evaluating the inner geometric prefix sum over $a < b$ and suffix sum over $d > c$ factors the sum as $|1 - \zeta_m|^{-2} \sum_{0 \le b < c < m} (1 - \zeta_m^b)(\bar{\zeta}_m^c - \zeta_m)$; applying $\sum_{k=0}^{m-1} k\zeta_m^k = \frac{m}{\zeta_m - 1}$ and $|1 - \zeta_m|^2 = 4\sin^2(\pi/m)$ yields
+For the strictly ordered quadruple class $(1,1,1,1)$ (weight $24$), the constant and pairwise $C(\cdot,\cdot)$ terms contribute $\frac{1}{m^4}\bigl(48\binom{m}{4} - 24m\binom{m-2}{2}\bigr)$.
+For the alternating phase sum, fixing $0 \le b < c < m$ and evaluating the inner geometric prefix sum over $0 \le a < b$ and suffix sum over $c < d < m$ gives
+\[
+  \sum_{a=0}^{b-1} \zeta_m^{b-a} \;=\; \frac{\zeta_m(1 - \zeta_m^b)}{1 - \zeta_m} \;=\; -\frac{1 - \zeta_m^b}{1 - \bar{\zeta}_m},
+  \qquad
+  \sum_{d=c+1}^{m-1} \zeta_m^{d-c} \;=\; \frac{\zeta_m - \zeta_m^{m-c}}{1 - \zeta_m} \;=\; -\frac{\bar{\zeta}_m^c - \zeta_m}{1 - \zeta_m}.
+\]
+Multiplying these factors and summing over $0 \le b < c < m$ yields
+\begin{align*}
+  \sum_{0 \le a < b < c < d < m} \zeta_m^{b-a+d-c}
+  &\;=\; \frac{1}{|1 - \zeta_m|^2} \sum_{0 \le b < c < m} (1 - \zeta_m^b)(\bar{\zeta}_m^c - \zeta_m) \\
+  &\;=\; \frac{1}{|1 - \zeta_m|^2}\!\left(
+    \sum_{c=0}^{m-1} c\,\bar{\zeta}_m^c
+    + \sum_{b=0}^{m-1} (m - 1 - b)\zeta_m^{b+1}
+    - \sum_{0 \le b < c < m} \zeta_m^{b-c}
+    - \binom{m}{2}\zeta_m
+  \right).
+\end{align*}
+Using $\sum_{k=0}^{m-1} \zeta_m^k = 0$ and $\sum_{k=0}^{m-1} k\zeta_m^k = \frac{m}{\zeta_m - 1}$, the first two parenthesized sums each equal $-\frac{m\zeta_m}{\zeta_m - 1}$, whose real part is $-\frac{m}{2}$ (since $-\frac{\zeta_m}{\zeta_m - 1} = -\frac{1 - \zeta_m}{|1 - \zeta_m|^2}$ has real part $-\frac{1}{2}$).
+The third sum has real part $-\sum_{0 \le b < c < m} C(b,c) = +\frac{m}{2}$, and the fourth has real part $-\frac{m(m-1)}{2}\cos\!\left(\frac{2\pi}{m}\right) = -\frac{m(m-1)}{2} + m(m-1)\sin^2\!\left(\frac{\pi}{m}\right)$.
+Combining these four real parts gives $-\frac{m^2}{2} + m(m-1)\sin^2\!\left(\frac{\pi}{m}\right)$; dividing by $|1 - \zeta_m|^2 = 4\sin^2(\pi/m)$ and multiplying by $48$ yields
 \[
   48 \sum_{0 \le a < b < c < d < m} \RePart\!\left(\zeta_m^{b-a+d-c}\right)
   \;=\; 12m(m-1) - \frac{6m^2}{\sin^2(\pi/m)}.
@@ -441,7 +469,7 @@ Applying Part~(i) to $(\widetilde{S}, \widetilde{H})$ yields, for every $1 \le p
   \lVert S^2 - 2P \rVert_{S_p}^p + \lVert S^2 - 2Q \rVert_{S_p}^p \;=\; \lVert \widetilde{S}^2 - 2\widetilde{H}^2 \rVert_{S_p}^p \;\le\; \lVert \widetilde{S}^2 \rVert_{S_p}^p \;=\; 2\,\lVert S^2 \rVert_{S_p}^p.
 \end{equation}
 Setting $X := S^2 - 2P$ and $Y := S^2 - 2Q$, we have $\frac{X+Y}{2} = S^2 - P - Q$ and $\frac{Y-X}{2} = P - Q$.
-Applying the McCarthy--Clarkson inequalities~\cite{McCarthy1967}:
+Applying the McCarthy--Clarkson inequalities~\cite[Theorem~2.7]{McCarthy1967}:
 \begin{itemize}
   \item For $2 \le p < \infty$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^p + \lVert \frac{X-Y}{2} \rVert_{S_p}^p \le \frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p) \le \lVert S^2 \rVert_{S_p}^p$.
   \item For $1 < p \le 2$ with $p^{-1} + q^{-1} = 1$: $\lVert \frac{X+Y}{2} \rVert_{S_p}^q + \lVert \frac{X-Y}{2} \rVert_{S_p}^q \le (\frac{1}{2}(\lVert X \rVert_{S_p}^p + \lVert Y \rVert_{S_p}^p))^{q/p} \le \lVert S^2 \rVert_{S_p}^q$.
@@ -501,13 +529,20 @@ For the half-trace, $u \mapsto f_{\mathrm{even}}(c, \sqrt{u}) = \sum_{j \ge 0} \
 Consequently, Jensen's inequality in $u$ gives both $\tr((A+B)^{2n}) \le \tr(R_{2n})$ and $\lambda_1((A+B)^{2n}) \le \lambda_1(R_{2n})$ unconditionally for all even $k = 2n$.
 For noncommuting $A, B$ ($\alpha, \beta, p, q > 0$, so $(\alpha+\beta)^2 \neq (\alpha-\beta)^2$) and odd $k = 2n + 1 \ge 5$, when $c \ge 0$ both the trace and top-eigenvalue inequalities hold, establishing weak majorization, whereas when $c < 0$ strict concavity of $u \mapsto f_{\mathrm{even}}(c, \sqrt{u})$ forces $\tr(R_{2n+1}) < \tr((A+B)^{2n+1})$, refuting weak majorization.
 
+We note two points of attribution and dimensional scope.
+First, Kumar and Meka~\cite[p.~1 and Footnote~2]{KumarMeka2026} already observed that the odd-degree trace inequality fails for indefinite $2 \times 2$ Hermitian matrices at odd $k \ge 5$, via the explicit pair $A = -\diag(1, 0)$ and $B = -\bigl(\begin{smallmatrix} 1 & 1 \\ 1 & 1 \end{smallmatrix}\bigr)$ (which has $\tr(A + B) = -3 < 0$, yielding $\tr(R_5) = -138 < -123 = \tr((A+B)^5)$).
+Theorem~\ref{thm:majorization}(i) sharpens this observation to the exact necessary and sufficient threshold $\tr(A + B) \ge 0$ for noncommuting $2 \times 2$ Hermitian pairs and lifts it from trace dominance to full weak majorization.
+Second, the single-trace criterion $\tr(A + B) \ge 0$ is specific to $d = 2$ and does \emph{not} extend to $d \ge 3$: at $d = 3$ and $k = 5$, weak majorization fails empirically on roughly $18$--$19\%$ of random $3 \times 3$ Hermitian pairs conditioned on $\tr(A + B) \ge 0$ ($18.45\%$ across $20{,}000$ complex GUE samples).
+Concretely, the block-diagonal pair $A = \diag(4, 0, -2)$, $B = E_{23} + E_{32}$ satisfies $\tr(A + B) = 2 > 0$, yet $\tr(R_5(A, B)) - \tr((A+B)^5) = -40 < 0$ because the $2 \times 2$ lower-right block has negative trace $-2$.
+
 \emph{Part~(ii) ($f^{(4)} > 0$ separation).}
 For $A = \sigma_z$, $B = \sigma_x$ and $f(x) = x^3 - 10x + \frac{1}{100}x^4$, the anticommutation relations $\sigma_z^2 = \sigma_x^2 = I_2$ and $\sigma_z \sigma_x + \sigma_x \sigma_z = 0$ give $(\sigma_z + \sigma_x)^2 = 2 I_2$, $R_1(\sigma_z, \sigma_x) = \sigma_z + \sigma_x$, $R_3(\sigma_z, \sigma_x) = 4(\sigma_z + \sigma_x)$, and $R_4(\sigma_z, \sigma_x) = 8 I_2$. Hence
 \[
   f(\sigma_z + \sigma_x) \;=\; \frac{1}{25} I_2 - 8(\sigma_z + \sigma_x), \qquad
   R_f(\sigma_z, \sigma_x) \;=\; \frac{2}{25} I_2 - 6(\sigma_z + \sigma_x).
 \]
-Since $\sigma_z + \sigma_x$ has eigenvalues $\pm\sqrt{2}$, we obtain $\tr(f(\sigma_z + \sigma_x)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(\sigma_z, \sigma_x))$ (consistent with Kumar--Meka's trace theorem~\cite[Thm.~9]{KumarMeka2026}), whereas $\lambda_1(R_f(\sigma_z, \sigma_x)) = \frac{2}{25} + 6\sqrt{2} \approx 8.565281 < 11.353708 \approx \frac{1}{25} + 8\sqrt{2} = \lambda_1(f(\sigma_z + \sigma_x))$, proving that $f^{(4)} > 0$ trace dominance does not imply weak majorization even at $d = 2$.
+Since $\sigma_z + \sigma_x$ has eigenvalues $\pm\sqrt{2}$, we obtain $\tr(f(\sigma_z + \sigma_x)) = \frac{2}{25} < \frac{4}{25} = \tr(R_f(\sigma_z, \sigma_x))$ (consistent with Kumar--Meka's trace theorem~\cite[Theorem~9]{KumarMeka2026}), whereas $\lambda_1(R_f(\sigma_z, \sigma_x)) = \frac{2}{25} + 6\sqrt{2} \approx 8.565281 < 11.353708 \approx \frac{1}{25} + 8\sqrt{2} = \lambda_1(f(\sigma_z + \sigma_x))$.
+Structurally, this shows that Kumar--Meka's fourth-order trace inequality ($f^{(4)} > 0$) does not lift to weak majorization $\lambda(f(A+B)) \prec_w \lambda(R_f(A,B))$ even for $2 \times 2$ anticommuting Pauli matrices, despite weak majorization holding at $d = 2$ for every even monomial $x^{2n}$ by Part~(i).
 
 \emph{Part~(iii) ($3 \times 3$ SPD obstruction to extending Zhang Prop.~5.1 / Thm.~5.3 eq.~(5.1) to $k = 5, 6$).}
 We first isolate Zhang's Lemma~2.3 in basis-free form:
@@ -531,6 +566,8 @@ Now let $A, B \in \Mat{3}$ be the SPD pair in Theorem~\ref{thm:majorization}(iii
 For any monotone nondecreasing function $f_j : \R \to \R$, the matrix $F_j := f_j(H) = \diag(f_j(6), f_j(\frac{299}{50}), f_j(2))$ satisfies $F_j E_1 = f_j(6) E_1$ and $f_j(6) I - F_j \succeq 0$.
 By Lemma~\ref{lem:zhang23} and $E_1 W_q^* W_q E_1 \succeq 0$, every matrix $D$ of the form $\sum_j c_j [X, [X, f_j(H)]] + \sum_q W_q^* W_q$ ($c_j \ge 0$, $f_j$ monotone nondecreasing) obeys $\RePart\tr(E_1 D) \ge 0$.
 Yet exact rational matrix arithmetic certifies $\RePart\tr(E_1(R_5(A,B) - H^5)) = -\frac{145562}{15625} < 0$ and $\RePart\tr(E_1(R_6(A,B) - H^6)) = -\frac{649928561}{1250000} < 0$, ruling out the higher-degree ($k = 5, 6$) extension of Zhang's double-commutator-plus-SOS decomposition template~\cite[eq.~(5.1)]{Zhang2026} (without contradicting the cubic or quartic results) on strictly positive definite matrices with simple-spectrum sum $A + B$.
+Importantly, on this exact $3 \times 3$ SPD pair $(A, B)$, $60$-digit FLINT/Arb eigenvalue verification (\code{scripts/verify\_flint.py}) confirms that weak majorization $\lambda(H^k) \prec_w \lambda(R_k(A, B))$ still holds strictly for $k = 5, 6, 7$: all three leading partial-sum gaps $\sum_{j=1}^r (\lambda_j(R_k) - \lambda_j(H^k))$ ($r = 1, 2, 3$) remain strictly positive (at least $632.05$ for $k = 5$, $7974.22$ for $k = 6$, and $81839.36$ for $k = 7$).
+Thus Theorem~\ref{thm:majorization}(iii) is an obstruction to Zhang's fixed-$H$-eigenprojection proof method rather than a refutation of Conjecture~5.5 on $\mathcal{H}_3^{++}$, which remains open for $d \ge 3$ and $k \ge 5$.
 
 \subsection{Formalized classical exponential majorization chain}
 
@@ -652,27 +689,52 @@ gives objective value $t_{A^6} - 2t_{A^4 B^2} + 2t_{A^3BAB} + 3t_{A^2BA^2B} + 3t
   Q_4(z_0, z_1) \;=\; 0 \;\ge\; 0.
 \end{align*}
 By weak duality (evaluating the linear pseudo-moment functional on any finite sum of squared norms over these four bases matching the cyclic trace expansion of $\lVert(A+iB)^3\rVert_F^2 - c\RePart\tr(A^6)$), every such unsplit degree-$6$ NC-SOS satisfies $c \le \frac{23}{48}$.
+(Specifically, our Lean~4 theorem \code{sextic\_unsplit\_23\_48\_sos\_impossibility} formalizes weak duality directly over arbitrary finite sums of squares in these four real symmetry-adapted word bases, while the standard complex-to-real symmetry reduction of an arbitrary complex tracial degree-$6$ NC-SOS in $(R, B)$---via real-part projection and $B \mapsto -B$ / reversal parity---is presented here in prose; see \code{lean/DEPARTURES.md}, Item~4.)
 Thus $\frac{23}{48}$ is the \emph{exact} unsplit degree-$6$ NC-SOS ceiling, leaving a $0.968\%$ gap to the $2 \times 2$ optimum $c_3^* = \frac{73 - 13\sqrt{13}}{54} \approx 0.48384877$.
 
 \begin{remark}[Breaking the Unsplit Wall via Spectral Jordan Splitting]
 Why does unsplit NC-SOS stall at $\frac{23}{48}$? Because $B \in \Herm{n}$ is indefinite, unsplit monomials cannot enforce positivity of trace words such as $\tr(A^2 B_+^2 A B_-)$ where $B = B_+ - B_-$ is the orthogonal spectral Jordan decomposition $B = P - M$ ($P, M \succeq 0$, $PM = MP = 0$).
-Passing to the three-symbol PSD algebra $(A, P, M)$ with square roots $(R, S_P, S_M)$ and the orthogonality relations $PM = MP = 0$ strictly enlarges the positive trace cone~\cite{KlepPovh2010} and closes the sextic gap \emph{exactly} to $c_3^*$, while lifting the octic lower bound from $\frac{5}{64} = 0.078125$ to $\frac{831}{10000} = 0.0831$ (within $0.0985\%$ of the $3 \times 3$ upper witness).
+Passing to the three-symbol PSD algebra $(A, P, M)$ with square roots $(R, S_P, S_M)$ and the orthogonality relations $PM = MP = 0$ strictly enlarges the positive trace cone~\cite{KlepPovh2010} and closes the sextic gap \emph{exactly} to $c_3^*$, while lifting the octic lower bound from $\frac{5}{64} = 0.078125$ to $\frac{831}{10000} = 0.0831$ (within $0.0985\% < 0.1\%$ of the $3 \times 3$ octic upper witness $0.083182$).
+At degree~$10$, the unsplit certificate already yields the near-sharp all-dimension lower bound $\frac{69}{10000} = 0.0069$ (within $8.5\%$ of the best $n = 3$ rank-$1$ tridiagonal numerical upper witness $\approx 0.007538$, e.g.\ $0.00753830$ at $x = \frac{381}{1000}, y = \frac{3}{25}$); applying Jordan splitting at degree~$10$ is a natural next step to narrow that remaining $8.5\%$ gap.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ncsos}(ii)--(iii)]
-The unsplit $\frac{23}{48}$ identity and dual impossibility were proved above. For the remaining sharp and high-degree bounds in Parts~(ii)--(iii), the underlying Gram matrices involve $17$ to $64$ noncommutative or multivariate squares and are verified via exact computer-assisted algebraic certificates (details of the machine verification appear in Section~\ref{sec:verification}). We summarize the exact algebraic construction for each certificate:
+The unsplit $\frac{23}{48}$ identity and dual impossibility were proved above. For the remaining sharp and high-degree bounds in Parts~(ii)--(iii), the underlying Gram matrices involve $17$ to $105$ noncommutative or multivariate squares and are verified via exact computer-assisted algebraic certificates (summarized in Table~\ref{tab:certificates}; full machine-verification details appear in Section~\ref{sec:verification}). We outline the exact algebraic construction for each certificate:
 \begin{itemize}
-  \item \emph{Exact sextic $c_3^* = \frac{73 - 13\sqrt{13}}{54}$:} Diagonalizing $B \in \Herm{n}$ yields $P, M \in \PSD{n}$ with $B = P - M$ and $PM = MP = 0$. Let $t := \sqrt{(\sqrt{13}-1)/6}$, the unique positive root of $3t^4 + t^2 - 1 = 0$ (so $\sqrt{13} = 6t^2 + 1$ and $c_3^* = \frac{10 - 13t^2}{9}$). Working over the exact algebraic number ring $\Z[t]/(3t^4 + t^2 - 1)$ in the canonicalized cyclic/reversal trace algebra on $(A, P, M)$ modulo $PM = MP = 0$, we construct $5$ symmetry-reduced Gram blocks ($17$ squares, expanding to $21$ Frobenius norms) whose leading rank-revealing Schur pivots are certified strictly positive via rational-interval bounds on $t$ (with identically zero terminal Schur complements) and whose orbit sum identically equals $\lVert(A+iB)^3\rVert_F^2 - c_3^* \RePart\tr(A^6)$ (\code{SexticJordanC3Star.lean}). Attainment at $A = \diag(1, 0)$, $B = t\,\sigma_x$ follows by direct $2 \times 2$ multiplication.
-  \item \emph{Octic $\frac{5}{64}$ (unsplit), octic $\frac{831}{10000}$ (Jordan-split), and decic $\frac{69}{10000}$ (unsplit):} Each bound is certified by an explicit family of symmetric integer Gram matrices ($8$ blocks / $17$ squares for unsplit octic; $5$ blocks / $52$ symmetry-reduced squares / $64$ norms for Jordan-split octic; $4$ blocks / $48$ squares for unsplit decic) proved positive definite by fraction-free integer Bareiss elimination, with exact zero polynomial residual on every cyclic word orbit (\code{OcticUnsplitNCSOS.lean}, \code{OcticJordanNCSOS.lean}, \code{DecicUnsplitNCSOS.lean}).
-  \item \emph{Unconstrained strict $n = 3 < n = 2$ octic separation:} For any nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$, simultaneous unitary Bloch-plane conjugation reduces to real $A' = \diag(a, b)$ ($a, b \ge 0$, $a^8 + b^8 > 0$) and real symmetric $B' = \bigl(\begin{smallmatrix} u & y \\ y & v \end{smallmatrix}\bigr)$ ($u, v, y \in \R$). Expanding $800000\bigl(\lVert(A'+iB')^4\rVert_F^2 - \frac{8771}{100000}(a^8 + b^8)\bigr)$ yields a homogeneous degree-$8$ polynomial in $(a, b, u, v, y)$ invariant under $(a, u) \leftrightarrow (b, v)$, $(u, v) \mapsto (-u, -v)$, and $y \mapsto -y$, which decomposes identically as $\sum_{k=0}^7 v_k^\top G_k v_k + ab\sum_{k=8}^{15} w_k^\top G_k w_k \ge 0$ across $16$ swap-symmetrized integer Gram matrices (max size $16 \times 16$), all certified strictly positive definite by integer Bareiss elimination (\code{Octic2x2UnconstrainedSOS.lean}). Since $a^8 + b^8 > 0$ and $\frac{8771}{100000} > \frac{877}{10000}$, every unconstrained $2 \times 2$ pair obeys $\lVert(A+iB)^4\rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$ (while the rank-$1$ slice $b = u = v = 0$ gives the upper bound $c_4^*(2) \le 0.0877426888\dots$). At $n = 3$, direct matrix multiplication on the rank-$1$ tridiagonal witness $A = E_{11}$, $B = \sqrt{416/1000}(E_{12}+E_{21}) + \sqrt{73/1000}(E_{23}+E_{32})$ gives $\lVert(A+iB)^4\rVert_F^2 / \RePart\tr(A^8) \approx 0.0831818973 < \frac{832}{10000}$.
+  \item \emph{Exact sextic $c_3^* = \frac{73 - 13\sqrt{13}}{54}$:} Diagonalizing $B \in \Herm{n}$ yields $P, M \in \PSD{n}$ with $B = P - M$ and $PM = MP = 0$. Let $t := \sqrt{(\sqrt{13}-1)/6}$, the unique positive root of $3t^4 + t^2 - 1 = 0$ (so $\sqrt{13} = 6t^2 + 1$ and $c_3^* = \frac{10 - 13t^2}{9}$). Working over the exact algebraic number ring $\Z[t]/(3t^4 + t^2 - 1)$ in the canonicalized cyclic/reversal trace algebra on $(A, P, M)$ modulo $PM = MP = 0$, we construct $5$ symmetry-reduced Gram blocks ($17$ squares, expanding to $21$ Frobenius norms, max size $7 \times 7$) whose leading rank-revealing Schur pivots are certified strictly positive via rational-interval bounds on $t$ (with identically zero terminal Schur complements) and whose orbit sum identically equals $\lVert(A+iB)^3\rVert_F^2 - c_3^* \RePart\tr(A^6)$ (\code{SexticJordanC3Star.lean}). Attainment at $A = \diag(1, 0)$, $B = t\,\sigma_x$ follows by direct $2 \times 2$ multiplication.
+  \item \emph{Octic $\frac{5}{64}$ (unsplit), octic $\frac{831}{10000}$ (Jordan-split), and decic $\frac{69}{10000}$ (unsplit):} Each bound is certified by an explicit family of symmetric integer Gram matrices ($8$ blocks / $17$ squares / max size $6 \times 6$ for unsplit octic; $5$ blocks / $52$ symmetry-reduced squares / $64$ norms / max size $13 \times 13$ for Jordan-split octic; $4$ blocks / $48$ squares / max size $16 \times 16$ for unsplit decic) proved positive definite by fraction-free integer Bareiss elimination, with exact zero polynomial residual on every cyclic word orbit (\code{OcticUnsplitNCSOS.lean}, \code{OcticJordanNCSOS.lean}, \code{DecicUnsplitNCSOS.lean}). Alongside the $< 0.1\%$ octic gap ($\frac{831}{10000}$ vs.\ $0.083182$), the decic certificate $\frac{69}{10000}$ lies within $8.5\%$ of the best $n = 3$ numerical rank-$1$ tridiagonal upper witness ($\approx 0.007538$, cross-checked in \code{scripts/verify\_flint.py}).
+  \item \emph{Unconstrained strict $n = 3 < n = 2$ octic separation:} For any nonzero $A \in \PSD{2}$ and arbitrary $B \in \Herm{2}$, simultaneous unitary Bloch-plane conjugation reduces to real $A' = \diag(a, b)$ ($a, b \ge 0$, $a^8 + b^8 > 0$) and real symmetric $B' = \bigl(\begin{smallmatrix} u & y \\ y & v \end{smallmatrix}\bigr)$ ($u, v, y \in \R$). Expanding $800000\bigl(\lVert(A'+iB')^4\rVert_F^2 - \frac{8771}{100000}(a^8 + b^8)\bigr)$ yields a homogeneous degree-$8$ polynomial in $(a, b, u, v, y)$ invariant under $(a, u) \leftrightarrow (b, v)$, $(u, v) \mapsto (-u, -v)$, and $y \mapsto -y$, which decomposes identically as $\sum_{k=0}^7 v_k^\top G_k v_k + ab\sum_{k=8}^{15} w_k^\top G_k w_k \ge 0$ across $16$ swap-symmetrized integer Gram matrices ($105$ total squares, max size $16 \times 16$), all certified strictly positive definite by integer Bareiss elimination (\code{Octic2x2UnconstrainedSOS.lean}). Since $a^8 + b^8 > 0$ and $\frac{8771}{100000} > \frac{877}{10000}$, every unconstrained $2 \times 2$ pair obeys $\lVert(A+iB)^4\rVert_F^2 > \frac{877}{10000}\RePart\tr(A^8)$ (while the rank-$1$ slice $b = u = v = 0$ gives the upper bound $c_4^*(2) \le 0.0877426888\dots$). At $n = 3$, direct matrix multiplication on the rank-$1$ tridiagonal witness $A = E_{11}$, $B = \sqrt{416/1000}(E_{12}+E_{21}) + \sqrt{73/1000}(E_{23}+E_{32})$ gives $\lVert(A+iB)^4\rVert_F^2 / \RePart\tr(A^8) \approx 0.0831818973 < \frac{832}{10000}$.
   \item \emph{Indefinite counterexamples:} Writing $U_r = A + iB$ with $A = \frac{1}{2}(U_r + U_r^*)$ and $B = \frac{1}{2i}(U_r - U_r^*)$ yields $(A+iB)^r = U_r^r = 0$, while direct matrix multiplication gives $\RePart\tr(A^6) = \frac{33}{32}$ for $U_3$ and $\RePart\tr(A^8) = \frac{1641}{64}$ for $U_4$. \qedhere
 \end{itemize}
 \end{proof}
 
+\begin{table}[htbp]
+\centering
+\caption{Inventory of computer-verified NC-SOS and polynomial SOS certificates in \href{https://github.com/syz51/matrix-multinomial-majorization-ncsos}{\texttt{lean/MatrixInequalities/}}. Parenthesized square counts give expanded Frobenius norms after unfolding paired $P/M$ blocks.}
+\label{tab:certificates}
+\vspace{-0.4em}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Bound & Lean Module & Blocks & Squares & Max Size & Verification Engine \\
+\midrule
+$m=4$ multinomial ($\frac{13}{16}$) & \texttt{Multinomial4NCSOS.lean} & $11$ orbits & $33$ & --- & Direct integer SOS \\
+Sextic unsplit ($\frac{23}{48}$) & \texttt{SexticUnsplitNCSOS.lean} & $4$ norms & $4$ & --- & Direct identity~\eqref{eq:23-48} \\
+Sextic Jordan ($c_3^*$) & \texttt{SexticJordanC3Star.lean} & $5$ & $17$ ($21$) & $7 \times 7$ & \texttt{Q4SchurEngine} \\
+Octic unsplit ($\frac{5}{64}$) & \texttt{OcticUnsplitNCSOS.lean} & $8$ & $17$ & $6 \times 6$ & \texttt{BareissMatrixPSD} \\
+Octic Jordan ($\frac{831}{10000}$) & \texttt{OcticJordanNCSOS.lean} & $5$ & $52$ ($64$) & $13 \times 13$ & \texttt{BareissMatrixPSD} \\
+Decic unsplit ($\frac{69}{10000}$) & \texttt{DecicUnsplitNCSOS.lean} & $4$ & $48$ & $16 \times 16$ & \texttt{BareissMatrixPSD} \\
+Octic $2\times 2$ ($>\frac{877}{10000}$) & \texttt{Octic2x2UnconstrainedSOS.lean} & $16$ & $105$ & $16 \times 16$ & \texttt{BareissMatrixPSD} \\
+\bottomrule
+\end{tabular}
+\vspace{-0.4em}
+\end{table}
+
 \section{Formal Verification Architecture and Numerical Cross-Checks}\label{sec:verification}
 
-Every numbered theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:ncsos} is formally verified in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, and standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} only.
-To keep verification fast, transparent, and well within runner memory budgets, the $50$ specification theorems are organized into four disjoint parallel comparator shards (Table~\ref{tab:shards}), plus a five-minute raw-Mathlib showcase \code{lean/Headline.lean} whose five flagship corollaries use zero custom definitions.
+Every numbered theorem, proposition, and lemma in Sections~\ref{sec:intro}--\ref{sec:ncsos} is formally verified in Lean~4 (\code{leanprover/lean4:v4.36.0}, pinned Mathlib \code{v4.36.0}) with \code{autoImplicit = false}, zero \code{sorry}, zero custom axioms, and standard Lean axioms \code{[propext, Classical.choice, Quot.sound]} only (public repository: \href{https://github.com/syz51/matrix-multinomial-majorization-ncsos}{\nolinkurl{github.com/syz51/matrix-multinomial-majorization-ncsos}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24864983}{\nolinkurl{10.5281/zenodo.24864983}}).
+To keep verification fast, transparent, and well within runner memory budgets, the $50$ specification theorems are organized into four disjoint parallel comparator shards (Table~\ref{tab:shards}), plus a five-minute raw-Mathlib showcase \code{lean/Headline.lean} whose five flagship corollaries use zero custom definitions and are independently reviewed under Palomar Registry certificate \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000007\&version=1}{\nolinkurl{PALOMAR-2026-12-06-000007}}.
 The exterior-power compound matrix and von Neumann trace support modules in Pillar~3 (\code{FormalMath/LinAlg/}) are ported under the Apache-2.0 license from \code{anthropics/formal-math}; all other operator-theoretic modules (McCarthy--Clarkson interpolation, Ky Fan dominance, Douglas factorization, Lie--Trotter product formula) and all NC-SOS/Bareiss engines (\code{BareissMatrixPSD.lean}, \code{Q4SchurEngine.lean}, \code{NCSOSWordAlgebra.lean}) are self-contained inside the repository.
 
 \begin{table}[htbp]
@@ -700,14 +762,14 @@ Each shard is checked in clean, unmodified upstream CI across \textbf{five indep
 (3) the Aeneas-verified Rust checker \code{con-ron --verified} on SHA-256-verified NDJSON proof exports;
 (4) the formally verified Lean checker \code{con-leche --verified} on the same exports; and
 (5) Mario Carneiro's pure-Lean kernel \code{lean4lean --fresh Headline} replaying the full transitive closure.
-A complete theorem-by-theorem mapping appears in \code{lean/INDEX.md}, and Lean/Mathlib representational conventions (zero-indexing, \code{NormedSpace.exp}, Euclidean-space singular values) are documented in \code{lean/DEPARTURES.md}.
-Independently, \code{scripts/verify\_flint.py} cross-checks all rational witnesses, $60$-digit FLINT/Arb exponential majorization chains, planar $m$-gon evaluations ($m \in \{3,\dots,10\}$), exact dual Gram PSD matrices, and contextual decimal approximations.
+A complete theorem-by-theorem mapping appears in \code{lean/INDEX.md}, and all Lean/Mathlib representational conventions (zero-indexing, \code{NormedSpace.exp}, Euclidean-space singular values, and the fact that for the $\frac{23}{48}$ unsplit sextic ceiling Lean formalizes weak duality over the four real symmetry-adapted word bases while the complex-to-real symmetry reduction is given in prose) are documented in \code{lean/DEPARTURES.md}.
+Independently, \code{scripts/verify\_flint.py} cross-checks all rational witnesses, $60$-digit FLINT/Arb exponential majorization chains and $3 \times 3$ SPD weak majorization ($k = 5, 6, 7$), planar $m$-gon evaluations ($m \in \{3,\dots,10\}$), exact dual Gram PSD matrices, decic $n = 3$ upper witnesses, and contextual decimal approximations.
 
 \section*{Acknowledgments and Transparency Disclosure}
 
 The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline.
 Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits.
-The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/MatrixInequalities/Defs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
+The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:verification} (modulo the representational conventions logged in \code{lean/DEPARTURES.md}), whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/MatrixInequalities/Defs.lean}, \code{lean/Statement*.lean}, and \code{lean/Headline.lean}).
 
 \bibliographystyle{amsplain}
 \bibliography{references}

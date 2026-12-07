@@ -237,6 +237,20 @@ def check_3_majorization() -> None:
     assert tr_R5 < tr_H5, f"Expected tr(R_5) < tr(H^5), got {tr_R5} vs {tr_H5}"
     print(f"  [PASS] Zhang Conj. 5.5 d=2 odd counterexample (tr(H) = -2 < 0): tr(R_5) = {tr_R5} < {tr_H5} = tr(H^5)")
 
+    # 3b'. Kumar-Meka Footnote 2 counterexample and concrete d=3 positive-trace counterexample at k=5
+    A_km = -sp.Matrix([[1, 0], [0, 0]])
+    B_km = -sp.Matrix([[1, 1], [1, 1]])
+    H_km = A_km + B_km
+    assert H_km.trace() == -3
+    assert sp.simplify((H_km**5).trace()) == -123
+    assert sp.simplify(Rk(A_km, B_km, 5).trace()) == -138
+    A_d3 = sp.Matrix([[4, 0, 0], [0, 0, 0], [0, 0, -2]])
+    B_d3 = sp.Matrix([[0, 0, 0], [0, 0, 1], [0, 1, 0]])
+    H_d3 = A_d3 + B_d3
+    assert H_d3.trace() == 2
+    assert sp.simplify((Rk(A_d3, B_d3, 5) - H_d3**5).trace()) == -40
+    print("  [PASS] Kumar-Meka Fn. 2 (tr(R_5)=-138 < -123) and d=3 tr(H)=2>0 counterexample (tr(R_5)-tr(H^5)=-40)")
+
     # 3c. f^(4) > 0 separation of Kumar-Meka Thm. 9 from weak majorization (Theorem 3(ii))
     H = Az + Bx
     fH = H**3 - 10 * H + sp.Rational(1, 100) * H**4
@@ -261,6 +275,36 @@ def check_3_majorization() -> None:
     assert v5 == sp.Rational(-145562, 15625)
     assert v6 == sp.Rational(-649928561, 1250000)
     print(f"  [PASS] 3x3 SPD refutation of Zhang Prop. 5.1/Thm. 5.3: k=5 -> {v5}, k=6 -> {v6}")
+
+    # 3e. Verify lambda(H^k) <=_w lambda(R_k) still holds strictly on the exact 3x3 SPD pair for k=5,6,7
+    def sp_mat_to_acb(M: sp.Matrix) -> flint.acb_mat:
+        return flint.acb_mat(
+            [
+                [
+                    flint.acb(flint.arb(int(sp.Rational(M[i, j]).p)) / flint.arb(int(sp.Rational(M[i, j]).q)), 0)
+                    for j in range(M.cols)
+                ]
+                for i in range(M.rows)
+            ]
+        )
+
+    min_margins = {}
+    for k, floor_bound in ((5, "632.05"), (6, "7974.22"), (7, "81839.36")):
+        eH = acb_mat_herm_eigs(sp_mat_to_acb(H3**k))
+        eR = acb_mat_herm_eigs(sp_mat_to_acb(Rk(A3, B3, k)))
+        sH, sR = flint.arb(0), flint.arb(0)
+        gaps = []
+        for r in range(3):
+            sH += eH[r]
+            sR += eR[r]
+            gap = sR - sH
+            assert gap > flint.arb(floor_bound), f"Expected k={k}, r={r+1} gap > {floor_bound}, got {gap}"
+            gaps.append(gap)
+        min_margins[k] = min(gaps, key=lambda g: float(g.mid()))
+    print(
+        "  [PASS] 3x3 SPD pair still satisfies lambda(H^k) <=_w lambda(R_k) for k=5,6,7 "
+        f"(min partial-sum margins: k=5 -> {min_margins[5].str(8)}, k=6 -> {min_margins[6].str(8)}, k=7 -> {min_margins[7].str(8)})"
+    )
 
 
 def check_4_ncsos_and_nilpotent() -> None:
@@ -356,6 +400,18 @@ def check_4_ncsos_and_nilpotent() -> None:
     octic_gap_pct = (f3_w_arb - flint.arb(831) / 10000) / f3_w_arb * 100
     assert abs(octic_gap_pct - flint.arb("0.098456")) < flint.arb("1e-4")
     print(f"  [PASS] Octic 2x2 opt c_4^*(2) = {sp.N(c4_2, 16)} > 877/10000 > 832/10000 > f_3(0.416,0.073) = {f3_w_arb.str(12)} > 831/10000 (gap = {octic_gap_pct.str(6)}%)")
+
+    # 4d'. Decic n=3 rank-1 tridiagonal upper witness (x = 381/1000, y = 3/25) vs proved 69/10000
+    x5, y5 = sp.Rational(381, 1000), sp.Rational(3, 25)
+    A_d5 = sp.diag(1, 0, 0)
+    B_d5 = sp.Matrix([[0, sp.sqrt(x5), 0], [sp.sqrt(x5), 0, sp.sqrt(y5)], [0, sp.sqrt(y5), 0]])
+    V5_w = (A_d5 + sp.I * B_d5) ** 5
+    r5_w = sp.simplify((V5_w.H * V5_w).trace())
+    assert r5_w == sp.Rational(3769150423001, 500000000000000)
+    r5_w_arb = flint.arb(int(r5_w.p)) / flint.arb(int(r5_w.q))
+    decic_gap_pct = (r5_w_arb - flint.arb(69) / 10000) / r5_w_arb * 100
+    assert abs(decic_gap_pct - flint.arb("8.4674")) < flint.arb("1e-2")
+    print(f"  [PASS] Decic n=3 upper witness (x=381/1000, y=3/25): ratio = {r5_w_arb.str(12)} vs 69/10000 (gap = {decic_gap_pct.str(5)}%)")
 
     # 4e. Indefinite nilpotent U_3 and U_4 counterexamples
     U3 = sp.Matrix([[0, 1, 1], [0, 0, 1], [0, 0, 0]])

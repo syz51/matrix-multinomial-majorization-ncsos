@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
 type: software
 title: "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities"
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.24864983
-date-released: "2026-12-05"
+date-released: "2026-12-07"
 authors:
   - family-names: Sun
     given-names: Yizhe
@@ -24,21 +24,24 @@ keywords:
   - Lean 4
   - formal verification
 abstract: >-
-  We establish four interconnected families of sharp matrix inequalities, counterexamples,
-  and exact noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional
-  complex matrices, resolving open questions raised by Kumar–Meka (2026) and Zhang
-  (Linear Algebra Appl. 755, 2027): sharp ordered quartic matrix multinomial bounds
-  (8/9 for m = 3, 13/16 for m = 4, and the all-m planar m-gon law), universal Ky Fan
-  Hermitian sandwich majorization and the full Schatten S_p (1 ≤ p ≤ ∞) contraction
-  parallelogram, complete 2 × 2 resolution of Zhang Conjecture 5.5 (all even degrees;
-  for noncommuting pairs AB ≠ BA, odd degrees 2n + 1 ≥ 5 iff tr(A + B) ≥ 0, with
-  equality for commuting pairs) and a 3 × 3 strictly positive definite obstruction
-  ruling out the k = 5, 6 extension of Zhang's eq. (5.1) decomposition template from
-  Proposition 5.1 and Theorem 5.3 (accompanied by a Lean 4 formalization of the classical
-  Araki–Lieb–Thirring / Ky Fan exponential majorization chain), and a shifted quartic
-  bypass, supporting nilpotent real-part barrier, and Jordan-split NC-SOS hierarchy
-  yielding the exact sharp sextic constant (73 − 13√13)/54 alongside all-dimension
-  octic (831/10000) and decic (69/10000) bounds. Every numbered result (50 comparator-checked
-  theorems) is formally verified end-to-end in Lean 4 directly from standard Mathlib
-  definitions across five independent kernels in three languages, accompanied by a
-  60-digit FLINT/SymPy verification suite.
+  Motivated by recent noncommutative binomial and majorization theorems of Kumar–Meka
+  (2026) and Zhang (Linear Algebra Appl. 755, 2027), we establish four interconnected
+  families of sharp matrix inequalities, structural counterexamples, and exact
+  noncommutative sum-of-squares (NC-SOS) certificates for finite-dimensional complex
+  matrices: sharp ordered quartic matrix multinomial bounds (8/9 for m = 3, 13/16 for
+  m = 4, and the all-m planar m-gon law), universal Ky Fan Hermitian sandwich
+  majorization and the full Schatten S_p (1 ≤ p ≤ ∞) contraction parallelogram,
+  complete 2 × 2 resolution of Zhang Conjecture 5.5 (all even degrees; for noncommuting
+  pairs AB ≠ BA, odd degrees 2n + 1 ≥ 5 iff tr(A + B) ≥ 0, with equality for commuting
+  pairs), separation of fourth-derivative-positive trace dominance from weak
+  majorization, a 3 × 3 strictly positive definite obstruction ruling out the k = 5, 6
+  extension of Zhang's eq. (5.1) decomposition template from Proposition 5.1 and
+  Theorem 5.3 (while preserving weak majorization for k = 5, 6, 7), and a shifted
+  quartic bound, supporting nilpotent real-part barrier, and Jordan-split NC-SOS
+  hierarchy yielding the exact sharp sextic constant (73 − 13√13)/54 alongside
+  near-sharp all-dimension octic (831/10000) and decic (69/10000) bounds. Every
+  numbered result (50 comparator-checked theorems) is formally verified in Lean 4
+  directly from standard Mathlib definitions (for the 23/48 unsplit sextic ceiling,
+  Lean formalizes weak duality over the four real symmetry-adapted word bases while the
+  complex-to-real symmetry reduction is given in prose), accompanied by a 60-digit
+  FLINT/SymPy verification suite.
