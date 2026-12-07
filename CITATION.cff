@@ -4,6 +4,13 @@ type: software
 title: "Noncommutative Matrix Multinomial Bounds, Spectral Majorization, and Exact Jordan-Split Sum-of-Squares Inequalities"
 version: 1.1.0
 doi: 10.5281/zenodo.24864983
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24864983
+    description: Zenodo Concept DOI (resolves to latest version)
+  - type: doi
+    value: 10.5281/zenodo.24923392
+    description: Zenodo Version DOI for v1.1.0
 date-released: "2026-12-07"
 authors:
   - family-names: Sun
